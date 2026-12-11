@@ -23,13 +23,19 @@ class _MainNavigationState extends State<MainNavigation> {
   static const double circleSize = 76;
   static const double horizontalInset = 12;
 
-  final List<Widget> pages = const [
-    HomePage(),
-    ParcelsPage(),
-    DiagnosisPage(),
-    TechnicalSheetsPage(),
-    ProfilePage(),
-  ];
+List<Widget> get pages => [
+  HomePage(onNavigate: _onTabSelected),
+  const ParcelsPage(),
+  const DiagnosisPage(),
+  const TechnicalSheetsPage(),
+  const ProfilePage(),
+];
+
+void _onTabSelected(int index) {
+  setState(() {
+    selectedIndex = index;
+  });
+}
 
   final List<IconData> icons = const [
     Icons.home_rounded,
@@ -172,41 +178,39 @@ class _MainNavigationState extends State<MainNavigation> {
                         ),
                       ),
                     ),
+                    
                     // CERCLE FLOTTANT ANIMÉ
                     AnimatedPositioned(
-                    duration: const Duration(milliseconds: 350),
-                    curve: Curves.easeInOutCubic,
-                    top: 0,
-                    left: selectedCenter - 58 / 2,
-                    child: GestureDetector(
-                        onTap: () {},
-                        child: Container(
+                      duration: const Duration(milliseconds: 350),
+                      curve: Curves.easeInOutCubic,
+                      top: 0,
+                      left: selectedCenter - 58 / 2,
+                      child: Container(
                         width: 58,
                         height: 58,
                         decoration: BoxDecoration(
-                            color: AppTheme.primary,
-                            shape: BoxShape.circle,
-                            boxShadow: [
+                          color: Colors.white,
+                          shape: BoxShape.circle,
+                          boxShadow: [
                             BoxShadow(
-                                color: AppTheme.primary.withValues(alpha: 0.25),
-                                blurRadius: 10,
-                                offset: const Offset(0, 3),
+                              color: Colors.black.withValues(alpha: 0.10),
+                              blurRadius: 10,
+                              offset: const Offset(0, 3),
                             ),
-                            ],
+                          ],
                         ),
                         child: Center(
-                            child: AnimatedSwitcher(
-                            duration: const Duration(milliseconds: 200),
+                          child: AnimatedSwitcher(
+                            duration: const Duration(milliseconds: 250),
                             child: Icon(
-                                icons[selectedIndex],
-                                key: ValueKey(selectedIndex),
-                                size: 30,
-                                color: Colors.white,
+                              icons[selectedIndex],
+                              key: ValueKey(selectedIndex),
+                              size: 30,
+                              color: AppTheme.primary.withValues(alpha: 0.65),
                             ),
-                            ),
+                          ),
                         ),
-                        ),
-                    ),
+                      ),
                     ),
                   ],
                 );
