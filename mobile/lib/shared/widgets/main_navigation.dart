@@ -20,7 +20,6 @@ class _MainNavigationState extends State<MainNavigation> {
 
   static const double barHeight = 112;
   static const double barTop = 28;
-  static const double circleSize = 76;
   static const double horizontalInset = 12;
 
 List<Widget> get pages => [

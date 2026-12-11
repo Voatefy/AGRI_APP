@@ -171,7 +171,7 @@ class ProfilePage extends StatelessWidget {
 
               _ProfileOption(
                 icon: Icons.info_outline_rounded,
-                title: 'À propos de Agri App',
+                title: 'À propos de VOLIKO',
                 subtitle: 'Version et informations du projet',
                 onTap: () => showComingSoon(context),
               ),
@@ -199,7 +199,7 @@ class ProfilePage extends StatelessWidget {
 
               const Center(
                 child: Text(
-                  'AGRI APP • Version 0.1.0',
+                  'VOLIKO • Version 0.1.0',
                   style: TextStyle(
                     fontSize: 11,
                     color: AppTheme.textSecondary,
@@ -213,6 +213,7 @@ class ProfilePage extends StatelessWidget {
     );
   }
 }
+
 
 class _ProfileOption extends StatelessWidget {
   final IconData icon;
@@ -231,39 +232,40 @@ class _ProfileOption extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(
+      child: Material(
         color: Colors.white,
         borderRadius: BorderRadius.circular(15),
-      ),
-      child: ListTile(
-        onTap: onTap,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 15,
-          vertical: 5,
-        ),
-        leading: Icon(
-          icon,
-          color: AppTheme.primary,
-          size: 25,
-        ),
-        title: Text(
-          title,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w600,
-            color: AppTheme.textPrimary,
+        clipBehavior: Clip.antiAlias,
+        child: ListTile(
+          onTap: onTap,
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 15,
+            vertical: 5,
           ),
-        ),
-        subtitle: Text(
-          subtitle,
-          style: const TextStyle(
-            fontSize: 11,
+          leading: Icon(
+            icon,
+            color: AppTheme.primary,
+            size: 25,
+          ),
+          title: Text(
+            title,
+            style: const TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: AppTheme.textPrimary,
+            ),
+          ),
+          subtitle: Text(
+            subtitle,
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppTheme.textSecondary,
+            ),
+          ),
+          trailing: const Icon(
+            Icons.chevron_right_rounded,
             color: AppTheme.textSecondary,
           ),
-        ),
-        trailing: const Icon(
-          Icons.chevron_right_rounded,
-          color: AppTheme.textSecondary,
         ),
       ),
     );

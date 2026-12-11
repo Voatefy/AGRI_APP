@@ -9,7 +9,7 @@ class AgriApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Agri App',
+      title: 'VOLIKO',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       home: const MainNavigation(),
