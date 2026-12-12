@@ -2,6 +2,8 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
+import '../../features/parcels/models/parcelle.dart';
+
 class AppDatabase {
   AppDatabase._internal();
 
@@ -44,30 +46,32 @@ class AppDatabase {
   }
 
   // Enregistrer une parcelle
-  Future<void> insertParcelle(Map<String, dynamic> parcelle) async {
+  Future<void> insertParcelle(Parcelle parcelle) async {
     final db = await database;
 
     await db.insert(
       'parcelles',
-      parcelle,
+      parcelle.toMap(),
       conflictAlgorithm: ConflictAlgorithm.abort,
     );
   }
 
-  // Récupérer les parcelles non archivées
-  Future<List<Map<String, dynamic>>> getParcelles() async {
+  // Récupérer les parcelles actives
+  Future<List<Parcelle>> getParcelles() async {
     final db = await database;
 
-    return db.query(
+    final results = await db.query(
       'parcelles',
       where: 'is_archived = ?',
       whereArgs: [0],
       orderBy: 'created_at DESC',
     );
+
+    return results.map((map) => Parcelle.fromMap(map)).toList();
   }
 
   // Récupérer une parcelle par son identifiant
-  Future<Map<String, dynamic>?> getParcelleById(String id) async {
+  Future<Parcelle?> getParcelleById(String id) async {
     final db = await database;
 
     final results = await db.query(
@@ -81,21 +85,20 @@ class AppDatabase {
       return null;
     }
 
-    return results.first;
+    return Parcelle.fromMap(results.first);
   }
 
-  // Modifier une parcelle
-  Future<int> updateParcelle(
-    String id,
-    Map<String, dynamic> parcelle,
-  ) async {
+  // Modifier une parcelle active
+  Future<int> updateParcelle(Parcelle parcelle) async {
     final db = await database;
+
+    final parcelleModifiee = parcelle.copyWith();
 
     return db.update(
       'parcelles',
-      parcelle,
+      parcelleModifiee.toMap(),
       where: 'id = ? AND is_archived = ?',
-      whereArgs: [id, 0],
+      whereArgs: [parcelle.id, 0],
     );
   }
 
