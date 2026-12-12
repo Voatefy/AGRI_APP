@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/database/app_database.dart';
 import 'models/parcelle.dart';
+import 'create_parcel_page.dart';
 
 class ParcelsPage extends StatefulWidget {
   const ParcelsPage({super.key});
@@ -49,6 +50,20 @@ class _ParcelsPageState extends State<ParcelsPage> {
     }
   }
 
+
+  Future<void> _openCreateForm() async {
+    final result = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const CreateParcelPage(),
+      ),
+    );
+
+    if (result == true) {
+      await _loadParcelles();
+    }
+  }
+
   // Filtrer les parcelles selon la recherche
   List<Parcelle> get filteredParcelles {
     if (searchQuery.trim().isEmpty) {
@@ -68,6 +83,15 @@ class _ParcelsPageState extends State<ParcelsPage> {
 
     return Scaffold(
       backgroundColor: AppTheme.background,
+
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: _openCreateForm,
+        backgroundColor: AppTheme.primary,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add),
+        label: const Text('Ajouter une parcelle'),
+      ),
+
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
