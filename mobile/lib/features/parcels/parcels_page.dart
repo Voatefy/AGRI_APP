@@ -1,12 +1,71 @@
 
 import 'package:flutter/material.dart';
-import '../../core/theme/app_theme.dart';
 
-class ParcelsPage extends StatelessWidget {
+import '../../core/theme/app_theme.dart';
+import '../../core/database/app_database.dart';
+import 'models/parcelle.dart';
+
+class ParcelsPage extends StatefulWidget {
   const ParcelsPage({super.key});
 
   @override
+  State<ParcelsPage> createState() => _ParcelsPageState();
+}
+
+class _ParcelsPageState extends State<ParcelsPage> {
+  List<Parcelle> parcelles = [];
+  bool isLoading = true;
+  String searchQuery = '';
+
+  @override
+  void initState() {
+    super.initState();
+    _loadParcelles();
+  }
+
+  // Charger les parcelles depuis SQLite
+  Future<void> _loadParcelles() async {
+    try {
+      final result = await AppDatabase.instance.getParcelles();
+
+      if (!mounted) return;
+
+      setState(() {
+        parcelles = result;
+        isLoading = false;
+      });
+    } catch (e) {
+      if (!mounted) return;
+
+      setState(() {
+        isLoading = false;
+      });
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Impossible de charger les parcelles.'),
+        ),
+      );
+    }
+  }
+
+  // Filtrer les parcelles selon la recherche
+  List<Parcelle> get filteredParcelles {
+    if (searchQuery.trim().isEmpty) {
+      return parcelles;
+    }
+
+    return parcelles.where((parcelle) {
+      return parcelle.nom.toLowerCase().contains(
+        searchQuery.trim().toLowerCase(),
+      );
+    }).toList();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final displayedParcelles = filteredParcelles;
+
     return Scaffold(
       backgroundColor: AppTheme.background,
       body: SafeArea(
@@ -35,6 +94,11 @@ class ParcelsPage extends StatelessWidget {
 
               // RECHERCHE
               TextField(
+                onChanged: (value) {
+                  setState(() {
+                    searchQuery = value;
+                  });
+                },
                 decoration: InputDecoration(
                   hintText: 'Rechercher une parcelle...',
                   prefixIcon: const Icon(Icons.search_rounded),
@@ -73,9 +137,9 @@ class ParcelsPage extends StatelessWidget {
                       color: Colors.white,
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: const Text(
-                      '0 parcelle',
-                      style: TextStyle(
+                    child: Text(
+                      '${parcelles.length} parcelle(s)',
+                      style: const TextStyle(
                         fontSize: 12,
                         color: AppTheme.textSecondary,
                       ),
@@ -86,86 +150,188 @@ class ParcelsPage extends StatelessWidget {
 
               const SizedBox(height: 16),
 
-              // ÉTAT VIDE
+              // CONTENU
               Expanded(
-                child: Center(
-                  child: SingleChildScrollView(
-                    child: Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(22),
-                      ),
-                      child: Column(
-                        children: [
-                          Container(
-                            width: 90,
-                            height: 90,
-                            decoration: BoxDecoration(
-                              color: AppTheme.primary.withValues(
-                                alpha: 0.09,
-                              ),
-                              shape: BoxShape.circle,
-                            ),
-                            child: const Icon(
-                              Icons.landscape_rounded,
-                              size: 45,
-                              color: AppTheme.primary,
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          const Text(
-                            'Aucune parcelle enregistrée',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                              color: AppTheme.textPrimary,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          const Text(
-                            'Vos parcelles apparaîtront ici après '
-                            'leur enregistrement. Vous pourrez '
-                            'ensuite consulter leurs informations, '
-                            'analyses et campagnes agricoles.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 13,
-                              height: 1.6,
-                              color: AppTheme.textSecondary,
-                            ),
-                          ),
-                          const SizedBox(height: 20),
-                          const Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Icon(
-                                Icons.gps_fixed_rounded,
-                                size: 17,
-                                color: AppTheme.primary,
-                              ),
-                              SizedBox(width: 7),
-                              Text(
-                                'Localisation GPS requise',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: AppTheme.primary,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+                child: _buildContent(displayedParcelles),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent(List<Parcelle> displayedParcelles) {
+    if (isLoading) {
+      return const Center(
+        child: CircularProgressIndicator(
+          color: AppTheme.primary,
+        ),
+      );
+    }
+
+    if (displayedParcelles.isEmpty) {
+      return _buildEmptyState();
+    }
+
+    return RefreshIndicator(
+      color: AppTheme.primary,
+      onRefresh: _loadParcelles,
+      child: ListView.separated(
+        padding: const EdgeInsets.only(bottom: 24),
+        itemCount: displayedParcelles.length,
+        separatorBuilder: (_, _) => const SizedBox(height: 12),
+        itemBuilder: (context, index) {
+          final parcelle = displayedParcelles[index];
+
+          return _buildParcelleCard(parcelle);
+        },
+      ),
+    );
+  }
+
+  Widget _buildEmptyState() {
+    final isSearching = searchQuery.trim().isNotEmpty;
+
+    return Center(
+      child: SingleChildScrollView(
+        child: Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(24),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(22),
+          ),
+          child: Column(
+            children: [
+              Container(
+                width: 90,
+                height: 90,
+                decoration: BoxDecoration(
+                  color: AppTheme.primary.withValues(alpha: 0.09),
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.landscape_rounded,
+                  size: 45,
+                  color: AppTheme.primary,
+                ),
+              ),
+              const SizedBox(height: 20),
+              Text(
+                isSearching
+                    ? 'Aucun résultat trouvé'
+                    : 'Aucune parcelle enregistrée',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textPrimary,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                isSearching
+                    ? 'Aucune parcelle ne correspond à votre recherche.'
+                    : 'Vos parcelles apparaîtront ici après '
+                        'leur enregistrement. Vous pourrez ensuite '
+                        'consulter leurs informations, analyses '
+                        'et campagnes agricoles.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 13,
+                  height: 1.6,
+                  color: AppTheme.textSecondary,
+                ),
+              ),
+              if (!isSearching) ...[
+                const SizedBox(height: 20),
+                const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(
+                      Icons.gps_fixed_rounded,
+                      size: 17,
+                      color: AppTheme.primary,
+                    ),
+                    SizedBox(width: 7),
+                    Text(
+                      'Localisation GPS requise',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: AppTheme.primary,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildParcelleCard(Parcelle parcelle) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.landscape_rounded,
+                color: AppTheme.primary,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  parcelle.nom,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
                   ),
                 ),
               ),
             ],
           ),
-        ),
+          const SizedBox(height: 12),
+          Text(
+            'GPS : ${parcelle.latitude}, ${parcelle.longitude}',
+            style: const TextStyle(
+              fontSize: 12,
+              color: AppTheme.textSecondary,
+            ),
+          ),
+          if (parcelle.superficieHa != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              'Superficie : ${parcelle.superficieHa} ha',
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppTheme.textSecondary,
+              ),
+            ),
+          ],
+          if (parcelle.localite != null &&
+              parcelle.localite!.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              'Localité : ${parcelle.localite}',
+              style: const TextStyle(
+                fontSize: 12,
+                color: AppTheme.textSecondary,
+              ),
+            ),
+          ],
+        ],
       ),
     );
   }
