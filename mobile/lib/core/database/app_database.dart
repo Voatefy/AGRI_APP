@@ -26,7 +26,7 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      version: 1,
+      version: 2,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE parcelles (
@@ -37,10 +37,20 @@ class AppDatabase {
             superficie_ha REAL,
             localite TEXT,
             is_archived INTEGER NOT NULL DEFAULT 0,
+            source_localisation TEXT NOT NULL DEFAULT 'GPS',
             created_at TEXT NOT NULL,
             updated_at TEXT NOT NULL
           )
         ''');
+      },
+
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute('''
+            ALTER TABLE parcelles
+            ADD COLUMN source_localisation TEXT NOT NULL DEFAULT 'GPS'
+          ''');
+        }
       },
     );
   }

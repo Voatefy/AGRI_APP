@@ -8,6 +8,7 @@ class Parcelle {
   final double longitude;
   final double? superficieHa;
   final String? localite;
+  final String sourceLocalisation;
   final bool isArchived;
   final DateTime createdAt;
   final DateTime updatedAt;
@@ -19,18 +20,19 @@ class Parcelle {
     required this.longitude,
     this.superficieHa,
     this.localite,
+    this.sourceLocalisation = 'GPS',
     this.isArchived = false,
     required this.createdAt,
     required this.updatedAt,
   });
 
-  // Créer une nouvelle parcelle avec un identifiant UUID
   factory Parcelle.nouvelle({
     required String nom,
     required double latitude,
     required double longitude,
     double? superficieHa,
     String? localite,
+    String sourceLocalisation = 'GPS',
   }) {
     final maintenant = DateTime.now();
 
@@ -41,12 +43,12 @@ class Parcelle {
       longitude: longitude,
       superficieHa: superficieHa,
       localite: localite,
+      sourceLocalisation: sourceLocalisation,
       createdAt: maintenant,
       updatedAt: maintenant,
     );
   }
 
-  // Convertir les données SQLite en objet Parcelle
   factory Parcelle.fromMap(Map<String, dynamic> map) {
     return Parcelle(
       id: map['id'] as String,
@@ -55,13 +57,14 @@ class Parcelle {
       longitude: (map['longitude'] as num).toDouble(),
       superficieHa: (map['superficie_ha'] as num?)?.toDouble(),
       localite: map['localite'] as String?,
+      sourceLocalisation:
+          map['source_localisation'] as String? ?? 'GPS',
       isArchived: (map['is_archived'] as int) == 1,
       createdAt: DateTime.parse(map['created_at'] as String),
       updatedAt: DateTime.parse(map['updated_at'] as String),
     );
   }
 
-  // Convertir l'objet Parcelle en données SQLite
   Map<String, dynamic> toMap() {
     return {
       'id': id,
@@ -70,19 +73,20 @@ class Parcelle {
       'longitude': longitude,
       'superficie_ha': superficieHa,
       'localite': localite,
+      'source_localisation': sourceLocalisation,
       'is_archived': isArchived ? 1 : 0,
       'created_at': createdAt.toIso8601String(),
       'updated_at': updatedAt.toIso8601String(),
     };
   }
 
-  // Créer une copie avec certaines valeurs modifiées
   Parcelle copyWith({
     String? nom,
     double? latitude,
     double? longitude,
     double? superficieHa,
     String? localite,
+    String? sourceLocalisation,
     bool? isArchived,
   }) {
     return Parcelle(
@@ -92,6 +96,8 @@ class Parcelle {
       longitude: longitude ?? this.longitude,
       superficieHa: superficieHa ?? this.superficieHa,
       localite: localite ?? this.localite,
+      sourceLocalisation:
+          sourceLocalisation ?? this.sourceLocalisation,
       isArchived: isArchived ?? this.isArchived,
       createdAt: createdAt,
       updatedAt: DateTime.now(),
