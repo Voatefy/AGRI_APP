@@ -26,7 +26,7 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      version: 2,
+      version: 3,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE parcelles (
@@ -34,6 +34,7 @@ class AppDatabase {
             nom TEXT NOT NULL,
             latitude REAL NOT NULL,
             longitude REAL NOT NULL,
+            polygon_geojson TEXT,
             superficie_ha REAL,
             localite TEXT,
             is_archived INTEGER NOT NULL DEFAULT 0,
@@ -49,6 +50,13 @@ class AppDatabase {
           await db.execute('''
             ALTER TABLE parcelles
             ADD COLUMN source_localisation TEXT NOT NULL DEFAULT 'GPS'
+          ''');
+        }
+        
+        if (oldVersion < 3) {
+          await db.execute('''
+            ALTER TABLE parcelles
+            ADD COLUMN polygon_geojson TEXT
           ''');
         }
       },

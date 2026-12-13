@@ -8,6 +8,7 @@ class Parcelle {
   final double longitude;
   final double? superficieHa;
   final String? localite;
+  final String? polygonGeoJson;
   final String sourceLocalisation;
   final bool isArchived;
   final DateTime createdAt;
@@ -20,6 +21,7 @@ class Parcelle {
     required this.longitude,
     this.superficieHa,
     this.localite,
+    this.polygonGeoJson,
     this.sourceLocalisation = 'GPS',
     this.isArchived = false,
     required this.createdAt,
@@ -32,6 +34,7 @@ class Parcelle {
     required double longitude,
     double? superficieHa,
     String? localite,
+    String? polygonGeoJson,
     String sourceLocalisation = 'GPS',
   }) {
     final maintenant = DateTime.now();
@@ -43,6 +46,7 @@ class Parcelle {
       longitude: longitude,
       superficieHa: superficieHa,
       localite: localite,
+      polygonGeoJson: polygonGeoJson,
       sourceLocalisation: sourceLocalisation,
       createdAt: maintenant,
       updatedAt: maintenant,
@@ -57,6 +61,7 @@ class Parcelle {
       longitude: (map['longitude'] as num).toDouble(),
       superficieHa: (map['superficie_ha'] as num?)?.toDouble(),
       localite: map['localite'] as String?,
+      polygonGeoJson: map['polygon_geojson'] as String?,
       sourceLocalisation:
           map['source_localisation'] as String? ?? 'GPS',
       isArchived: (map['is_archived'] as int) == 1,
@@ -73,6 +78,7 @@ class Parcelle {
       'longitude': longitude,
       'superficie_ha': superficieHa,
       'localite': localite,
+      'polygon_geojson': polygonGeoJson,
       'source_localisation': sourceLocalisation,
       'is_archived': isArchived ? 1 : 0,
       'created_at': createdAt.toIso8601String(),
@@ -86,6 +92,8 @@ class Parcelle {
     double? longitude,
     double? superficieHa,
     String? localite,
+    String? polygonGeoJson,
+    bool clearPolygon = false,
     String? sourceLocalisation,
     bool? isArchived,
   }) {
@@ -96,6 +104,9 @@ class Parcelle {
       longitude: longitude ?? this.longitude,
       superficieHa: superficieHa ?? this.superficieHa,
       localite: localite ?? this.localite,
+      polygonGeoJson: clearPolygon
+          ? null
+          : polygonGeoJson ?? this.polygonGeoJson,
       sourceLocalisation:
           sourceLocalisation ?? this.sourceLocalisation,
       isArchived: isArchived ?? this.isArchived,

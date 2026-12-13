@@ -59,7 +59,9 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
   static const String satelliteUrl =
       'https://server.arcgisonline.com/ArcGIS/rest/services/'
       'World_Imagery/MapServer/tile/{z}/{y}/{x}';
-
+  static const String labelsUrl =
+    'https://server.arcgisonline.com/ArcGIS/rest/services/'
+    'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
   @override
   void initState() {
     super.initState();
@@ -406,6 +408,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
                 onTap: (_, point) => _selectPosition(point),
               ),
               children: [
+              // 1. Couche de base : OpenStreetMap ou satellite.
                 TileLayer(
                   key: ValueKey(isSatellite),
                   urlTemplate: isSatellite ? satelliteUrl : osmUrl,
@@ -413,6 +416,15 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
                   maxZoom: 19,
                 ),
 
+                // 2. Noms des lieux sur l'image satellite.
+                if (isSatellite)
+                  TileLayer(
+                    urlTemplate: labelsUrl,
+                    userAgentPackageName: 'com.example.agri_app',
+                    maxZoom: 19,
+                  ),
+
+                // 3. Marqueur de la position sélectionnée.
                 MarkerLayer(
                   markers: [
                     Marker(
@@ -429,12 +441,12 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
                   ],
                 ),
 
+                // 4. Attribution des sources cartographiques.
                 RichAttributionWidget(
                   attributions: [
                     if (isSatellite)
                       const TextSourceAttribution(
-                        'Sources: Esri, Vantor, Earthstar Geographics '
-                        'and the GIS User Community',
+                        'Sources: Esri, Vantor, Earthstar Geographics',
                       )
                     else
                       const TextSourceAttribution(
