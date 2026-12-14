@@ -7,7 +7,7 @@
     "publisher": "iSDA",
     "url": "https://www.isda-africa.com/isdasoil/developer/",
     "geographical_scope": "Afrique",
-    "notes": "Documentation officielle de l'API iSDAsoil. Décrit les endpoints, les propriétés disponibles, les profondeurs, les unités et les métadonnées."
+    "notes": "Documentation officielle de l'API iSDAsoil : propriétés, profondeurs, unités et métadonnées."
   },
   {
     "id": "ISDA_FAQ_001",
@@ -16,7 +16,7 @@
     "publisher": "iSDA",
     "url": "https://www.isda-africa.com/isdasoil/faq/",
     "geographical_scope": "Afrique",
-    "notes": "Inventaire des propriétés du sol, méthodes de mesure ou d'extraction, unités, profondeurs, résolution spatiale et informations d'incertitude."
+    "notes": "Informations sur les propriétés du sol, méthodes d'analyse, unités, résolution spatiale et incertitudes."
   },
   {
     "id": "FAO_FLE_2025",
@@ -26,7 +26,7 @@
     "publisher": "Food and Agriculture Organization of the United Nations",
     "url": "https://www.fao.org/land-water/land/land-governance-and-planning/land-resources-planning-toolbox/detail/framework-for-land-evaluation-(fle)/en",
     "geographical_scope": "International",
-    "notes": "Cadre méthodologique d'évaluation de l'aptitude des terres : classes S1, S2, S3 et N, comparaison des caractéristiques des terres avec les exigences d'un usage agricole défini."
+    "notes": "Cadre méthodologique d'évaluation de l'aptitude des terres : classes S1, S2, S3 et N."
   },
   {
     "id": "FAO_LAND_EVAL_GUIDE",
@@ -35,6 +35,43 @@
     "publisher": "Food and Agriculture Organization of the United Nations",
     "url": "https://www.fao.org/4/x5648e/x5648e05.htm",
     "geographical_scope": "International",
-    "notes": "Procédures détaillées pour définir les systèmes de production, identifier les facteurs déterminants, établir les limites critiques et comparer les caractéristiques des terres aux exigences agricoles."
+    "notes": "Procédures d'évaluation des terres et comparaison des caractéristiques avec les exigences agricoles."
+  },
+  {
+    "id": "FAO_RICE_ECOLOGY_001",
+    "title": "Wetland Characterization and Classification for Sustainable Agricultural Development",
+    "authors": ["FAO"],
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/4/x6611e/x6611e03c.htm",
+    "geographical_scope": "International",
+    "notes": "Classification des environnements rizicoles selon le régime hydrique, notamment riz irrigué, riz pluvial de bas-fond et autres environnements."
+  },
+  {
+    "id": "DROGE_MADAGASCAR_RICE_2022",
+    "title": "Constraints on Rice Cultivation in Eastern Madagascar: Which Factors Matter to Smallholders, and Which Influence Food Security?",
+    "authors": ["Dröge, S. et al."],
+    "year": 2022,
+    "publisher": "Human Ecology, Springer Nature",
+    "url": "https://doi.org/10.1007/s10745-022-00336-2",
+    "geographical_scope": "Est de Madagascar",
+    "notes": "Étude scientifique comparant les systèmes rizicoles irrigués et pluviaux, leurs contraintes hydriques, agronomiques et les difficultés rencontrées par les petits exploitants."
+  },
+  {
+    "id": "IRRI_RICE_ALMANAC_001",
+    "title": "Rice Almanac: Source Book for One of the Most Important Economic Activities on Earth",
+    "authors": ["International Rice Research Institute et al."],
+    "publisher": "International Rice Research Institute",
+    "geographical_scope": "International avec données sur Madagascar",
+    "url": "https://ageconsearch.umn.edu/record/164484/",
+    "notes": "Description des quatre principaux environnements rizicoles de Madagascar : irrigué, pluvial de bas-fond, pluvial de hauteur et tavy."
+  },
+  {
+    "id": "FAO_MADAGASCAR_RICE_001",
+    "title": "Madagascar - Rice production practices and constraints",
+    "authors": ["FAO"],
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "geographical_scope": "Madagascar",
+    "url": "https://www.fao.org/4/y4347e/y4347e13.htm",
+    "notes": "Informations sur les pratiques de production, les écologies rizicoles, les contraintes de production et les variétés cultivées à Madagascar."
   }
 ]
