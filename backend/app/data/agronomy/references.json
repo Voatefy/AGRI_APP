@@ -1,0 +1,40 @@
+
+[
+  {
+    "id": "ISDA_API_001",
+    "title": "iSDAsoil Developer Portal",
+    "authors": ["iSDA"],
+    "publisher": "iSDA",
+    "url": "https://www.isda-africa.com/isdasoil/developer/",
+    "geographical_scope": "Afrique",
+    "notes": "Documentation officielle de l'API iSDAsoil. Décrit les endpoints, les propriétés disponibles, les profondeurs, les unités et les métadonnées."
+  },
+  {
+    "id": "ISDA_FAQ_001",
+    "title": "iSDAsoil Frequently Asked Questions",
+    "authors": ["iSDA"],
+    "publisher": "iSDA",
+    "url": "https://www.isda-africa.com/isdasoil/faq/",
+    "geographical_scope": "Afrique",
+    "notes": "Inventaire des propriétés du sol, méthodes de mesure ou d'extraction, unités, profondeurs, résolution spatiale et informations d'incertitude."
+  },
+  {
+    "id": "FAO_FLE_2025",
+    "title": "Framework for Land Evaluation",
+    "authors": ["FAO"],
+    "year": 2025,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/land/land-governance-and-planning/land-resources-planning-toolbox/detail/framework-for-land-evaluation-(fle)/en",
+    "geographical_scope": "International",
+    "notes": "Cadre méthodologique d'évaluation de l'aptitude des terres : classes S1, S2, S3 et N, comparaison des caractéristiques des terres avec les exigences d'un usage agricole défini."
+  },
+  {
+    "id": "FAO_LAND_EVAL_GUIDE",
+    "title": "Guidelines for Land Evaluation for Irrigated Agriculture - Procedures for Land Evaluation",
+    "authors": ["FAO"],
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/4/x5648e/x5648e05.htm",
+    "geographical_scope": "International",
+    "notes": "Procédures détaillées pour définir les systèmes de production, identifier les facteurs déterminants, établir les limites critiques et comparer les caractéristiques des terres aux exigences agricoles."
+  }
+]
