@@ -1,11 +1,12 @@
+
 import 'package:flutter/material.dart';
 import 'package:geocoding/geocoding.dart';
-import 'package:latlong2/latlong.dart';
 
 import '../../core/theme/app_theme.dart';
 import '../../core/database/app_database.dart';
 import '../../core/location/location_service.dart';
 import 'models/parcelle.dart';
+import 'models/parcel_map_result.dart';
 import 'select_location_page.dart';
 
 class CreateParcelPage extends StatefulWidget {
@@ -17,6 +18,7 @@ class CreateParcelPage extends StatefulWidget {
 
 class _CreateParcelPageState extends State<CreateParcelPage> {
   final _formKey = GlobalKey<FormState>();
+
   final _nomController = TextEditingController();
   final _superficieController = TextEditingController();
   final _localiteController = TextEditingController();
@@ -28,8 +30,13 @@ class _CreateParcelPageState extends State<CreateParcelPage> {
   double? latitude;
   double? longitude;
 
+  String? polygonGeoJson;
+
   bool isGettingLocation = false;
   bool isSaving = false;
+
+  bool get hasPolygon =>
+      polygonGeoJson != null && polygonGeoJson!.isNotEmpty;
 
   @override
   void dispose() {
@@ -37,28 +44,81 @@ class _CreateParcelPageState extends State<CreateParcelPage> {
     _superficieController.dispose();
     _localiteController.dispose();
     _latitudeController.dispose();
-  _longitudeController.dispose();
+    _longitudeController.dispose();
     super.dispose();
   }
 
-  
-Future<void> _getLocation() async {
-  setState(() => isGettingLocation = true);
+  Future<void> _getLocation() async {
+    setState(() => isGettingLocation = true);
 
-  try {
-    final position = await LocationService.getCurrentPosition();
+    try {
+      final position = await LocationService.getCurrentPosition();
 
-    if (!mounted) return;
+      if (!mounted) return;
+
+      setState(() {
+        latitude = position.latitude;
+        longitude = position.longitude;
+        sourceLocalisation = 'GPS';
+
+        _latitudeController.text = latitude.toString();
+        _longitudeController.text = longitude.toString();
+      });
+
+      await _updateLocalityFromCoordinates();
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Position GPS récupérée avec succès.'),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e.toString().replaceFirst('Exception: ', ''),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => isGettingLocation = false);
+      }
+    }
+  }
+
+  Future<void> _selectOnMap() async {
+    final result = await Navigator.push<ParcelMapResult>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => SelectLocationPage(
+          initialLatitude: latitude,
+          initialLongitude: longitude,
+        ),
+      ),
+    );
+
+    if (!mounted || result == null) return;
 
     setState(() {
-      latitude = position.latitude;
-      longitude = position.longitude;
-      sourceLocalisation = 'GPS';
+      latitude = result.position.latitude;
+      longitude = result.position.longitude;
+
+      sourceLocalisation = 'CARTE';
 
       _latitudeController.text = latitude.toString();
       _longitudeController.text = longitude.toString();
 
-      isGettingLocation = false;
+      polygonGeoJson = result.polygonGeoJson;
+
+      if (result.superficieHa != null) {
+        _superficieController.text =
+            result.superficieHa!.toStringAsFixed(4);
+      }
     });
 
     await _updateLocalityFromCoordinates();
@@ -66,195 +126,168 @@ Future<void> _getLocation() async {
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Position GPS récupérée avec succès.'),
-      ),
-    );
-  } catch (e) {
-    if (!mounted) return;
-
-    setState(() => isGettingLocation = false);
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(e.toString().replaceFirst('Exception: ', '')),
-      ),
-    );
-  }
-}
-
-Future<void> _selectOnMap() async {
-  final LatLng? position = await Navigator.push<LatLng>(
-    context,
-    MaterialPageRoute(
-      builder: (_) => SelectLocationPage(
-        initialLatitude: latitude,
-        initialLongitude: longitude,
-      ),
-    ),
-  );
-
-  if (!mounted || position == null) return;
-
-  setState(() {
-    latitude = position.latitude;
-    longitude = position.longitude;
-    sourceLocalisation = 'CARTE';
-
-    _latitudeController.text = latitude.toString();
-    _longitudeController.text = longitude.toString();
-  });
-
-  await _updateLocalityFromCoordinates();
-
-  if (!mounted) return;
-
-  ScaffoldMessenger.of(context).showSnackBar(
-    const SnackBar(
-      content: Text('Position sélectionnée sur la carte.'),
-    ),
-  );
-}
-
-void _updateCoordinates() {
-  final lat = double.tryParse(
-    _latitudeController.text.trim().replaceAll(',', '.'),
-  );
-
-  final lon = double.tryParse(
-    _longitudeController.text.trim().replaceAll(',', '.'),
-  );
-
-  if (lat == null || lon == null || lat < -90 || lat > 90 ||
-      lon < -180 || lon > 180) {
-    setState(() {
-      latitude = null;
-      longitude = null;
-    });
-    return;
-  }
-
-  setState(() {
-    latitude = lat;
-    longitude = lon;
-    sourceLocalisation = 'MANUELLE';
-  });
-}
-
-
-Future<void> _updateLocalityFromCoordinates() async {
-  // Ne pas écraser une localité saisie manuellement.
-  if (_localiteController.text.trim().isNotEmpty ||
-      latitude == null ||
-      longitude == null) {
-    return;
-  }
-
-  try {
-    final geocoding = Geocoding();
-
-    final placemarks = await geocoding.placemarkFromCoordinates(
-      latitude!,
-      longitude!,
-    );
-
-    if (!mounted || placemarks.isEmpty) return;
-
-    final place = placemarks.first;
-
-    final String? locality = <String?>[
-      place.locality,
-      place.subAdministrativeArea,
-      place.administrativeArea,
-    ].firstWhere(
-      (String? value) => value != null && value.trim().isNotEmpty,
-      orElse: () => null,
-    );
-
-    if (locality != null && _localiteController.text.trim().isEmpty) {
-      _localiteController.text = locality;
-    }
-  } catch (_) {
-    // La géolocalisation inverse est facultative.
-    // La sauvegarde doit fonctionner même sans Internet.
-  }
-}
-
-
-  Future<void> _saveParcelle() async {
-  if (!_formKey.currentState!.validate()) return;
-
-  // Actualiser les coordonnées saisies manuellement.
-  _updateCoordinates();
-
-  if (latitude == null || longitude == null) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Sélectionne une position GPS valide.'),
-      ),
-    );
-    return;
-  }
-
-  setState(() => isSaving = true);
-
-  try {
-    final superficieText = _superficieController.text.trim();
-
-    final superficie = superficieText.isEmpty
-        ? null
-        : double.parse(superficieText.replaceAll(',', '.'));
-
-    if (superficie != null && superficie <= 0) {
-      throw Exception(
-        'La superficie doit être supérieure à zéro.',
-      );
-    }
-
-    final parcelle = Parcelle.nouvelle(
-      nom: _nomController.text.trim(),
-      latitude: latitude!,
-      longitude: longitude!,
-      superficieHa: superficie,
-      localite: _localiteController.text.trim().isEmpty
-          ? null
-          : _localiteController.text.trim(),
-      sourceLocalisation: sourceLocalisation,
-    );
-
-    // Enregistrement local : aucune connexion Internet requise.
-    await AppDatabase.instance.insertParcelle(parcelle);
-
-    if (!mounted) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Parcelle enregistrée sur cet appareil.'),
-      ),
-    );
-
-    Navigator.pop(context, true);
-  } catch (e) {
-    if (!mounted) return;
-
-    ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          e.toString().replaceFirst('Exception: ', ''),
+          hasPolygon
+              ? 'Position et contour récupérés depuis la carte.'
+              : 'Position sélectionnée sur la carte.',
         ),
       ),
     );
-  } finally {
-    if (mounted) {
-      setState(() => isSaving = false);
+  }
+
+  void _updateCoordinates() {
+    final lat = double.tryParse(
+      _latitudeController.text.trim().replaceAll(',', '.'),
+    );
+
+    final lon = double.tryParse(
+      _longitudeController.text.trim().replaceAll(',', '.'),
+    );
+
+    if (lat == null ||
+        lon == null ||
+        lat < -90 ||
+        lat > 90 ||
+        lon < -180 ||
+        lon > 180) {
+      setState(() {
+        latitude = null;
+        longitude = null;
+      });
+      return;
+    }
+
+    setState(() {
+      latitude = lat;
+      longitude = lon;
+      sourceLocalisation = 'MANUELLE';
+    });
+  }
+
+  Future<void> _updateLocalityFromCoordinates() async {
+    if (_localiteController.text.trim().isNotEmpty ||
+        latitude == null ||
+        longitude == null) {
+      return;
+    }
+
+    try {
+      final geocoding = Geocoding();
+
+      final placemarks =
+          await geocoding.placemarkFromCoordinates(
+        latitude!,
+        longitude!,
+      );
+
+      if (!mounted || placemarks.isEmpty) return;
+
+      final place = placemarks.first;
+
+      final String? locality = <String?>[
+        place.locality,
+        place.subAdministrativeArea,
+        place.administrativeArea,
+      ].firstWhere(
+        (String? value) =>
+            value != null && value.trim().isNotEmpty,
+        orElse: () => null,
+      );
+
+      if (locality != null &&
+          _localiteController.text.trim().isEmpty) {
+        _localiteController.text = locality;
+      }
+    } catch (_) {
+      // La géolocalisation inverse reste facultative.
     }
   }
-}
 
-  InputDecoration _inputDecoration(String label, IconData icon) {
+  Future<void> _saveParcelle() async {
+    if (!_formKey.currentState!.validate()) return;
+
+    _updateCoordinates();
+
+    if (latitude == null || longitude == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Sélectionne une position valide.'),
+        ),
+      );
+      return;
+    }
+
+    setState(() => isSaving = true);
+
+    try {
+      final superficieText =
+          _superficieController.text.trim();
+
+      final superficie = superficieText.isEmpty
+          ? null
+          : double.parse(
+              superficieText.replaceAll(',', '.'),
+            );
+
+      if (superficie != null && superficie <= 0) {
+        throw Exception(
+          'La superficie doit être supérieure à zéro.',
+        );
+      }
+
+      final parcelle = Parcelle.nouvelle(
+        nom: _nomController.text.trim(),
+        latitude: latitude!,
+        longitude: longitude!,
+        superficieHa: superficie,
+        localite: _localiteController.text.trim().isEmpty
+            ? null
+            : _localiteController.text.trim(),
+        polygonGeoJson: polygonGeoJson,
+        sourceLocalisation: sourceLocalisation,
+      );
+
+      await AppDatabase.instance.insertParcelle(parcelle);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Parcelle enregistrée sur cet appareil.',
+          ),
+        ),
+      );
+
+      Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            e.toString().replaceFirst('Exception: ', ''),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => isSaving = false);
+      }
+    }
+  }
+
+  InputDecoration _inputDecoration(
+    String label,
+    IconData icon,
+  ) {
     return InputDecoration(
       labelText: label,
-      prefixIcon: Icon(icon, color: AppTheme.primary),
+      prefixIcon: Icon(
+        icon,
+        color: AppTheme.primary,
+      ),
       filled: true,
       fillColor: Colors.white,
       border: OutlineInputBorder(
@@ -300,23 +333,27 @@ Future<void> _updateLocalityFromCoordinates() async {
 
               TextFormField(
                 controller: _nomController,
-                textCapitalization: TextCapitalization.sentences,
+                textCapitalization:
+                    TextCapitalization.sentences,
                 decoration: _inputDecoration(
                   'Nom de la parcelle *',
                   Icons.landscape_rounded,
                 ),
                 validator: (value) {
-                  if (value == null || value.trim().isEmpty) {
+                  if (value == null ||
+                      value.trim().isEmpty) {
                     return 'Le nom de la parcelle est obligatoire.';
                   }
                   return null;
                 },
               ),
+
               const SizedBox(height: 16),
 
               TextFormField(
                 controller: _superficieController,
-                keyboardType: const TextInputType.numberWithOptions(
+                keyboardType:
+                    const TextInputType.numberWithOptions(
                   decimal: true,
                 ),
                 decoration: _inputDecoration(
@@ -324,7 +361,10 @@ Future<void> _updateLocalityFromCoordinates() async {
                   Icons.square_foot_rounded,
                 ),
                 validator: (value) {
-                  if (value == null || value.trim().isEmpty) return null;
+                  if (value == null ||
+                      value.trim().isEmpty) {
+                    return null;
+                  }
 
                   final parsed = double.tryParse(
                     value.trim().replaceAll(',', '.'),
@@ -333,9 +373,11 @@ Future<void> _updateLocalityFromCoordinates() async {
                   if (parsed == null || parsed <= 0) {
                     return 'Saisis une superficie valide supérieure à zéro.';
                   }
+
                   return null;
                 },
               ),
+
               const SizedBox(height: 16),
 
               TextFormField(
@@ -346,9 +388,9 @@ Future<void> _updateLocalityFromCoordinates() async {
                   Icons.location_city_rounded,
                 ),
               ),
+
               const SizedBox(height: 28),
 
-              
               const Text(
                 'Localisation de la parcelle',
                 style: TextStyle(
@@ -357,6 +399,7 @@ Future<void> _updateLocalityFromCoordinates() async {
                   color: AppTheme.textPrimary,
                 ),
               ),
+
               const SizedBox(height: 12),
 
               Container(
@@ -366,28 +409,38 @@ Future<void> _updateLocalityFromCoordinates() async {
                   borderRadius: BorderRadius.circular(16),
                 ),
                 child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
                   children: [
                     const Text(
-                      'Choisis comment définir la position de ton terrain.',
+                      'Définis la position de ton terrain. '
+                      'Tu peux aussi délimiter son contour sur la carte.',
                       style: TextStyle(
                         color: AppTheme.textSecondary,
                         fontSize: 13,
                       ),
                     ),
+
                     const SizedBox(height: 16),
 
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
-                        onPressed: isGettingLocation ? null : _getLocation,
+                        onPressed: isGettingLocation
+                            ? null
+                            : _getLocation,
                         icon: isGettingLocation
                             ? const SizedBox(
                                 width: 18,
                                 height: 18,
-                                child: CircularProgressIndicator(strokeWidth: 2),
+                                child:
+                                    CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
                               )
-                            : const Icon(Icons.my_location_rounded),
+                            : const Icon(
+                                Icons.my_location_rounded,
+                              ),
                         label: Text(
                           isGettingLocation
                               ? 'Récupération en cours...'
@@ -401,11 +454,59 @@ Future<void> _updateLocalityFromCoordinates() async {
                     SizedBox(
                       width: double.infinity,
                       child: OutlinedButton.icon(
-                        onPressed: isGettingLocation ? null : _selectOnMap,
+                        onPressed: isGettingLocation
+                            ? null
+                            : _selectOnMap,
                         icon: const Icon(Icons.map_outlined),
-                        label: const Text('Choisir sur la carte'),
+                        label: const Text(
+                          'Choisir ou délimiter sur la carte',
+                        ),
                       ),
                     ),
+
+                    const SizedBox(height: 16),
+
+                    if (hasPolygon) ...[
+                      const Divider(),
+                      const Row(
+                        children: [
+                          Icon(
+                            Icons.check_circle,
+                            color: AppTheme.primary,
+                            size: 18,
+                          ),
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              'Contour de parcelle défini',
+                              style: TextStyle(
+                                color: AppTheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      const Text(
+                        'Le contour sera enregistré avec la parcelle.',
+                        style: TextStyle(
+                          color: AppTheme.textSecondary,
+                          fontSize: 12,
+                        ),
+                      ),
+                      TextButton.icon(
+                        onPressed: () {
+                          setState(() {
+                            polygonGeoJson = null;
+                          });
+                        },
+                        icon: const Icon(Icons.delete_outline),
+                        label: const Text(
+                          'Retirer le contour',
+                        ),
+                      ),
+                    ],
 
                     const SizedBox(height: 20),
 
@@ -416,32 +517,43 @@ Future<void> _updateLocalityFromCoordinates() async {
                         color: AppTheme.textPrimary,
                       ),
                     ),
+
                     const SizedBox(height: 12),
 
                     TextFormField(
                       controller: _latitudeController,
-                      keyboardType: const TextInputType.numberWithOptions(
+                      keyboardType:
+                          const TextInputType.numberWithOptions(
                         decimal: true,
                         signed: true,
                       ),
-                      decoration: _inputDecoration('Latitude', Icons.north_rounded),
+                      decoration: _inputDecoration(
+                        'Latitude',
+                        Icons.north_rounded,
+                      ),
                       onChanged: (_) => _updateCoordinates(),
                     ),
+
                     const SizedBox(height: 12),
 
                     TextFormField(
                       controller: _longitudeController,
-                      keyboardType: const TextInputType.numberWithOptions(
+                      keyboardType:
+                          const TextInputType.numberWithOptions(
                         decimal: true,
                         signed: true,
                       ),
-                      decoration: _inputDecoration('Longitude', Icons.east_rounded),
+                      decoration: _inputDecoration(
+                        'Longitude',
+                        Icons.east_rounded,
+                      ),
                       onChanged: (_) => _updateCoordinates(),
                     ),
 
                     const SizedBox(height: 16),
 
-                    if (latitude != null && longitude != null) ...[
+                    if (latitude != null &&
+                        longitude != null) ...[
                       const Divider(),
                       const Row(
                         children: [
@@ -483,13 +595,13 @@ Future<void> _updateLocalityFromCoordinates() async {
                 ),
               ),
 
-
               const SizedBox(height: 32),
 
               SizedBox(
                 height: 52,
                 child: ElevatedButton.icon(
-                  onPressed: isSaving ? null : _saveParcelle,
+                  onPressed:
+                      isSaving ? null : _saveParcelle,
                   icon: isSaving
                       ? const SizedBox(
                           width: 18,
@@ -501,7 +613,9 @@ Future<void> _updateLocalityFromCoordinates() async {
                         )
                       : const Icon(Icons.save_rounded),
                   label: Text(
-                    isSaving ? 'Enregistrement...' : 'Enregistrer la parcelle',
+                    isSaving
+                        ? 'Enregistrement...'
+                        : 'Enregistrer la parcelle',
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primary,

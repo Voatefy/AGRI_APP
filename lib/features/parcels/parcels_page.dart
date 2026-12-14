@@ -5,6 +5,7 @@ import '../../core/theme/app_theme.dart';
 import '../../core/database/app_database.dart';
 import 'models/parcelle.dart';
 import 'create_parcel_page.dart';
+import 'parcel_detail_page.dart';
 
 class ParcelsPage extends StatefulWidget {
   const ParcelsPage({super.key});
@@ -24,7 +25,6 @@ class _ParcelsPageState extends State<ParcelsPage> {
     _loadParcelles();
   }
 
-  // Charger les parcelles depuis SQLite
   Future<void> _loadParcelles() async {
     try {
       final result = await AppDatabase.instance.getParcelles();
@@ -50,7 +50,6 @@ class _ParcelsPageState extends State<ParcelsPage> {
     }
   }
 
-
   Future<void> _openCreateForm() async {
     final result = await Navigator.push<bool>(
       context,
@@ -64,7 +63,17 @@ class _ParcelsPageState extends State<ParcelsPage> {
     }
   }
 
-  // Filtrer les parcelles selon la recherche
+  Future<void> _openParcelDetail(Parcelle parcelle) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) => ParcelDetailPage(
+          parcelle: parcelle,
+        ),
+      ),
+    );
+  }
+
   List<Parcelle> get filteredParcelles {
     if (searchQuery.trim().isEmpty) {
       return parcelles;
@@ -83,7 +92,6 @@ class _ParcelsPageState extends State<ParcelsPage> {
 
     return Scaffold(
       backgroundColor: AppTheme.background,
-
       floatingActionButton: FloatingActionButton.extended(
         onPressed: _openCreateForm,
         backgroundColor: AppTheme.primary,
@@ -91,7 +99,6 @@ class _ParcelsPageState extends State<ParcelsPage> {
         icon: const Icon(Icons.add),
         label: const Text('Ajouter une parcelle'),
       ),
-
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
@@ -116,7 +123,6 @@ class _ParcelsPageState extends State<ParcelsPage> {
               ),
               const SizedBox(height: 24),
 
-              // RECHERCHE
               TextField(
                 onChanged: (value) {
                   setState(() {
@@ -140,7 +146,6 @@ class _ParcelsPageState extends State<ParcelsPage> {
 
               const SizedBox(height: 20),
 
-              // TITRE ET COMPTEUR
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -174,7 +179,6 @@ class _ParcelsPageState extends State<ParcelsPage> {
 
               const SizedBox(height: 16),
 
-              // CONTENU
               Expanded(
                 child: _buildContent(displayedParcelles),
               ),
@@ -207,7 +211,6 @@ class _ParcelsPageState extends State<ParcelsPage> {
         separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
           final parcelle = displayedParcelles[index];
-
           return _buildParcelleCard(parcelle);
         },
       ),
@@ -298,64 +301,75 @@ class _ParcelsPageState extends State<ParcelsPage> {
   }
 
   Widget _buildParcelleCard(Parcelle parcelle) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
+    return Material(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(18),
+      child: InkWell(
         borderRadius: BorderRadius.circular(18),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+        onTap: () => _openParcelDetail(parcelle),
+        child: Container(
+          padding: const EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(18),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
-                Icons.landscape_rounded,
-                color: AppTheme.primary,
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  parcelle.nom,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: AppTheme.textPrimary,
+              Row(
+                children: [
+                  const Icon(
+                    Icons.landscape_rounded,
+                    color: AppTheme.primary,
                   ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      parcelle.nom,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.textPrimary,
+                      ),
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: AppTheme.textSecondary,
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Text(
+                'GPS : ${parcelle.latitude}, ${parcelle.longitude}',
+                style: const TextStyle(
+                  fontSize: 12,
+                  color: AppTheme.textSecondary,
                 ),
               ),
+              if (parcelle.superficieHa != null) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'Superficie : ${parcelle.superficieHa} ha',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTheme.textSecondary,
+                  ),
+                ),
+              ],
+              if (parcelle.localite != null &&
+                  parcelle.localite!.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(
+                  'Localité : ${parcelle.localite}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: AppTheme.textSecondary,
+                  ),
+                ),
+              ],
             ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            'GPS : ${parcelle.latitude}, ${parcelle.longitude}',
-            style: const TextStyle(
-              fontSize: 12,
-              color: AppTheme.textSecondary,
-            ),
-          ),
-          if (parcelle.superficieHa != null) ...[
-            const SizedBox(height: 6),
-            Text(
-              'Superficie : ${parcelle.superficieHa} ha',
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppTheme.textSecondary,
-              ),
-            ),
-          ],
-          if (parcelle.localite != null &&
-              parcelle.localite!.isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              'Localité : ${parcelle.localite}',
-              style: const TextStyle(
-                fontSize: 12,
-                color: AppTheme.textSecondary,
-              ),
-            ),
-          ],
-        ],
+        ),
       ),
     );
   }

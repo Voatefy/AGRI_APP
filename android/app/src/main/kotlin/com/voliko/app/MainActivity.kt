@@ -1,4 +1,5 @@
-package com.example.agri_app
+
+package com.voliko.app
 
 import io.flutter.embedding.android.FlutterActivity
 

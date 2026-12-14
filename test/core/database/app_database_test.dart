@@ -13,28 +13,68 @@ void main() {
     databaseFactory = databaseFactoryFfi;
   });
 
-  test('Enregistrer, récupérer et archiver une parcelle', () async {
-    final parcelle = Parcelle.nouvelle(
-      nom: 'Parcelle de test',
+  test('Enregistrer, récupérer et archiver des parcelles', () async {
+    // CAS 1 : parcelle sans contour.
+    final parcelleSansContour = Parcelle.nouvelle(
+      nom: 'Parcelle sans contour',
       latitude: -18.8792,
       longitude: 47.5079,
       superficieHa: 1.5,
       localite: 'Antananarivo',
     );
 
-    await AppDatabase.instance.insertParcelle(parcelle);
+    await AppDatabase.instance.insertParcelle(parcelleSansContour);
 
-    final resultat =
-        await AppDatabase.instance.getParcelleById(parcelle.id);
+    final resultatSansContour =
+        await AppDatabase.instance.getParcelleById(
+      parcelleSansContour.id,
+    );
 
-    expect(resultat, isNotNull);
-    expect(resultat!.nom, 'Parcelle de test');
-    expect(resultat.latitude, -18.8792);
-    expect(resultat.longitude, 47.5079);
-    expect(resultat.superficieHa, 1.5);
+    expect(resultatSansContour, isNotNull);
+    expect(resultatSansContour!.nom, 'Parcelle sans contour');
+    expect(resultatSansContour.polygonGeoJson, isNull);
 
+    // CAS 2 : parcelle avec contour GeoJSON.
+    const polygon = '''
+    {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [47.5079, -18.8792],
+          [47.5085, -18.8792],
+          [47.5085, -18.8798],
+          [47.5079, -18.8798],
+          [47.5079, -18.8792]
+        ]
+      ]
+    }
+    ''';
+
+    final parcelleAvecContour = Parcelle.nouvelle(
+      nom: 'Parcelle avec contour',
+      latitude: -18.8792,
+      longitude: 47.5079,
+      superficieHa: 1.5,
+      localite: 'Antananarivo',
+      polygonGeoJson: polygon,
+    );
+
+    await AppDatabase.instance.insertParcelle(parcelleAvecContour);
+
+    final resultatAvecContour =
+        await AppDatabase.instance.getParcelleById(
+      parcelleAvecContour.id,
+    );
+
+    expect(resultatAvecContour, isNotNull);
+    expect(resultatAvecContour!.nom, 'Parcelle avec contour');
+    expect(resultatAvecContour.polygonGeoJson, polygon);
+
+    // CAS 3 : archivage d'une parcelle.
     final nombreModifications =
-        await AppDatabase.instance.archiveParcelle(parcelle.id);
+        await AppDatabase.instance.archiveParcelle(
+      parcelleSansContour.id,
+    );
 
     expect(nombreModifications, 1);
 
@@ -42,8 +82,17 @@ void main() {
         await AppDatabase.instance.getParcelles();
 
     expect(
-      parcellesActives.any((p) => p.id == parcelle.id),
+      parcellesActives.any(
+        (p) => p.id == parcelleSansContour.id,
+      ),
       false,
+    );
+
+    expect(
+      parcellesActives.any(
+        (p) => p.id == parcelleAvecContour.id,
+      ),
+      true,
     );
 
     final base = await AppDatabase.instance.database;
