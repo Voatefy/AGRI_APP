@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -8,21 +7,38 @@ import 'package:latlong2/latlong.dart';
 import '../../core/theme/app_theme.dart';
 import 'models/parcelle.dart';
 
-class ParcelDetailPage extends StatelessWidget {
+enum ParcelDetailMapMode { plan, satellite, hybride }
+
+class ParcelDetailPage extends StatefulWidget {
   final Parcelle parcelle;
 
-  const ParcelDetailPage({
-    super.key,
-    required this.parcelle,
-  });
+  const ParcelDetailPage({super.key, required this.parcelle});
+
+  @override
+  State<ParcelDetailPage> createState() => _ParcelDetailPageState();
+}
+
+class _ParcelDetailPageState extends State<ParcelDetailPage> {
+  ParcelDetailMapMode _mapMode = ParcelDetailMapMode.plan;
+
+  static const String _osmUrl =
+      'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+  static const String _satelliteUrl =
+      'https://server.arcgisonline.com/ArcGIS/rest/services/'
+      'World_Imagery/MapServer/tile/{z}/{y}/{x}';
+
+  static const String _labelsUrl =
+      'https://server.arcgisonline.com/ArcGIS/rest/services/'
+      'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}';
 
   List<LatLng> _readPolygonPoints() {
-    if (parcelle.polygonGeoJson == null) {
+    if (widget.parcelle.polygonGeoJson == null) {
       return [];
     }
 
     try {
-      final geoJson = jsonDecode(parcelle.polygonGeoJson!);
+      final geoJson = jsonDecode(widget.parcelle.polygonGeoJson!);
       final coordinates = geoJson['coordinates'][0] as List;
 
       final points = coordinates.map<LatLng>((coordinate) {
@@ -32,7 +48,6 @@ class ParcelDetailPage extends StatelessWidget {
         return LatLng(latitude, longitude);
       }).toList();
 
-      // Le dernier point GeoJSON répète normalement le premier.
       if (points.length > 1 &&
           points.first.latitude == points.last.latitude &&
           points.first.longitude == points.last.longitude) {
@@ -82,9 +97,7 @@ class ParcelDetailPage extends StatelessWidget {
             fontWeight: FontWeight.bold,
           ),
         ),
-        iconTheme: const IconThemeData(
-          color: AppTheme.textPrimary,
-        ),
+        iconTheme: const IconThemeData(color: AppTheme.textPrimary),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 30),
@@ -101,26 +114,26 @@ class ParcelDetailPage extends StatelessWidget {
               _buildInfoRow(
                 Icons.landscape_rounded,
                 'Nom de la parcelle',
-                parcelle.nom,
+                widget.parcelle.nom,
               ),
               _buildInfoRow(
                 Icons.straighten_rounded,
                 'Superficie',
-                parcelle.superficieHa != null
-                    ? '${parcelle.superficieHa!.toStringAsFixed(4)} ha'
+                widget.parcelle.superficieHa != null
+                    ? '${widget.parcelle.superficieHa!.toStringAsFixed(4)} ha'
                     : 'Non renseignée',
               ),
               _buildInfoRow(
                 Icons.location_city_rounded,
                 'Localité',
-                parcelle.localite?.isNotEmpty == true
-                    ? parcelle.localite!
+                widget.parcelle.localite?.isNotEmpty == true
+                    ? widget.parcelle.localite!
                     : 'Non renseignée',
               ),
               _buildInfoRow(
                 Icons.calendar_today_rounded,
                 'Date de création',
-                _formatDate(parcelle.createdAt),
+                _formatDate(widget.parcelle.createdAt),
               ),
             ]),
 
@@ -133,17 +146,17 @@ class ParcelDetailPage extends StatelessWidget {
               _buildInfoRow(
                 Icons.gps_fixed_rounded,
                 'Latitude',
-                parcelle.latitude.toStringAsFixed(6),
+                widget.parcelle.latitude.toStringAsFixed(6),
               ),
               _buildInfoRow(
                 Icons.gps_fixed_rounded,
                 'Longitude',
-                parcelle.longitude.toStringAsFixed(6),
+                widget.parcelle.longitude.toStringAsFixed(6),
               ),
               _buildInfoRow(
                 Icons.my_location_rounded,
                 'Source',
-                _sourceLabel(parcelle.sourceLocalisation),
+                _sourceLabel(widget.parcelle.sourceLocalisation),
               ),
             ]),
 
@@ -203,14 +216,10 @@ class ParcelDetailPage extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.landscape_rounded,
-            color: Colors.white,
-            size: 34,
-          ),
+          const Icon(Icons.landscape_rounded, color: Colors.white, size: 34),
           const SizedBox(height: 14),
           Text(
-            parcelle.nom,
+            widget.parcelle.nom,
             style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
@@ -220,10 +229,7 @@ class ParcelDetailPage extends StatelessWidget {
           const SizedBox(height: 6),
           const Text(
             'Informations enregistrées sur cette parcelle',
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.white70,
-            ),
+            style: TextStyle(fontSize: 12, color: Colors.white70),
           ),
         ],
       ),
@@ -249,27 +255,17 @@ class ParcelDetailPage extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(18),
       ),
-      child: Column(
-        children: children,
-      ),
+      child: Column(children: children),
     );
   }
 
-  Widget _buildInfoRow(
-    IconData icon,
-    String label,
-    String value,
-  ) {
+  Widget _buildInfoRow(IconData icon, String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 9),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            color: AppTheme.primary,
-            size: 20,
-          ),
+          Icon(icon, color: AppTheme.primary, size: 20),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -299,6 +295,38 @@ class ParcelDetailPage extends StatelessWidget {
     );
   }
 
+  Widget _buildMapModeSelector() {
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<ParcelDetailMapMode>(
+        showSelectedIcon: false,
+        segments: const [
+          ButtonSegment<ParcelDetailMapMode>(
+            value: ParcelDetailMapMode.plan,
+            icon: Icon(Icons.map_outlined),
+            label: Text('Plan'),
+          ),
+          ButtonSegment<ParcelDetailMapMode>(
+            value: ParcelDetailMapMode.satellite,
+            icon: Icon(Icons.satellite_alt_outlined),
+            label: Text('Satellite'),
+          ),
+          ButtonSegment<ParcelDetailMapMode>(
+            value: ParcelDetailMapMode.hybride,
+            icon: Icon(Icons.layers_outlined),
+            label: Text('Hybride'),
+          ),
+        ],
+        selected: {_mapMode},
+        onSelectionChanged: (selection) {
+          setState(() {
+            _mapMode = selection.first;
+          });
+        },
+      ),
+    );
+  }
+
   Widget _buildPolygonMap(List<LatLng> points) {
     final center = LatLng(
       points.map((point) => point.latitude).reduce((a, b) => a + b) /
@@ -307,55 +335,94 @@ class ParcelDetailPage extends StatelessWidget {
           points.length,
     );
 
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(18),
-      child: SizedBox(
-        height: 260,
-        child: FlutterMap(
-          options: MapOptions(
-            initialCenter: center,
-            initialZoom: 16,
-          ),
-          children: [
-            TileLayer(
-                urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                userAgentPackageName: 'com.example.agri_app',
-            ),
-            PolygonLayer(
-              polygons: [
-                Polygon(
-                  points: points,
-                  color: AppTheme.primary.withValues(alpha: 0.20),
-                  borderColor: AppTheme.primary,
-                  borderStrokeWidth: 3,
-                ),
-              ],
-            ),
-            MarkerLayer(
-              markers: [
-                Marker(
-                  point: LatLng(
-                    parcelle.latitude,
-                    parcelle.longitude,
-                  ),
-                  width: 36,
-                  height: 36,
-                  child: const Icon(
-                    Icons.location_on,
-                    color: Colors.red,
-                    size: 34,
-                  ),
-                ),
-              ],
-            ),
-            RichAttributionWidget(
-              attributions: [
-                TextSourceAttribution('OpenStreetMap contributors'),
-              ],
-            ),
-          ],
+    final layers = <Widget>[];
+
+    if (_mapMode == ParcelDetailMapMode.plan) {
+      layers.add(
+        TileLayer(
+          key: const ValueKey('detail-map-plan'),
+          urlTemplate: _osmUrl,
+          userAgentPackageName: 'com.voliko.app',
+          maxZoom: 19,
         ),
+      );
+    } else {
+      layers.add(
+        TileLayer(
+          key: const ValueKey('detail-map-satellite'),
+          urlTemplate: _satelliteUrl,
+          userAgentPackageName: 'com.voliko.app',
+          maxZoom: 19,
+        ),
+      );
+
+      if (_mapMode == ParcelDetailMapMode.hybride) {
+        layers.add(
+          TileLayer(
+            key: const ValueKey('detail-map-hybrid-labels'),
+            urlTemplate: _labelsUrl,
+            userAgentPackageName: 'com.voliko.app',
+            maxZoom: 19,
+          ),
+        );
+      }
+    }
+
+    layers.add(
+      PolygonLayer(
+        polygons: [
+          Polygon(
+            points: points,
+            color: AppTheme.primary.withValues(alpha: 0.20),
+            borderColor: AppTheme.primary,
+            borderStrokeWidth: 3,
+          ),
+        ],
       ),
+    );
+
+    layers.add(
+      MarkerLayer(
+        markers: [
+          Marker(
+            point: LatLng(widget.parcelle.latitude, widget.parcelle.longitude),
+            width: 36,
+            height: 36,
+            child: const Icon(Icons.location_on, color: Colors.red, size: 34),
+          ),
+        ],
+      ),
+    );
+
+    layers.add(
+      RichAttributionWidget(
+        attributions: [
+          if (_mapMode == ParcelDetailMapMode.plan)
+            const TextSourceAttribution('© OpenStreetMap contributors')
+          else
+            const TextSourceAttribution(
+              'Sources: Esri, Vantor, Earthstar Geographics',
+            ),
+        ],
+      ),
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildMapModeSelector(),
+        const SizedBox(height: 10),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(18),
+          child: SizedBox(
+            height: 280,
+            child: FlutterMap(
+              options: MapOptions(initialCenter: center, initialZoom: 16),
+              children: layers,
+            ),
+          ),
+        ),
+      ],
     );
   }
 
@@ -398,11 +465,7 @@ class ParcelDetailPage extends StatelessWidget {
     );
   }
 
-  Widget _buildComingSoonCard(
-    IconData icon,
-    String title,
-    String description,
-  ) {
+  Widget _buildComingSoonCard(IconData icon, String title, String description) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16),
@@ -413,11 +476,7 @@ class ParcelDetailPage extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            icon,
-            color: AppTheme.primary,
-            size: 25,
-          ),
+          Icon(icon, color: AppTheme.primary, size: 25),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

@@ -1,4 +1,3 @@
-
 import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
@@ -10,6 +9,8 @@ import 'package:latlong2/latlong.dart';
 
 import '../../core/theme/app_theme.dart';
 import 'models/parcel_map_result.dart';
+
+enum MapDisplayMode { plan, satellite, hybride }
 
 class PlaceSuggestion {
   final String name;
@@ -34,23 +35,22 @@ class SelectLocationPage extends StatefulWidget {
   });
 
   @override
-  State<SelectLocationPage> createState() =>
-      _SelectLocationPageState();
+  State<SelectLocationPage> createState() => _SelectLocationPageState();
 }
 
 class _SelectLocationPageState extends State<SelectLocationPage> {
   late LatLng selectedPosition;
 
   final MapController _mapController = MapController();
-  final TextEditingController _searchController =
-      TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   Timer? _debounce;
 
   List<PlaceSuggestion> _suggestions = [];
   final List<LatLng> _polygonPoints = [];
 
-  bool isSatellite = false;
+  MapDisplayMode _mapMode = MapDisplayMode.plan;
+
   bool isSearching = false;
   bool isDrawingPolygon = false;
   bool isPolygonClosed = false;
@@ -61,8 +61,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
 
   static const double _earthRadius = 6378137;
 
-  static const String osmUrl =
-      'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  static const String osmUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
   static const String satelliteUrl =
       'https://server.arcgisonline.com/ArcGIS/rest/services/'
@@ -123,9 +122,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
 
   void _closePolygon() {
     if (_polygonPoints.length < 3) {
-      _showMessage(
-        'Ajoute au moins trois points pour fermer le contour.',
-      );
+      _showMessage('Ajoute au moins trois points pour fermer le contour.');
       return;
     }
 
@@ -162,8 +159,6 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
     return degrees * math.pi / 180;
   }
 
-  /// Calcule une superficie sphérique approximative à partir
-  /// des coordonnées géographiques du contour.
   double _calculateAreaHa() {
     if (_polygonPoints.length < 3) return 0;
 
@@ -171,8 +166,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
 
     for (int i = 0; i < _polygonPoints.length; i++) {
       final current = _polygonPoints[i];
-      final next =
-          _polygonPoints[(i + 1) % _polygonPoints.length];
+      final next = _polygonPoints[(i + 1) % _polygonPoints.length];
 
       final latitude1 = _toRadians(current.latitude);
       final latitude2 = _toRadians(next.latitude);
@@ -180,26 +174,21 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
       final longitude1 = _toRadians(current.longitude);
       final longitude2 = _toRadians(next.longitude);
 
-      sum += (longitude2 - longitude1) *
+      sum +=
+          (longitude2 - longitude1) *
           (2 + math.sin(latitude1) + math.sin(latitude2));
     }
 
-    final areaM2 =
-        (sum.abs() * _earthRadius * _earthRadius) / 2;
+    final areaM2 = (sum.abs() * _earthRadius * _earthRadius) / 2;
 
     return areaM2 / 10000;
   }
 
   String _buildPolygonGeoJson() {
     final coordinates = _polygonPoints
-        .map((point) => [
-              point.longitude,
-              point.latitude,
-            ])
+        .map((point) => [point.longitude, point.latitude])
         .toList();
 
-    // GeoJSON exige que le dernier point soit identique
-    // au premier pour fermer l'anneau.
     coordinates.add([
       _polygonPoints.first.longitude,
       _polygonPoints.first.latitude,
@@ -213,18 +202,14 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
 
   void _confirmSelection() {
     if (_polygonPoints.isNotEmpty && !isPolygonClosed) {
-      _showMessage(
-        'Ferme le contour avant de confirmer la parcelle.',
-      );
+      _showMessage('Ferme le contour avant de confirmer la parcelle.');
       return;
     }
 
     final result = ParcelMapResult(
       position: selectedPosition,
-      polygonGeoJson:
-          isPolygonClosed ? _buildPolygonGeoJson() : null,
-      superficieHa:
-          isPolygonClosed ? _calculateAreaHa() : null,
+      polygonGeoJson: isPolygonClosed ? _buildPolygonGeoJson() : null,
+      superficieHa: isPolygonClosed ? _calculateAreaHa() : null,
     );
 
     Navigator.pop<ParcelMapResult>(context, result);
@@ -264,35 +249,25 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
     final requestId = ++_searchRequestId;
 
     try {
-      final uri = Uri.https(
-        'photon.komoot.io',
-        '/api/',
-        {
-          'q': query,
-          'limit': '7',
-          'lang': 'fr',
-          'countrycode': 'MG',
-          'lat': selectedPosition.latitude.toString(),
-          'lon': selectedPosition.longitude.toString(),
-          'zoom': '10',
-        },
-      );
+      final uri = Uri.https('photon.komoot.io', '/api/', {
+        'q': query,
+        'limit': '7',
+        'lang': 'fr',
+        'countrycode': 'MG',
+        'lat': selectedPosition.latitude.toString(),
+        'lon': selectedPosition.longitude.toString(),
+        'zoom': '10',
+      });
 
       final response = await http
-          .get(
-            uri,
-            headers: {
-              'User-Agent': 'VOLIKO/0.1.0',
-            },
-          )
+          .get(uri, headers: {'User-Agent': 'VOLIKO/0.1.0'})
           .timeout(const Duration(seconds: 15));
 
       if (response.statusCode != 200) {
         throw Exception('Service de recherche indisponible.');
       }
 
-      final data =
-          jsonDecode(response.body) as Map<String, dynamic>;
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
 
       final features = data['features'] as List<dynamic>? ?? [];
 
@@ -300,12 +275,10 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
 
       for (final feature in features) {
         final properties =
-            (feature['properties'] as Map?)
-                    ?.cast<String, dynamic>() ??
-                <String, dynamic>{};
+            (feature['properties'] as Map?)?.cast<String, dynamic>() ??
+            <String, dynamic>{};
 
-        final geometry =
-            feature['geometry'] as Map<String, dynamic>?;
+        final geometry = feature['geometry'] as Map<String, dynamic>?;
 
         final coordinates = geometry?['coordinates'] as List?;
 
@@ -320,19 +293,21 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
 
         if (name.trim().isEmpty) continue;
 
-        final details = [
-          properties['street'],
-          properties['city'],
-          properties['county'],
-          properties['state'],
-          properties['country'],
-        ]
-            .where((value) =>
-                value != null &&
-                value.toString().trim().isNotEmpty)
-            .map((value) => value.toString().trim())
-            .toSet()
-            .join(', ');
+        final details =
+            [
+                  properties['street'],
+                  properties['city'],
+                  properties['county'],
+                  properties['state'],
+                  properties['country'],
+                ]
+                .where(
+                  (value) =>
+                      value != null && value.toString().trim().isNotEmpty,
+                )
+                .map((value) => value.toString().trim())
+                .toSet()
+                .join(', ');
 
         results.add(
           PlaceSuggestion(
@@ -356,8 +331,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
       setState(() {
         _suggestions = [];
         isSearching = false;
-        searchError =
-            'Impossible de rechercher ce lieu. Vérifie ta connexion.';
+        searchError = 'Impossible de rechercher ce lieu. Vérifie ta connexion.';
       });
     }
   }
@@ -398,10 +372,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          duration: const Duration(seconds: 2),
-        ),
+        SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
       );
   }
 
@@ -423,8 +394,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
         child: ListView.separated(
           shrinkWrap: true,
           itemCount: _suggestions.length,
-          separatorBuilder: (context, index) =>
-              const Divider(height: 1),
+          separatorBuilder: (context, index) => const Divider(height: 1),
           itemBuilder: (context, index) {
             final place = _suggestions[index];
 
@@ -442,9 +412,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
                   overflow: TextOverflow.ellipsis,
                 ),
                 subtitle: Text(
-                  place.details.isEmpty
-                      ? 'Madagascar'
-                      : place.details,
+                  place.details.isEmpty ? 'Madagascar' : place.details,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -457,9 +425,41 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
     );
   }
 
+  Widget _buildMapModeSelector() {
+    return SizedBox(
+      width: double.infinity,
+      child: SegmentedButton<MapDisplayMode>(
+        showSelectedIcon: false,
+        segments: const [
+          ButtonSegment<MapDisplayMode>(
+            value: MapDisplayMode.plan,
+            icon: Icon(Icons.map_outlined),
+            label: Text('Plan'),
+          ),
+          ButtonSegment<MapDisplayMode>(
+            value: MapDisplayMode.satellite,
+            icon: Icon(Icons.satellite_alt_outlined),
+            label: Text('Satellite'),
+          ),
+          ButtonSegment<MapDisplayMode>(
+            value: MapDisplayMode.hybride,
+            icon: Icon(Icons.layers_outlined),
+            label: Text('Hybride'),
+          ),
+        ],
+        selected: {_mapMode},
+        onSelectionChanged: (selection) {
+          setState(() {
+            _mapMode = selection.first;
+          });
+        },
+      ),
+    );
+  }
+
   Widget _buildTopPanel() {
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxHeight: 260),
+      constraints: const BoxConstraints(maxHeight: 310),
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 10),
         child: Column(
@@ -484,7 +484,6 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
               ),
             ),
             const SizedBox(height: 10),
-
             TextField(
               controller: _searchController,
               onChanged: _onSearchChanged,
@@ -498,9 +497,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
                         child: SizedBox(
                           width: 18,
                           height: 18,
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                          ),
+                          child: CircularProgressIndicator(strokeWidth: 2),
                         ),
                       )
                     : IconButton(
@@ -515,23 +512,16 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
                 ),
               ),
             ),
-
             _buildSearchSuggestions(),
-
             if (searchError != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
                   searchError!,
-                  style: const TextStyle(
-                    color: Colors.red,
-                    fontSize: 12,
-                  ),
+                  style: const TextStyle(color: Colors.red, fontSize: 12),
                 ),
               ),
-
             const SizedBox(height: 10),
-
             Row(
               children: [
                 Expanded(
@@ -549,43 +539,20 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
                         label: Text('Contour'),
                       ),
                     ],
-                    selected: {
-                      isDrawingPolygon ? 'contour' : 'position',
-                    },
+                    selected: {isDrawingPolygon ? 'contour' : 'position'},
                     onSelectionChanged: (selection) {
                       FocusScope.of(context).unfocus();
 
                       setState(() {
-                        isDrawingPolygon =
-                            selection.first == 'contour';
+                        isDrawingPolygon = selection.first == 'contour';
                       });
                     },
                   ),
                 ),
-                const SizedBox(width: 8),
-                SegmentedButton<bool>(
-                  showSelectedIcon: false,
-                  segments: const [
-                    ButtonSegment<bool>(
-                      value: false,
-                      icon: Icon(Icons.map_outlined),
-                      label: Text('Plan'),
-                    ),
-                    ButtonSegment<bool>(
-                      value: true,
-                      icon: Icon(Icons.satellite_alt),
-                      label: Text('Satellite'),
-                    ),
-                  ],
-                  selected: {isSatellite},
-                  onSelectionChanged: (selection) {
-                    setState(() {
-                      isSatellite = selection.first;
-                    });
-                  },
-                ),
               ],
             ),
+            const SizedBox(height: 10),
+            _buildMapModeSelector(),
           ],
         ),
       ),
@@ -621,20 +588,17 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
       runSpacing: 6,
       children: [
         ElevatedButton.icon(
-          onPressed:
-              _polygonPoints.length >= 3 ? _closePolygon : null,
+          onPressed: _polygonPoints.length >= 3 ? _closePolygon : null,
           icon: const Icon(Icons.check),
           label: const Text('Fermer le contour'),
         ),
         OutlinedButton.icon(
-          onPressed:
-              _polygonPoints.isNotEmpty ? _removeLastPoint : null,
+          onPressed: _polygonPoints.isNotEmpty ? _removeLastPoint : null,
           icon: const Icon(Icons.undo),
           label: const Text('Annuler le dernier point'),
         ),
         OutlinedButton.icon(
-          onPressed:
-              _polygonPoints.isNotEmpty ? _clearPolygon : null,
+          onPressed: _polygonPoints.isNotEmpty ? _clearPolygon : null,
           icon: const Icon(Icons.delete_outline),
           label: const Text('Effacer'),
         ),
@@ -650,9 +614,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
       decoration: const BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(20),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
         boxShadow: [
           BoxShadow(
             color: Color(0x14000000),
@@ -686,10 +648,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
             ] else ...[
               Row(
                 children: [
-                  const Icon(
-                    Icons.polyline,
-                    color: AppTheme.primary,
-                  ),
+                  const Icon(Icons.polyline, color: AppTheme.primary),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -715,9 +674,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
               const SizedBox(height: 8),
               _buildPolygonControls(),
             ],
-
             const SizedBox(height: 10),
-
             SizedBox(
               width: double.infinity,
               height: 48,
@@ -738,27 +695,41 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
   }
 
   // ------------------------------------------------------------
-  // CARTE
+  // COUCHES CARTOGRAPHIQUES
   // ------------------------------------------------------------
 
   List<Widget> _buildMapLayers() {
-    final layers = <Widget>[
-      TileLayer(
-        key: ValueKey(isSatellite),
-        urlTemplate: isSatellite ? satelliteUrl : osmUrl,
-        userAgentPackageName: 'com.example.agri_app',
-        maxZoom: 19,
-      ),
-    ];
+    final layers = <Widget>[];
 
-    if (isSatellite) {
+    if (_mapMode == MapDisplayMode.plan) {
       layers.add(
         TileLayer(
-          urlTemplate: labelsUrl,
-          userAgentPackageName: 'com.example.agri_app',
+          key: const ValueKey('map-plan'),
+          urlTemplate: osmUrl,
+          userAgentPackageName: 'com.voliko.app',
           maxZoom: 19,
         ),
       );
+    } else {
+      layers.add(
+        TileLayer(
+          key: const ValueKey('map-satellite'),
+          urlTemplate: satelliteUrl,
+          userAgentPackageName: 'com.voliko.app',
+          maxZoom: 19,
+        ),
+      );
+
+      if (_mapMode == MapDisplayMode.hybride) {
+        layers.add(
+          TileLayer(
+            key: const ValueKey('map-hybrid-labels'),
+            urlTemplate: labelsUrl,
+            userAgentPackageName: 'com.voliko.app',
+            maxZoom: 19,
+          ),
+        );
+      }
     }
 
     if (_polygonPoints.length >= 3 && isPolygonClosed) {
@@ -767,7 +738,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
           polygons: [
             Polygon(
               points: _polygonPoints,
-              color: AppTheme.primary.withOpacity(0.20),
+              color: AppTheme.primary.withValues(alpha: 0.20),
               borderColor: AppTheme.primary,
               borderStrokeWidth: 3,
             ),
@@ -798,11 +769,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
         width: 50,
         height: 60,
         alignment: Alignment.topCenter,
-        child: const Icon(
-          Icons.location_on,
-          color: Colors.red,
-          size: 48,
-        ),
+        child: const Icon(Icons.location_on, color: Colors.red, size: 48),
       ),
     ];
 
@@ -816,10 +783,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
             decoration: BoxDecoration(
               color: Colors.white,
               shape: BoxShape.circle,
-              border: Border.all(
-                color: AppTheme.primary,
-                width: 2,
-              ),
+              border: Border.all(color: AppTheme.primary, width: 2),
             ),
             alignment: Alignment.center,
             child: Text(
@@ -840,13 +804,11 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
     layers.add(
       RichAttributionWidget(
         attributions: [
-          if (isSatellite)
-            const TextSourceAttribution(
-              'Sources: Esri, Vantor, Earthstar Geographics',
-            )
+          if (_mapMode == MapDisplayMode.plan)
+            const TextSourceAttribution('© OpenStreetMap contributors')
           else
             const TextSourceAttribution(
-              '© OpenStreetMap contributors',
+              'Sources: Esri, Vantor, Earthstar Geographics',
             ),
         ],
       ),
@@ -857,8 +819,7 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
 
   @override
   Widget build(BuildContext context) {
-    final keyboardVisible =
-        MediaQuery.of(context).viewInsets.bottom > 0;
+    final keyboardVisible = MediaQuery.of(context).viewInsets.bottom > 0;
 
     return Scaffold(
       backgroundColor: AppTheme.background,
@@ -871,7 +832,6 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
         child: Column(
           children: [
             _buildTopPanel(),
-
             Expanded(
               child: FlutterMap(
                 mapController: _mapController,
@@ -886,7 +846,6 @@ class _SelectLocationPageState extends State<SelectLocationPage> {
                 children: _buildMapLayers(),
               ),
             ),
-
             if (!keyboardVisible) _buildBottomPanel(),
           ],
         ),
