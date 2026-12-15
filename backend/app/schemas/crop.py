@@ -5,15 +5,11 @@ from pydantic import BaseModel, Field
 
 
 class NumericRange(BaseModel):
-    """Intervalle numérique avec bornes éventuellement inconnues."""
-
     minimum: Optional[float] = None
     maximum: Optional[float] = None
 
 
 class NumericRequirement(BaseModel):
-    """Exigence agronomique exprimée par une valeur numérique."""
-
     variable: str
     unit: str
 
@@ -28,8 +24,6 @@ class NumericRequirement(BaseModel):
 
 
 class CategoricalRequirement(BaseModel):
-    """Exigence agronomique exprimée par une catégorie."""
-
     variable: str
 
     preferred_values: List[str] = Field(default_factory=list)
@@ -53,15 +47,19 @@ class ClimateRequirements(BaseModel):
     categorical: List[CategoricalRequirement] = Field(default_factory=list)
 
 
+class TerrainRequirements(BaseModel):
+    numeric: List[NumericRequirement] = Field(default_factory=list)
+    categorical: List[CategoricalRequirement] = Field(default_factory=list)
+
+
 class AgronomicRequirements(BaseModel):
     soil: SoilRequirements = Field(default_factory=SoilRequirements)
     water: WaterRequirements = Field(default_factory=WaterRequirements)
     climate: ClimateRequirements = Field(default_factory=ClimateRequirements)
+    terrain: TerrainRequirements = Field(default_factory=TerrainRequirements)
 
 
 class ProductionSystemProfile(BaseModel):
-    """Profil d'une culture dans un système de production donné."""
-
     id: str
     name: str
     description: Optional[str] = None
@@ -74,8 +72,6 @@ class ProductionSystemProfile(BaseModel):
 
 
 class CropProfile(BaseModel):
-    """Profil agronomique complet d'une culture."""
-
     id: str
     name: str
     scientific_name: Optional[str] = None
@@ -97,8 +93,6 @@ class CropProfile(BaseModel):
 
 
 class AgronomicReference(BaseModel):
-    """Source documentaire justifiant une information agronomique."""
-
     id: str
     title: str
     authors: List[str] = Field(default_factory=list)
