@@ -35,6 +35,7 @@ class NumericRequirement(BaseModel):
     evidence_notes: Optional[str] = None
 
 
+
 class CategoricalRequirement(BaseModel):
     variable: str
 
@@ -43,6 +44,10 @@ class CategoricalRequirement(BaseModel):
     marginal_values: List[str] = Field(default_factory=list)
     unsuitable_values: List[str] = Field(default_factory=list)
 
+    measurement_method: Optional[str] = None
+    measurement_basis: Optional[str] = None
+    depth_cm: Optional[NumericRange] = None
+
     source_ids: List[str] = Field(default_factory=list)
     evidence_status: Literal[
         "documented",
@@ -50,6 +55,7 @@ class CategoricalRequirement(BaseModel):
         "not_applicable"
     ] = "to_validate"
     evidence_notes: Optional[str] = None
+
 
 
 class SoilRequirements(BaseModel):

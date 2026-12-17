@@ -17,7 +17,42 @@
       "requirements": {
         "soil": {
           "numeric": [],
-          "categorical": []
+          "categorical": [
+            {
+              "variable": "texture_class",
+              "preferred_values": [
+                "Clay",
+                "Silty Clay",
+                "Silty Clay Loam",
+                "Loam"
+              ],
+              "acceptable_values": [
+                "Sandy Clay",
+                "Sandy Clay Loam",
+                "Silt Loam",
+                "Silt"
+              ],
+              "marginal_values": [
+                "Sandy Loam"
+              ],
+              "unsuitable_values": [
+                "Sand",
+                "Loamy Sand"
+              ],
+              "measurement_method": "Classification texturale USDA fournie par iSDAsoil",
+              "measurement_basis": "Classe texturale estimée à partir de la distribution granulométrique. Correspondance des classes USDA avec les classes FAO du tableau 6 relatif au riz aménagé.",
+              "depth_cm": {
+                "minimum": 0,
+                "maximum": 20
+              },
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5",
+                "ISDA_TEXTURE_CLASS_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes issues de l'exemple FAO international pour le bunded rice. Elles ne constituent pas encore des seuils validés pour toutes les régions et variétés de Madagascar. iSDAsoil fournit également une classe distincte à 20-50 cm : cette seconde profondeur devra être évaluée séparément. La texture seule ne permet pas de conclure sur la perméabilité réelle, l'infiltration ou la capacité de maintenir une lame d'eau."
+            }
+          ]
         },
         "water": {
           "numeric": [],
@@ -158,6 +193,7 @@
     "FAO_LAND_EVAL_STEP5",
     "FAO_SURFACE_IRRIGATION_SOIL_001",
     "DGM_RICE_CALENDAR_MG_2025_2026",
-    "FAO_PADDY_SOIL_SURVEY_001"
+    "FAO_PADDY_SOIL_SURVEY_001",
+    "ISDA_TEXTURE_CLASS_001"
   ]
 }

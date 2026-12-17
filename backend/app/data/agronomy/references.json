@@ -136,5 +136,17 @@
     "url": "https://www.fao.org/4/ar121e/ar121e.pdf",
     "geographical_scope": "International",
     "notes": "Souligne l'importance de la perméabilité, de l'infiltration, des couches peu perméables et de la capacité à maintenir l'eau en surface dans les parcelles de riz irrigué."
+  },
+  {
+    "id": "ISDA_TEXTURE_CLASS_001",
+    "title": "African soil properties and nutrients mapped at 30 m spatial resolution using two-scale ensemble machine learning",
+    "authors": [
+      "Hengl et al."
+    ],
+    "year": 2021,
+    "publisher": "Scientific Reports",
+    "url": "https://doi.org/10.1038/s41598-021-85639-y",
+    "geographical_scope": "Afrique",
+    "notes": "Source scientifique de la cartographie iSDAsoil à environ 30 m. La couche texture_class fournit des classes texturales USDA pour les profondeurs 0-20 cm et 20-50 cm. Les valeurs sont des estimations spatialisées et non des analyses directes de laboratoire."
   }
 ]
