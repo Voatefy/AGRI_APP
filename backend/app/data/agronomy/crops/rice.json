@@ -28,7 +28,43 @@
           "categorical": []
         },
         "terrain": {
-          "numeric": [],
+          "numeric": [
+            {
+              "variable": "slope_angle",
+              "unit": "degrees",
+              "preferred": {
+                "minimum": 0,
+                "maximum": 1,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "acceptable": {
+                "minimum": 1,
+                "maximum": 2,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "marginal": {
+                "minimum": 2,
+                "maximum": 6,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "unsuitable": {
+                "minimum": 6,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "measurement_method": "Estimation géospatiale de la pente",
+              "measurement_basis": "Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle.",
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Seuils issus de l'exemple FAO de classification des terres pour le riz aménagé (bunded rice). Référence internationale à adapter et valider pour les conditions de Madagascar. Ne pas confondre degrés et pourcentage. L'évaluation d'une parcelle doit tenir compte de la variabilité spatiale si son polygone est disponible."
+            }
+          ],
           "categorical": []
         }
       }

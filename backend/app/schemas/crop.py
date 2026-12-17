@@ -7,6 +7,8 @@ from pydantic import BaseModel, Field
 class NumericRange(BaseModel):
     minimum: Optional[float] = None
     maximum: Optional[float] = None
+    minimum_inclusive: bool = True
+    maximum_inclusive: bool = True
 
 
 class NumericRequirement(BaseModel):
@@ -17,6 +19,7 @@ class NumericRequirement(BaseModel):
     preferred: Optional[NumericRange] = None
     acceptable: Optional[NumericRange] = None
     marginal: Optional[NumericRange] = None
+    unsuitable: Optional[NumericRange] = None
 
     measurement_method: Optional[str] = None
     measurement_basis: Optional[str] = None
@@ -38,6 +41,7 @@ class CategoricalRequirement(BaseModel):
     preferred_values: List[str] = Field(default_factory=list)
     acceptable_values: List[str] = Field(default_factory=list)
     marginal_values: List[str] = Field(default_factory=list)
+    unsuitable_values: List[str] = Field(default_factory=list)
 
     source_ids: List[str] = Field(default_factory=list)
     evidence_status: Literal[
