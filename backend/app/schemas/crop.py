@@ -13,14 +13,23 @@ class NumericRequirement(BaseModel):
     variable: str
     unit: str
 
+    # Classes de convenance agronomique
     preferred: Optional[NumericRange] = None
     acceptable: Optional[NumericRange] = None
+    marginal: Optional[NumericRange] = None
 
     measurement_method: Optional[str] = None
     measurement_basis: Optional[str] = None
     depth_cm: Optional[NumericRange] = None
 
+    # Traçabilité documentaire
     source_ids: List[str] = Field(default_factory=list)
+    evidence_status: Literal[
+        "documented",
+        "to_validate",
+        "not_applicable"
+    ] = "to_validate"
+    evidence_notes: Optional[str] = None
 
 
 class CategoricalRequirement(BaseModel):
@@ -28,8 +37,15 @@ class CategoricalRequirement(BaseModel):
 
     preferred_values: List[str] = Field(default_factory=list)
     acceptable_values: List[str] = Field(default_factory=list)
+    marginal_values: List[str] = Field(default_factory=list)
 
     source_ids: List[str] = Field(default_factory=list)
+    evidence_status: Literal[
+        "documented",
+        "to_validate",
+        "not_applicable"
+    ] = "to_validate"
+    evidence_notes: Optional[str] = None
 
 
 class SoilRequirements(BaseModel):
