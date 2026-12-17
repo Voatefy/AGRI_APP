@@ -1,9 +1,10 @@
-
 [
   {
     "id": "ISDA_API_001",
     "title": "iSDAsoil Developer Portal",
-    "authors": ["iSDA"],
+    "authors": [
+      "iSDA"
+    ],
     "publisher": "iSDA",
     "url": "https://www.isda-africa.com/isdasoil/developer/",
     "geographical_scope": "Afrique",
@@ -12,7 +13,9 @@
   {
     "id": "ISDA_FAQ_001",
     "title": "iSDAsoil Frequently Asked Questions",
-    "authors": ["iSDA"],
+    "authors": [
+      "iSDA"
+    ],
     "publisher": "iSDA",
     "url": "https://www.isda-africa.com/isdasoil/faq/",
     "geographical_scope": "Afrique",
@@ -21,7 +24,9 @@
   {
     "id": "FAO_FLE_2025",
     "title": "Framework for Land Evaluation",
-    "authors": ["FAO"],
+    "authors": [
+      "FAO"
+    ],
     "year": 2025,
     "publisher": "Food and Agriculture Organization of the United Nations",
     "url": "https://www.fao.org/land-water/land/land-governance-and-planning/land-resources-planning-toolbox/detail/framework-for-land-evaluation-(fle)/en",
@@ -31,7 +36,9 @@
   {
     "id": "FAO_LAND_EVAL_GUIDE",
     "title": "Guidelines for Land Evaluation for Irrigated Agriculture - Procedures for Land Evaluation",
-    "authors": ["FAO"],
+    "authors": [
+      "FAO"
+    ],
     "publisher": "Food and Agriculture Organization of the United Nations",
     "url": "https://www.fao.org/4/x5648e/x5648e05.htm",
     "geographical_scope": "International",
@@ -40,7 +47,9 @@
   {
     "id": "FAO_RICE_ECOLOGY_001",
     "title": "Wetland Characterization and Classification for Sustainable Agricultural Development",
-    "authors": ["FAO"],
+    "authors": [
+      "FAO"
+    ],
     "publisher": "Food and Agriculture Organization of the United Nations",
     "url": "https://www.fao.org/4/x6611e/x6611e03c.htm",
     "geographical_scope": "International",
@@ -49,7 +58,9 @@
   {
     "id": "DROGE_MADAGASCAR_RICE_2022",
     "title": "Constraints on Rice Cultivation in Eastern Madagascar: Which Factors Matter to Smallholders, and Which Influence Food Security?",
-    "authors": ["Dröge, S. et al."],
+    "authors": [
+      "Dröge, S. et al."
+    ],
     "year": 2022,
     "publisher": "Human Ecology, Springer Nature",
     "url": "https://doi.org/10.1007/s10745-022-00336-2",
@@ -59,7 +70,9 @@
   {
     "id": "IRRI_RICE_ALMANAC_001",
     "title": "Rice Almanac: Source Book for One of the Most Important Economic Activities on Earth",
-    "authors": ["International Rice Research Institute et al."],
+    "authors": [
+      "International Rice Research Institute et al."
+    ],
     "publisher": "International Rice Research Institute",
     "geographical_scope": "International avec données sur Madagascar",
     "url": "https://ageconsearch.umn.edu/record/164484/",
@@ -68,10 +81,60 @@
   {
     "id": "FAO_MADAGASCAR_RICE_001",
     "title": "Madagascar - Rice production practices and constraints",
-    "authors": ["FAO"],
+    "authors": [
+      "FAO"
+    ],
     "publisher": "Food and Agriculture Organization of the United Nations",
     "geographical_scope": "Madagascar",
     "url": "https://www.fao.org/4/y4347e/y4347e13.htm",
     "notes": "Informations sur les pratiques de production, les écologies rizicoles, les contraintes de production et les variétés cultivées à Madagascar."
+  },
+  {
+    "id": "FAO_LAND_EVAL_STEP5",
+    "title": "Step 5. Evaluate land suitability",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/T0715e/t0715e06.htm",
+    "geographical_scope": "International",
+    "notes": "Méthodologie de classification des terres S1, S2, S3 et N. Présente un exemple de critères pour le riz en parcelle aménagée. Les seuils doivent être adaptés au contexte du système de production évalué."
+  },
+  {
+    "id": "FAO_SURFACE_IRRIGATION_SOIL_001",
+    "title": "Chapter 3: Soil and terrain suitability for surface irrigation",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/w4347e/w4347e08.htm",
+    "geographical_scope": "International",
+    "notes": "Critères de terrain et de sol pour l'irrigation de surface, avec une colonne spécifique au riz inondé. Les hypothèses incluent une infrastructure d'irrigation existante et une eau de bonne qualité."
+  },
+  {
+    "id": "DGM_RICE_CALENDAR_MG_2025_2026",
+    "title": "Calendriers culturaux - Riz selon les perspectives climatiques de la saison chaude et humide 2025-2026",
+    "authors": [
+      "Ministère de l'Agriculture et de l'Élevage",
+      "Ministère des Transports et de la Météorologie",
+      "Direction Générale de la Météorologie",
+      "FOFIFA"
+    ],
+    "year": 2025,
+    "publisher": "Météo Madagascar et partenaires institutionnels",
+    "url": "https://www.meteomadagascar.mg/wp-content/uploads/Calendriers_culturaux-Riz-2025-2026.pdf",
+    "geographical_scope": "Madagascar",
+    "notes": "Calendriers régionaux pour les systèmes rizicoles pluviaux de bas-fond et de tanety. Les recommandations sont liées aux perspectives climatiques de la saison 2025-2026 et ne constituent pas des seuils permanents nationaux."
+  },
+  {
+    "id": "FAO_PADDY_SOIL_SURVEY_001",
+    "title": "Soil survey investigations for irrigation - Soils Bulletin No. 42",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/ar121e/ar121e.pdf",
+    "geographical_scope": "International",
+    "notes": "Souligne l'importance de la perméabilité, de l'infiltration, des couches peu perméables et de la capacité à maintenir l'eau en surface dans les parcelles de riz irrigué."
   }
 ]

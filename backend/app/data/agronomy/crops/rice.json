@@ -11,7 +11,9 @@
       "id": "rice_irrigated_lowland",
       "name": "Riz irrigué de bas-fond",
       "description": "Culture du riz dans une parcelle de bas-fond disposant d'un système d'irrigation permettant de contrôler l'approvisionnement en eau.",
-      "geographical_validity": ["Madagascar"],
+      "geographical_validity": [
+        "Madagascar"
+      ],
       "requirements": {
         "soil": {
           "numeric": [],
@@ -35,7 +37,9 @@
       "id": "rice_rainfed_lowland",
       "name": "Riz pluvial de bas-fond",
       "description": "Culture du riz en bas-fond dépendant principalement des précipitations et des conditions hydriques naturelles de la parcelle.",
-      "geographical_validity": ["Madagascar"],
+      "geographical_validity": [
+        "Madagascar"
+      ],
       "requirements": {
         "soil": {
           "numeric": [],
@@ -59,7 +63,9 @@
       "id": "rice_rainfed_upland",
       "name": "Riz pluvial de hauteur (tanety)",
       "description": "Culture du riz sur des terres non inondées, dépendant principalement des précipitations et de la capacité du sol à retenir l'eau.",
-      "geographical_validity": ["Madagascar"],
+      "geographical_validity": [
+        "Madagascar"
+      ],
       "requirements": {
         "soil": {
           "numeric": [],
@@ -83,7 +89,9 @@
       "id": "rice_tavy",
       "name": "Riz de tavy",
       "description": "Système rizicole traditionnel associé à la culture sur abattis-brûlis. Profil documentaire distinct pour caractériser les parcelles concernées et leurs contraintes environnementales. Ce système n'est pas une pratique à promouvoir par VOLIKO.",
-      "geographical_validity": ["Madagascar"],
+      "geographical_validity": [
+        "Madagascar"
+      ],
       "requirements": {
         "soil": {
           "numeric": [],
@@ -110,6 +118,10 @@
     "FAO_RICE_ECOLOGY_001",
     "DROGE_MADAGASCAR_RICE_2022",
     "IRRI_RICE_ALMANAC_001",
-    "FAO_MADAGASCAR_RICE_001"
+    "FAO_MADAGASCAR_RICE_001",
+    "FAO_LAND_EVAL_STEP5",
+    "FAO_SURFACE_IRRIGATION_SOIL_001",
+    "DGM_RICE_CALENDAR_MG_2025_2026",
+    "FAO_PADDY_SOIL_SURVEY_001"
   ]
 }
