@@ -148,5 +148,27 @@
     "url": "https://doi.org/10.1038/s41598-021-85639-y",
     "geographical_scope": "Afrique",
     "notes": "Source scientifique de la cartographie iSDAsoil à environ 30 m. La couche texture_class fournit des classes texturales USDA pour les profondeurs 0-20 cm et 20-50 cm. Les valeurs sont des estimations spatialisées et non des analyses directes de laboratoire."
+  },
+  {
+    "id": "FAO_SOIL_EFFECTIVE_DEPTH_001",
+    "title": "Soil survey investigations for irrigation - Soils Bulletin No. 42",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/ar121e/ar121e.pdf",
+    "geographical_scope": "International",
+    "notes": "Définit la profondeur effective comme la profondeur de sol réellement exploitable par les racines. Décrit les obstacles mécaniques, chimiques et liés au drainage qui peuvent limiter la pénétration racinaire."
+  },
+  {
+    "id": "FAO_DRAINAGE_CLASSES_001",
+    "title": "Land Resource Survey and Evaluation for Agricultural Projects",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/ar871e/ar871e.pdf",
+    "geographical_scope": "International",
+    "notes": "Décrit les classes de drainage des sols, notamment le drainage excessif, bon, modérément bon, imparfait et mauvais. Les classes caractérisent la vitesse d'évacuation de l'eau et la durée de saturation du sol."
   }
 ]

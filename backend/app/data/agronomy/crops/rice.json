@@ -16,7 +16,45 @@
       ],
       "requirements": {
         "soil": {
-          "numeric": [],
+          "numeric": [
+            {
+              "variable": "effective_soil_depth",
+              "unit": "cm",
+              "preferred": {
+                "minimum": 80.0,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "acceptable": {
+                "minimum": 60.0,
+                "maximum": 80.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "marginal": {
+                "minimum": 40.0,
+                "maximum": 60.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "unsuitable": {
+                "minimum": 0.0,
+                "maximum": 40.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "measurement_method": "Observation d'un profil pédologique ou mesure de terrain permettant d'identifier la profondeur réellement exploitable par les racines",
+              "measurement_basis": "Épaisseur de sol pénétrable par les racines avant rencontre d'une limitation physique ou chimique importante. Ne correspond pas automatiquement à la profondeur jusqu'à la roche mère.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5",
+                "FAO_SOIL_EFFECTIVE_DEPTH_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes issues du tableau 6 de la FAO pour le bunded rice : S1 >80 cm ; S2 60-80 cm ; S3 40-60 cm ; N <40 cm. Convention de limites retenue pour éviter les chevauchements : 60 et 80 cm appartiennent à S2. Seuils internationaux à adapter et valider pour Madagascar. La profondeur bedrock_depth d'iSDAsoil peut fournir un indice complémentaire, mais ne mesure pas directement la profondeur effective."
+            }
+          ],
           "categorical": [
             {
               "variable": "texture_class",
@@ -42,8 +80,10 @@
               "measurement_method": "Classification texturale USDA fournie par iSDAsoil",
               "measurement_basis": "Classe texturale estimée à partir de la distribution granulométrique. Correspondance des classes USDA avec les classes FAO du tableau 6 relatif au riz aménagé.",
               "depth_cm": {
-                "minimum": 0,
-                "maximum": 20
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
               },
               "source_ids": [
                 "FAO_LAND_EVAL_STEP5",
@@ -51,6 +91,30 @@
               ],
               "evidence_status": "documented",
               "evidence_notes": "Classes issues de l'exemple FAO international pour le bunded rice. Elles ne constituent pas encore des seuils validés pour toutes les régions et variétés de Madagascar. iSDAsoil fournit également une classe distincte à 20-50 cm : cette seconde profondeur devra être évaluée séparément. La texture seule ne permet pas de conclure sur la perméabilité réelle, l'infiltration ou la capacité de maintenir une lame d'eau."
+            },
+            {
+              "variable": "soil_drainage_class",
+              "preferred_values": [
+                "poorly_drained"
+              ],
+              "acceptable_values": [
+                "imperfectly_drained"
+              ],
+              "marginal_values": [
+                "moderately_well_drained"
+              ],
+              "unsuitable_values": [
+                "excessively_drained"
+              ],
+              "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+              "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5",
+                "FAO_DRAINAGE_CLASSES_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classement indicatif issu de l'exemple FAO pour le riz en parcelle aménagée et inondée : mal drainé = S1 ; imparfaitement drainé = S2 ; modérément bien drainé = S3 ; excessivement drainé = N. Ce classement ne doit pas être généralisé aux autres systèmes rizicoles ni aux autres cultures. Les sols très mal drainés nécessitent une évaluation spécifique : ils ne sont pas automatiquement assimilés à la classe mal drainée de ce tableau. iSDAsoil ne fournit pas directement cette classe ; une observation de terrain est nécessaire."
             }
           ]
         },
@@ -68,31 +132,32 @@
               "variable": "slope_angle",
               "unit": "degrees",
               "preferred": {
-                "minimum": 0,
-                "maximum": 1,
+                "minimum": 0.0,
+                "maximum": 1.0,
                 "minimum_inclusive": true,
                 "maximum_inclusive": false
               },
               "acceptable": {
-                "minimum": 1,
-                "maximum": 2,
+                "minimum": 1.0,
+                "maximum": 2.0,
                 "minimum_inclusive": true,
                 "maximum_inclusive": false
               },
               "marginal": {
-                "minimum": 2,
-                "maximum": 6,
+                "minimum": 2.0,
+                "maximum": 6.0,
                 "minimum_inclusive": true,
                 "maximum_inclusive": true
               },
               "unsuitable": {
-                "minimum": 6,
+                "minimum": 6.0,
                 "maximum": null,
                 "minimum_inclusive": false,
                 "maximum_inclusive": true
               },
               "measurement_method": "Estimation géospatiale de la pente",
               "measurement_basis": "Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle.",
+              "depth_cm": null,
               "source_ids": [
                 "FAO_LAND_EVAL_STEP5"
               ],
@@ -194,6 +259,8 @@
     "FAO_SURFACE_IRRIGATION_SOIL_001",
     "DGM_RICE_CALENDAR_MG_2025_2026",
     "FAO_PADDY_SOIL_SURVEY_001",
-    "ISDA_TEXTURE_CLASS_001"
+    "ISDA_TEXTURE_CLASS_001",
+    "FAO_SOIL_EFFECTIVE_DEPTH_001",
+    "FAO_DRAINAGE_CLASSES_001"
   ]
 }
