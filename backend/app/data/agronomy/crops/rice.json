@@ -53,6 +53,42 @@
               ],
               "evidence_status": "documented",
               "evidence_notes": "Classes issues du tableau 6 de la FAO pour le bunded rice : S1 >80 cm ; S2 60-80 cm ; S3 40-60 cm ; N <40 cm. Convention de limites retenue pour éviter les chevauchements : 60 et 80 cm appartiennent à S2. Seuils internationaux à adapter et valider pour Madagascar. La profondeur bedrock_depth d'iSDAsoil peut fournir un indice complémentaire, mais ne mesure pas directement la profondeur effective."
+            },
+            {
+              "variable": "electrical_conductivity_saturation_extract",
+              "unit": "dS/m",
+              "preferred": {
+                "minimum": 0,
+                "maximum": 3,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "acceptable": {
+                "minimum": 3,
+                "maximum": 5,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "marginal": {
+                "minimum": 5,
+                "maximum": 7,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "unsuitable": {
+                "minimum": 7,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "measurement_method": "Mesure de la conductivité électrique de l'extrait de pâte saturée du sol (ECe), à 25 °C.",
+              "measurement_basis": "Conductivité électrique de l'extrait de pâte saturée. Ne pas confondre avec la conductivité de l'eau d'irrigation ou celle de l'eau de submersion.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Seuils issus de l'exemple FAO de classification des terres pour le riz irrigué en parcelle aménagée. Référence internationale indicative à valider dans les conditions malgaches. iSDAsoil ne fournit pas directement cette mesure dans les propriétés actuellement exploitées par VOLIKO."
             }
           ],
           "categorical": [

@@ -1,5 +1,5 @@
 
-from typing import List, Literal, Optional
+from typing import List, Literal, Optional, Union
 
 from pydantic import BaseModel, Field
 
@@ -11,15 +11,21 @@ class NumericRange(BaseModel):
     maximum_inclusive: bool = True
 
 
+# Une classe agronomique peut contenir un intervalle
+# ou plusieurs intervalles alternatifs.
+NumericRangeSet = Union[NumericRange, List[NumericRange]]
+
+
 class NumericRequirement(BaseModel):
     variable: str
     unit: str
 
-    # Classes de convenance agronomique
-    preferred: Optional[NumericRange] = None
-    acceptable: Optional[NumericRange] = None
-    marginal: Optional[NumericRange] = None
-    unsuitable: Optional[NumericRange] = None
+    # Classes de convenance agronomique.
+    # Compatibilité conservée avec les anciens profils.
+    preferred: Optional[NumericRangeSet] = None
+    acceptable: Optional[NumericRangeSet] = None
+    marginal: Optional[NumericRangeSet] = None
+    unsuitable: Optional[NumericRangeSet] = None
 
     measurement_method: Optional[str] = None
     measurement_basis: Optional[str] = None
@@ -32,8 +38,31 @@ class NumericRequirement(BaseModel):
         "to_validate",
         "not_applicable"
     ] = "to_validate"
+
     evidence_notes: Optional[str] = None
 
+    def get_ranges(
+        self,
+        classification: Literal[
+            "preferred",
+            "acceptable",
+            "marginal",
+            "unsuitable"
+        ]
+    ) -> List[NumericRange]:
+        """
+        Retourne toujours une liste d'intervalles,
+        même si le profil n'en contient qu'un seul.
+        """
+        value = getattr(self, classification)
+
+        if value is None:
+            return []
+
+        if isinstance(value, NumericRange):
+            return [value]
+
+        return value
 
 
 class CategoricalRequirement(BaseModel):
@@ -54,8 +83,8 @@ class CategoricalRequirement(BaseModel):
         "to_validate",
         "not_applicable"
     ] = "to_validate"
-    evidence_notes: Optional[str] = None
 
+    evidence_notes: Optional[str] = None
 
 
 class SoilRequirements(BaseModel):
