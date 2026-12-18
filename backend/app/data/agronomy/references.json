@@ -170,5 +170,16 @@
     "url": "https://www.fao.org/4/ar871e/ar871e.pdf",
     "geographical_scope": "International",
     "notes": "Décrit les classes de drainage des sols, notamment le drainage excessif, bon, modérément bon, imparfait et mauvais. Les classes caractérisent la vitesse d'évacuation de l'eau et la durée de saturation du sol."
+  },
+  {
+    "id": "FAO_WETLAND_RICE_NITROGEN_001",
+    "title": "Wetland Characterization and Classification for Sustainable Agricultural Development",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/x6611e/x6611e03c.htm",
+    "geographical_scope": "International",
+    "notes": "Décrit les contraintes de fertilité des sols rizicoles inondés. Souligne que la fourniture d'azote au riz dépend des transformations et de la qualité chimique de l'azote organique, et pas uniquement de la quantité totale d'azote présente dans le sol."
   }
 ]

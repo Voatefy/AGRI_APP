@@ -89,6 +89,109 @@
               ],
               "evidence_status": "documented",
               "evidence_notes": "Seuils issus de l'exemple FAO de classification des terres pour le riz irrigué en parcelle aménagée. Référence internationale indicative à valider dans les conditions malgaches. iSDAsoil ne fournit pas directement cette mesure dans les propriétés actuellement exploitées par VOLIKO."
+            },
+            {
+              "variable": "flooded_soil_ph",
+              "unit": "pH",
+              "preferred": {
+                "minimum": 6,
+                "maximum": 7,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": [
+                {
+                  "minimum": 5,
+                  "maximum": 6,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 7,
+                  "maximum": 8,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "marginal": [
+                {
+                  "minimum": 4.5,
+                  "maximum": 5,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 8,
+                  "maximum": 8.5,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 4.5,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 8.5,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Mesure directe du pH du sol en conditions de submersion, avec un pH-mètre étalonné et un protocole documenté.",
+              "measurement_basis": "pH du sol inondé. Cette mesure est distincte du pH du sol séché ou du pH estimé par iSDAsoil. La durée de submersion et les conditions de mesure doivent être consignées.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5",
+                "FAO_PADDY_SOIL_SURVEY_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes issues du tableau FAO d'exemple pour le riz irrigué en parcelle aménagée. Les limites sont réparties sans chevauchement pour permettre une classification informatique déterministe. Ces seuils sont indicatifs et doivent être validés dans les conditions malgaches. Le pH iSDAsoil ne doit jamais être utilisé comme substitut direct au pH mesuré sous submersion."
+            },
+            {
+              "variable": "organic_carbon",
+              "unit": "g/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation du carbone organique du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
+              "measurement_basis": "Carbone organique du sol (SOC), distinct de la matière organique totale. Conserver la valeur originale en g/kg. Ne pas appliquer automatiquement un facteur de conversion SOC vers matière organique.",
+              "depth_cm": {
+                "minimum": 0,
+                "maximum": 20
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_PADDY_SOIL_SURVEY_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Propriété utile à la caractérisation du sol et à l'interprétation de certaines propriétés physiques et chimiques. La FAO indique que la matière organique est rarement un critère direct de prédiction du rendement des cultures irriguées. Aucun seuil S1-S2-S3-N n'est retenu à ce stade pour le riz dans les conditions malgaches. La valeur SOC ne doit pas être confondue avec la matière organique totale."
+            },
+            {
+              "variable": "total_nitrogen",
+              "unit": "g/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation de l'azote total du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
+              "measurement_basis": "Azote total du sol, comprenant notamment les formes organiques et minérales. Cette propriété ne représente pas directement l'azote disponible pour les racines. Ne pas la confondre avec NH4-N ou NO3-N.",
+              "depth_cm": {
+                "minimum": 0,
+                "maximum": 20
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_WETLAND_RICE_NITROGEN_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La quantité totale d'azote ne suffit pas à prédire la fourniture d'azote au riz en conditions inondées. La minéralisation, le régime hydrique, les conditions d'oxydoréduction et les pertes par dénitrification influencent la disponibilité. Aucun seuil S1-S2-S3-N n'est retenu à ce stade. Les formes NH4-N et NO3-N doivent être évaluées séparément lorsqu'elles sont mesurées."
             }
           ],
           "categorical": [
@@ -297,6 +400,7 @@
     "FAO_PADDY_SOIL_SURVEY_001",
     "ISDA_TEXTURE_CLASS_001",
     "FAO_SOIL_EFFECTIVE_DEPTH_001",
-    "FAO_DRAINAGE_CLASSES_001"
+    "FAO_DRAINAGE_CLASSES_001",
+    "FAO_WETLAND_RICE_NITROGEN_001"
   ]
 }
