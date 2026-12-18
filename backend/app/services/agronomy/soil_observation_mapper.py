@@ -26,7 +26,7 @@ SOIL_PROPERTY_MAPPING = {
     "clay_content": "clay_content",
     "sand_content": "sand_content",
     "texture_class": "texture_class",
-    "cation_exchange_capacity": "cation_exchange_capacity",
+    "cation_exchange_capacity": "effective_cation_exchange_capacity",
 }
 
 TERRAIN_PROPERTY_MAPPING = {
