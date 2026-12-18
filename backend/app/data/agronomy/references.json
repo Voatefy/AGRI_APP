@@ -181,5 +181,17 @@
     "url": "https://www.fao.org/4/x6611e/x6611e03c.htm",
     "geographical_scope": "International",
     "notes": "Décrit les contraintes de fertilité des sols rizicoles inondés. Souligne que la fourniture d'azote au riz dépend des transformations et de la qualité chimique de l'azote organique, et pas uniquement de la quantité totale d'azote présente dans le sol."
+  },
+  {
+    "id": "MADAGASCAR_RICE_P_RETENTION_2021",
+    "title": "Soil phosphorus retention can predict responses of phosphorus uptake and yield of rice plants to P fertilizer application in flooded weathered soils in the central highlands of Madagascar",
+    "authors": [
+      "Nishigaki et al."
+    ],
+    "year": 2021,
+    "publisher": "Geoderma",
+    "url": "https://doi.org/10.1016/j.geoderma.2021.115326",
+    "geographical_scope": "Rizières inondées des Hautes Terres centrales de Madagascar",
+    "notes": "Étude portant sur la rétention du phosphore et la réponse du riz à la fertilisation phosphatée. La rétention du phosphore et l'aluminium extractible à l'oxalate influencent la réponse des cultures. Le phosphore extractible seul ne suffit pas à prédire la réponse agronomique."
   }
 ]

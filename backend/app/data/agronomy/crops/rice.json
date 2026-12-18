@@ -58,25 +58,25 @@
               "variable": "electrical_conductivity_saturation_extract",
               "unit": "dS/m",
               "preferred": {
-                "minimum": 0,
-                "maximum": 3,
+                "minimum": 0.0,
+                "maximum": 3.0,
                 "minimum_inclusive": true,
                 "maximum_inclusive": false
               },
               "acceptable": {
-                "minimum": 3,
-                "maximum": 5,
+                "minimum": 3.0,
+                "maximum": 5.0,
                 "minimum_inclusive": true,
                 "maximum_inclusive": true
               },
               "marginal": {
-                "minimum": 5,
-                "maximum": 7,
+                "minimum": 5.0,
+                "maximum": 7.0,
                 "minimum_inclusive": false,
                 "maximum_inclusive": true
               },
               "unsuitable": {
-                "minimum": 7,
+                "minimum": 7.0,
                 "maximum": null,
                 "minimum_inclusive": false,
                 "maximum_inclusive": true
@@ -94,21 +94,21 @@
               "variable": "flooded_soil_ph",
               "unit": "pH",
               "preferred": {
-                "minimum": 6,
-                "maximum": 7,
+                "minimum": 6.0,
+                "maximum": 7.0,
                 "minimum_inclusive": true,
                 "maximum_inclusive": true
               },
               "acceptable": [
                 {
-                  "minimum": 5,
-                  "maximum": 6,
+                  "minimum": 5.0,
+                  "maximum": 6.0,
                   "minimum_inclusive": true,
                   "maximum_inclusive": false
                 },
                 {
-                  "minimum": 7,
-                  "maximum": 8,
+                  "minimum": 7.0,
+                  "maximum": 8.0,
                   "minimum_inclusive": false,
                   "maximum_inclusive": true
                 }
@@ -116,12 +116,12 @@
               "marginal": [
                 {
                   "minimum": 4.5,
-                  "maximum": 5,
+                  "maximum": 5.0,
                   "minimum_inclusive": true,
                   "maximum_inclusive": false
                 },
                 {
-                  "minimum": 8,
+                  "minimum": 8.0,
                   "maximum": 8.5,
                   "minimum_inclusive": false,
                   "maximum_inclusive": true
@@ -161,8 +161,10 @@
               "measurement_method": "Estimation du carbone organique du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
               "measurement_basis": "Carbone organique du sol (SOC), distinct de la matière organique totale. Conserver la valeur originale en g/kg. Ne pas appliquer automatiquement un facteur de conversion SOC vers matière organique.",
               "depth_cm": {
-                "minimum": 0,
-                "maximum": 20
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
               },
               "source_ids": [
                 "ISDA_API_001",
@@ -182,8 +184,10 @@
               "measurement_method": "Estimation de l'azote total du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
               "measurement_basis": "Azote total du sol, comprenant notamment les formes organiques et minérales. Cette propriété ne représente pas directement l'azote disponible pour les racines. Ne pas la confondre avec NH4-N ou NO3-N.",
               "depth_cm": {
-                "minimum": 0,
-                "maximum": 20
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
               },
               "source_ids": [
                 "ISDA_API_001",
@@ -192,6 +196,29 @@
               ],
               "evidence_status": "to_validate",
               "evidence_notes": "La quantité totale d'azote ne suffit pas à prédire la fourniture d'azote au riz en conditions inondées. La minéralisation, le régime hydrique, les conditions d'oxydoréduction et les pertes par dénitrification influencent la disponibilité. Aucun seuil S1-S2-S3-N n'est retenu à ce stade. Les formes NH4-N et NO3-N doivent être évaluées séparément lorsqu'elles sont mesurées."
+            },
+            {
+              "variable": "extractable_phosphorus",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil ; méthode d'extraction non confirmée dans les métadonnées actuellement disponibles.",
+              "measurement_basis": "Phosphore extractible estimé. Cette mesure ne représente pas le phosphore total ni directement toute la quantité disponible pour le riz en conditions submergées. La capacité de rétention et de fixation du phosphore doit aussi être considérée.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_P_RETENTION_2021"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini à ce stade. Les seuils doivent être validés pour les sols et systèmes rizicoles malgaches. L'étude de Nishigaki et al. (2021) montre que la rétention du phosphore influence la réponse du riz à la fertilisation. Ne pas interpréter isolément la concentration en phosphore extractible."
             }
           ],
           "categorical": [
@@ -401,6 +428,9 @@
     "ISDA_TEXTURE_CLASS_001",
     "FAO_SOIL_EFFECTIVE_DEPTH_001",
     "FAO_DRAINAGE_CLASSES_001",
-    "FAO_WETLAND_RICE_NITROGEN_001"
+    "FAO_WETLAND_RICE_NITROGEN_001",
+    "ISDA_API_001",
+    "ISDA_FAQ_001",
+    "MADAGASCAR_RICE_P_RETENTION_2021"
   ]
 }
