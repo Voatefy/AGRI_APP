@@ -514,10 +514,74 @@
         },
         "water": {
           "numeric": [],
-          "categorical": []
+          "categorical": [
+            {
+              "variable": "irrigation_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité réelle de l'eau pendant la campagne. Valeurs à collecter : disponible toute la saison, disponible une partie de la saison, indisponible, inconnue. Information indispensable pour évaluer un système irrigué."
+            },
+            {
+              "variable": "irrigation_water_source",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Origine de l'eau : canal, barrage, rivière, source, réservoir, eau souterraine, autre ou inconnue."
+            },
+            {
+              "variable": "irrigation_water_control",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Capacité de maîtrise de l'approvisionnement et de la distribution : maîtrisée, partiellement maîtrisée, non maîtrisée ou inconnue."
+            }
+          ]
         },
         "climate": {
-          "numeric": [],
+          "numeric": [
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+            },
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+            }
+          ],
           "categorical": []
         },
         "terrain": {
@@ -577,10 +641,62 @@
         },
         "water": {
           "numeric": [],
-          "categorical": []
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité saisonnière de l'eau : suffisante, variable, insuffisante ou inconnue. À documenter selon la campagne."
+            },
+            {
+              "variable": "flooding_risk",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition de la parcelle aux inondations : faible, modérée, élevée ou inconnue. Information contextuelle à confirmer."
+            }
+          ]
         },
         "climate": {
-          "numeric": [],
+          "numeric": [
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+            },
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+            }
+          ],
           "categorical": []
         },
         "terrain": {
@@ -603,10 +719,62 @@
         },
         "water": {
           "numeric": [],
-          "categorical": []
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité saisonnière de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue."
+            },
+            {
+              "variable": "dry_spell_exposure",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue."
+            }
+          ]
         },
         "climate": {
-          "numeric": [],
+          "numeric": [
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+            },
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+            }
+          ],
           "categorical": []
         },
         "terrain": {
@@ -629,10 +797,62 @@
         },
         "water": {
           "numeric": [],
-          "categorical": []
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité saisonnière de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue."
+            },
+            {
+              "variable": "dry_spell_exposure",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue."
+            }
+          ]
         },
         "climate": {
-          "numeric": [],
+          "numeric": [
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+            },
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+            }
+          ],
           "categorical": []
         },
         "terrain": {

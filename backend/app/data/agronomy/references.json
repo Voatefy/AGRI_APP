@@ -297,5 +297,202 @@
     "url": "https://openjicareport.jica.go.jp/pdf/1000050947_04.pdf",
     "geographical_scope": "Madagascar, plusieurs zones agroclimatiques",
     "notes": "Essais comparant notamment l'urée et le sulfate d'ammonium dans des systèmes rizicoles. Le rapport signale un avantage possible du soufre dans un sol de riziculture pluviale présentant probablement une insuffisance en cet élément. Ne fournit pas de seuil de soufre Mehlich-3 universel."
+  },
+  {
+    "id": "ECOCROP_MAIZE_238663",
+    "title": "EcoCrop datasheet: Zea mays ssp. mays (code EcoCrop 238663)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238663",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 18-33 °C, absolue 10-47 °C ; pluie annuelle optimale 600-1200 mm, absolue 400-1800 mm ; pH optimal 5-7, absolu 4,5-8,5 ; altitude absolue maximale 4000 m ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne ou légère ; salinité optimale faible (<4 dS/m), absolue moyenne (4-10 dS/m) ; drainage optimal bon, absolu bon ou excessif. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_MAIZE_2175",
+    "title": "EcoCrop datasheet: Zea mays (code EcoCrop 2175)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2175",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Mêmes valeurs de température, pluie, pH, altitude, profondeur et salinité que la fiche 238663 ; texture et drainage non renseignés. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_CASSAVA_1420",
+    "title": "EcoCrop datasheet: Manihot esculenta (code EcoCrop 1420)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1420",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 20-29 °C, absolue 10-35 °C ; pluie annuelle optimale 1000-1500 mm, absolue 500-5000 mm ; pH optimal 5,5-8, absolu 4-9 ; altitude absolue maximale 2000 m ; profondeur optimale et absolue moyenne (50-150 cm) ; texture optimale moyenne ou légère, absolue lourde, moyenne, légère ou organique ; salinité faible (<4 dS/m) en optimal et absolu ; drainage optimal bon, absolu bon ou excessif. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_COMMON_BEAN_1668",
+    "title": "EcoCrop datasheet: Phaseolus vulgaris (code EcoCrop 1668)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1668",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 16-25 °C, absolue 7-32 °C ; pluie annuelle optimale 500-2000 mm, absolue 300-4300 mm ; pH optimal 5,5-7,5, absolu 4-9 ; altitude absolue maximale 3000 m ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne ou légère ; salinité faible (<4 dS/m) ; drainage bon en optimal et absolu. Les fleurs sont endommagées à 5 °C ou moins. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_GROUNDNUT_2199",
+    "title": "EcoCrop datasheet: Arachis hypogaea (code EcoCrop 2199)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2199",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 22-32 °C, absolue 10-45 °C ; pluie annuelle optimale 600-1500 mm, absolue 400-4000 mm ; pH optimal 5,5-6,5, absolu 4,5-8,5 ; altitude absolue maximale 1650 m ; profondeur optimale et absolue moyenne (50-150 cm) ; texture optimale moyenne, absolue lourde, moyenne, légère ou organique ; salinité faible (<4 dS/m) ; drainage bon en optimal et absolu. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_SWEET_POTATO_1265",
+    "title": "EcoCrop datasheet: Ipomoea batatas (code EcoCrop 1265)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1265",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 18-28 °C, absolue 10-38 °C ; pluie annuelle optimale 750-2000 mm, absolue 350-5000 mm ; pH optimal 5-7, absolu 4-8,7 ; altitude absolue maximale 2800 m ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; salinité faible (<4 dS/m) ; texture et drainage non renseignés. Dégâts possibles sous 10 °C, forte sensibilité sous 1 °C. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "FAO_CROP_MAIZE_001",
+    "title": "Crop information: Maize (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/maize/zh",
+    "geographical_scope": "International",
+    "notes": "Page FAO (version linguistique zh dont le texte lu est en anglais). Utilisée pour : besoins hydriques (éviter les déficits à la floraison puis à la formation du rendement) et remarque sur la culture fourragère à 10-15 °C de température moyenne. Titre déduit de la rubrique de la page. Année non précisée. Lecture partielle (extraits)."
+  },
+  {
+    "id": "FAO_CROP_BEAN_001",
+    "title": "Crop information: Bean (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/bean/zh",
+    "geographical_scope": "International",
+    "notes": "Page FAO (version zh, texte en anglais). Utilisée pour : température moyenne journalière optimale 15-20 °C, minimum de croissance 10 °C, maximum 27 °C ; sols friables et profonds de pH 5,5-6,0 préférés ; cycle de 90-120 jours pour le haricot sec ; sensibilité à l'excès de pluie et inadaptation aux tropiques humides (page fr). Titre déduit de la rubrique. Année non précisée."
+  },
+  {
+    "id": "FAO_CROP_GROUNDNUT_001",
+    "title": "Crop information: Groundnut (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/groundnut/en/",
+    "geographical_scope": "International",
+    "notes": "Page FAO. Utilisée pour : 500-700 mm de pluie fiable sur le cycle en pluvial ; floraison la plus sensible au déficit hydrique ; excès d'eau nuisible ; couche superficielle meuble ; 300-600 kg/ha de calcium au début de la formation des gousses ; chaulage possible sous pH 6 (page zh). Titre déduit de la rubrique. Année non précisée. Lecture partielle (extraits)."
+  },
+  {
+    "id": "FAO_CASSAVA_ENV_001",
+    "title": "Strategic environmental assessment (Proceedings of the validation forum on the global cassava development strategy, vol. 5 Rev. 1)",
+    "authors": [],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/3/y2413e/y2413e07.htm",
+    "geographical_scope": "International (Afrique, Asie, Amérique latine), mention de Madagascar",
+    "notes": "Chapitre 'Impact of cassava production on the environment' (forum de validation, FAO, Rome, 26-28 avril 2000). Contenu lu en entier : température moyenne optimale 25-29 °C, arrêt de croissance sous 10 °C ; pluie optimale 1000-1500 mm, tolérance jusqu'à environ 500 mm ; pH optimal 4,5-6,5, tolérance 4,0-4,2 et saturation en Al jusqu'à 85 % ; sols mal drainés, gravillonnaires, salins ou indurés défavorables ; manioc dans les hautes terres subtropicales de Madagascar. Auteurs et année de publication non précisés par la page."
+  },
+  {
+    "id": "FAO_SWEET_POTATO_CUBA_001",
+    "title": "Cultivation harvesting and storage of sweet potato products (in: Roots, tubers, plantains and bananas in animal feeding)",
+    "authors": [
+      "G. Paneque Ramirez"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/4/T0554E/T0554E14.htm",
+    "geographical_scope": "Cuba (conditions cubaines ; à transposer avec prudence)",
+    "notes": "Contenu lu en entier : température de 15-33 °C requise, optimum 20-25 °C ; altitude du niveau de la mer à 2500 m en tropiques ; profondeur de sol supérieure à 25 cm idéale ; pH optimal 5,5-6,5 (Cairo, 1980) ; humidité du sol déterminante ; excès d'humidité en début de cycle défavorable. Année de la publication non précisée par la page."
+  },
+  {
+    "id": "RAKOTOARISOA_ROOT_TUBERS_MG",
+    "title": "Constraintes liés à la production et utilisation des plantes à racines et tubercules à Madagascar",
+    "authors": [
+      "B.E. Rakotoarisoa"
+    ],
+    "year": null,
+    "publisher": "Acta Horticulturae 380 (International Society for Horticultural Science), p. 521",
+    "url": "https://ishs.org/ishs-article/380_107/",
+    "geographical_scope": "Madagascar",
+    "notes": "Résumé lu : manioc, patate douce et pomme de terre comme principales plantes à racines et tubercules ; adaptation à divers sols ; manioc et patate douce cultivés jusqu'aux zones semi-arides ; patate douce sur sols très pauvres des Hautes Terres ; maladies et ravageurs comme principales contraintes ; sécheresse et gel réduisent la production. Seul le résumé a été consulté. L'année de publication n'a pas pu être vérifiée."
+  },
+  {
+    "id": "RABOIN_2016_LIMING_BIOCHAR_MG",
+    "title": "Improving the fertility of tropical acid soils: Liming versus biochar application? A long term comparison in the highlands of Madagascar",
+    "authors": [
+      "Louis-Marie Raboin",
+      "Andrianantenaina Hilaire Damase Razafimahafaly",
+      "Mandaheriniaina Berthin Rabenjarisoa",
+      "Bodovololona Rabary",
+      "Julie Dusserre",
+      "Thierry Becquer"
+    ],
+    "year": 2016,
+    "publisher": "Field Crops Research, 199, 99-108",
+    "url": "https://doi.org/10.1016/j.fcr.2016.09.005",
+    "geographical_scope": "Hautes Terres de Madagascar (sol acide)",
+    "notes": "Essai de six ans maïs associé au haricot puis riz pluvial. La dolomie et le biochar ont amélioré les rendements de maïs et de haricot (hausse du pH, baisse de l'aluminium échangeable), sans effet sur le riz pluvial ; 3 t/ha de dolomie équivalent à 50 t/ha de biochar. Résumé consulté via HAL (hal-02635483) et IRD ; DOI relevé sur ces notices, non résolu via doi.org."
+  },
+  {
+    "id": "PALCHETTI_2019_MAIZE_SOUTH_MG",
+    "title": "Open field screening of the productive parameters, protein content, phenolic compounds, and antioxidant capacity of maize (Zea mays L.) in the marginal uplands of southern Madagascar",
+    "authors": [
+      "Enrico Palchetti",
+      "Alessandro Calamai",
+      "Elena Valenzi",
+      "Giacomo Rella",
+      "Anne Whittaker",
+      "Alberto Masoni",
+      "Marco Bindi",
+      "Marco Moriondo",
+      "Lorenzo Brilli"
+    ],
+    "year": 2019,
+    "publisher": "Journal of Agriculture and Rural Development in the Tropics and Subtropics, 120(1), 45-54",
+    "url": "https://doi.org/10.17170/kobra-20190613556",
+    "geographical_scope": "Plateau de l'Horombe, Sud de Madagascar (deux sites)",
+    "notes": "Texte intégral lu. Deux sites (Andiolava pH 5,8, Satrokala pH 4,8) ; 24 génotypes ; rendement moyen 3,6 t/ha contre 1,2 t/ha. Les auteurs relient la différence à la matière organique et au pH, sans établir de seuil. Pluie de saison humide 798,7 mm (2012-2013). Étude à deux sites, non généralisable. DOI relevé sur le document, non résolu via doi.org."
+  },
+  {
+    "id": "RAZAFINTSALAMA_2022_BEAN_RHIZOBIUM_MG",
+    "title": "Effect of Rhizobium Inoculation on Growth of Common Bean in Low-Fertility Tropical Soil Amended with Phosphorus and Lime",
+    "authors": [
+      "Harimenja Razafintsalama",
+      "Jean Trap",
+      "Bodovololona Rabary",
+      "Adamson Tsoushima Ernest Razakatiana",
+      "Heriniaina Ramanankierana",
+      "Lilia Rabeharisoa",
+      "Thierry Becquer"
+    ],
+    "year": 2022,
+    "publisher": "Sustainability, 14(9), 4907",
+    "url": "https://doi.org/10.3390/su14094907",
+    "geographical_scope": "Ankazomiriotra, région Vakinankaratra, Hautes Terres de Madagascar (Ferralsols)",
+    "notes": "Deux essais au champ sur sols acides pauvres en P. L'inoculation avec des souches natives de Rhizobium a fortement augmenté la nodulation (jusqu'à 15 fois), la croissance (+78 %) et le rendement (+126 %) ; la chaux n'a pas eu d'effet ; le phosphore a diminué la mycorhization. Liste d'auteurs possiblement incomplète : seuls les noms relevés sur les notices HAL, MDPI et IRD sont listés. Résumé et introduction consultés ; DOI relevé sur ces notices, non résolu via doi.org."
   }
 ]
