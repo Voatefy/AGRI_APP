@@ -1,20 +1,45 @@
 from fastapi import FastAPI
 
+from app.api.agronomy import router as agronomy_router
+
+
 app = FastAPI(
-    title="Agri App API",
-    description="API de l'application d'aide à la décision agricole",
-    version="0.1.0",
+    title="VOLIKO API",
+    description=(
+        "API de l'application VOLIKO d'aide à la décision agricole. "
+        "Elle fournit notamment des analyses agronomiques et des "
+        "recommandations de cultures."
+    ),
+    version="0.2.0",
 )
 
 
-@app.get("/")
+# Routes principales
+@app.get(
+    "/",
+    tags=["Général"],
+    summary="Accueil de l'API",
+)
 def root():
     return {
-        "message": "Bienvenue sur Agri App API",
+        "message": "Bienvenue sur VOLIKO API",
         "status": "operational",
     }
 
 
-@app.get("/health")
+@app.get(
+    "/health",
+    tags=["Général"],
+    summary="Vérification de disponibilité",
+)
 def health_check():
-    return {"status": "healthy"}
+    return {
+        "status": "healthy",
+    }
+
+
+# Routes métier
+app.include_router(
+    agronomy_router,
+    prefix="/api/v1",
+)
