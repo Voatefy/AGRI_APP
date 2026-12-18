@@ -142,7 +142,11 @@ def test_maize_system_uses_limiting_factor():
         system_id="maize_rainfed",
         observations={
             "soil": {
-                "soil_ph": 4.0,
+                "soil_ph": {
+                    "value": 4.0,
+                    "unit": "pH",
+                    "depth": "0-20",
+                },
                 "effective_soil_depth": 60,
                 "soil_drainage_class": "well_drained",
             },

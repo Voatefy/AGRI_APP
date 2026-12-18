@@ -75,6 +75,84 @@ def _extract_value(observation: Any) -> tuple[Any, dict[str, Any]]:
     return observation, {}
 
 
+def _parse_observation_depth(depth: Any) -> tuple[float, float] | None:
+    """Convertit une profondeur d'observation comme '0-20' en intervalle."""
+    if isinstance(depth, dict):
+        depth = depth.get("value")
+
+    if not isinstance(depth, str):
+        return None
+
+    normalized = (
+        depth.strip()
+        .lower()
+        .replace("–", "-")
+        .replace("—", "-")
+        .replace("cm", "")
+        .replace(" ", "")
+    )
+
+    parts = normalized.split("-")
+    if len(parts) != 2:
+        return None
+
+    try:
+        start, end = float(parts[0]), float(parts[1])
+    except (TypeError, ValueError):
+        return None
+
+    if start < 0 or end <= start:
+        return None
+
+    return start, end
+
+
+def _check_depth_compatibility(
+    requirement: NumericRequirement | CategoricalRequirement,
+    metadata: dict[str, Any],
+) -> str | None:
+    """
+    Vérifie que la couche observée correspond à la profondeur exigée.
+
+    Une couche composite 0-50 cm n'est pas considérée comme équivalente
+    à une exigence 0-20 cm.
+    """
+    required_depth = requirement.depth_cm
+
+    if required_depth is None:
+        return None
+
+    required_min = required_depth.minimum
+    required_max = required_depth.maximum
+
+    if required_min is None or required_max is None:
+        return (
+            "La profondeur exigée est incomplète dans le profil agronomique."
+        )
+
+    observed_depth = _parse_observation_depth(metadata.get("depth"))
+
+    if observed_depth is None:
+        return (
+            "La profondeur de l'observation est absente ou inexploitable."
+        )
+
+    observed_min, observed_max = observed_depth
+
+    if (
+        abs(observed_min - required_min) > 1e-6
+        or abs(observed_max - required_max) > 1e-6
+    ):
+        return (
+            f"Profondeur incompatible : profondeur exigée "
+            f"{required_min:g}-{required_max:g} cm, "
+            f"profondeur observée "
+            f"{observed_min:g}-{observed_max:g} cm."
+        )
+
+    return None
+
+
 def _unknown_result(
     variable: str,
     value: Any,
@@ -171,6 +249,19 @@ def _evaluate_numeric_requirement(
             unit=requirement.unit,
             status="missing_data",
             message="L'observation ne contient aucune valeur.",
+            source_ids=requirement.source_ids,
+            evidence_status=requirement.evidence_status,
+        )
+
+    depth_error = _check_depth_compatibility(requirement, metadata)
+
+    if depth_error:
+        return _unknown_result(
+            variable=requirement.variable,
+            value=value,
+            unit=metadata.get("unit"),
+            status="depth_mismatch",
+            message=depth_error,
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
         )
@@ -283,6 +374,19 @@ def _evaluate_categorical_requirement(
             unit=None,
             status="missing_data",
             message="L'observation ne contient aucune valeur.",
+            source_ids=requirement.source_ids,
+            evidence_status=requirement.evidence_status,
+        )
+
+    depth_error = _check_depth_compatibility(requirement, metadata)
+
+    if depth_error:
+        return _unknown_result(
+            variable=requirement.variable,
+            value=value,
+            unit=None,
+            status="depth_mismatch",
+            message=depth_error,
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
         )
@@ -469,11 +573,15 @@ def _aggregate_system_result(
                 else 0.0
             ),
         },
-        "limiting_factors": [
-            factor
-            for factor in classified
-            if factor["class"] == global_class
-        ],
+        "limiting_factors": (
+            [
+                factor
+                for factor in classified
+                if factor["class"] == global_class
+            ]
+            if global_class != "S1"
+            else []
+        ),
         "categories": category_results,
         "warnings": [
             (
