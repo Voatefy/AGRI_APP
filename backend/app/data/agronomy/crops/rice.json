@@ -204,8 +204,8 @@
               "acceptable": null,
               "marginal": null,
               "unsuitable": null,
-              "measurement_method": "Estimation iSDAsoil ; méthode d'extraction non confirmée dans les métadonnées actuellement disponibles.",
-              "measurement_basis": "Phosphore extractible estimé. Cette mesure ne représente pas le phosphore total ni directement toute la quantité disponible pour le riz en conditions submergées. La capacité de rétention et de fixation du phosphore doit aussi être considérée.",
+              "measurement_method": "Estimation iSDAsoil du phosphore extractible par extraction Mehlich-3.",
+              "measurement_basis": "Phosphore extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le phosphore total ni directement toute la quantité disponible pour le riz en conditions submergées. La capacité de rétention et de fixation du phosphore doit aussi être considérée.",
               "depth_cm": {
                 "minimum": 0.0,
                 "maximum": 20.0,
@@ -218,7 +218,235 @@
                 "MADAGASCAR_RICE_P_RETENTION_2021"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini à ce stade. Les seuils doivent être validés pour les sols et systèmes rizicoles malgaches. L'étude de Nishigaki et al. (2021) montre que la rétention du phosphore influence la réponse du riz à la fertilisation. Ne pas interpréter isolément la concentration en phosphore extractible."
+              "evidence_notes": "La méthode d'extraction iSDAsoil est Mehlich-3. Aucun seuil S1/S2/S3/N n'est défini à ce stade. La rétention et la fixation du phosphore, notamment par les oxydes d'aluminium et de fer, influencent la réponse du riz à la fertilisation. Ne pas interpréter isolément la concentration extractible."
+            },
+            {
+              "variable": "extractable_potassium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du potassium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Potassium extractible par Mehlich-3, estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le potassium total du sol ni directement toute la quantité de potassium disponible pour la plante. Les résultats doivent être interprétés avec les autres propriétés du sol et le système de culture.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_NUTRIENT_SURVEY_2012",
+                "MADAGASCAR_LOWLAND_RICE_K_2010"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini à ce stade. L'enquête malgache de Rabeharisoa et al. (2012) indique que les carences en potassium étaient moins fréquentes que celles en phosphore dans les parcelles étudiées. Cela ne garantit pas une disponibilité suffisante dans chaque parcelle. Les seuils établis pour le potassium échangeable ou d'autres méthodes d'extraction ne doivent pas être transposés directement aux valeurs Mehlich-3."
+            },
+            {
+              "variable": "extractable_calcium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du calcium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Calcium extractible estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le calcium total du sol ni directement toute la quantité disponible pour la plante. Elle ne doit pas être confondue avec une mesure directe du calcium échangeable.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_MAGNESIUM_IRON_2023"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini. L'interprétation doit tenir compte du pH, de l'acidité du sol, de la capacité d'échange cationique et de l'équilibre avec les autres cations. Les données disponibles ne suffisent pas à établir des seuils spécifiques au riz irrigué malgache."
+            },
+            {
+              "variable": "extractable_magnesium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du magnésium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Magnésium extractible estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le magnésium total du sol ni directement toute la quantité disponible pour la plante. Elle ne doit pas être confondue avec une mesure directe du magnésium échangeable.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_MAGNESIUM_IRON_2023"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini. L'interprétation doit tenir compte du pH, de l'acidité, de la capacité d'échange cationique et de l'équilibre Ca-Mg-K. L'étude de Rajonandraina et al. (2023), conduite à Sambaina, montre que l'apport de magnésium peut réduire les symptômes de toxicité ferreuse chez le riz. Elle ne définit toutefois pas de seuil de magnésium extractible dans le sol."
+            },
+            {
+              "variable": "extractable_aluminium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil de l'aluminium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Aluminium extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne doit pas être confondue avec l'aluminium échangeable, l'aluminium extractible à l'oxalate ou la concentration d'aluminium dans la solution du sol. Ces formes correspondent à des fractions et méthodes analytiques différentes.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_P_RETENTION_2021",
+                "MADAGASCAR_UPLAND_RICE_AL_TOXICITY_2020"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini pour l'aluminium extractible Mehlich-3. Les recherches malgaches montrent que l'aluminium échangeable ou extractible à l'oxalate peut contribuer à la toxicité aluminique et à la fixation du phosphore dans certains sols acides. Ces résultats ne permettent pas de transposer directement des seuils à l'aluminium Mehlich-3. Interpréter avec le pH, le système de culture et les conditions d'inondation."
+            },
+            {
+              "variable": "extractable_iron",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du fer extractible par extraction Mehlich-3.",
+              "measurement_basis": "Fer extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le fer total du sol, le fer ferreux soluble Fe2+ dans la solution du sol, ni directement la quantité absorbée par le riz. Elle ne permet pas, seule, de diagnostiquer une toxicité ferreuse.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_MAGNESIUM_IRON_2023",
+                "MADAGASCAR_RICE_IRON_TOXICITY_2023"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini pour le fer extractible Mehlich-3. La toxicité ferreuse du riz est principalement associée à l'accumulation de fer soluble, notamment Fe2+, dans les conditions réductrices des sols inondés. L'interprétation doit considérer la durée d'inondation, le drainage, le contexte pédologique, l'équilibre nutritionnel et les symptômes végétaux. Les études de Sambaina montrent que des rizières irriguées malgaches peuvent être affectées. Ne pas confondre fer extractible, fer total et fer soluble."
+            },
+            {
+              "variable": "extractable_zinc",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du zinc extractible par extraction Mehlich-3.",
+              "measurement_basis": "Zinc extractible estimé par Mehlich-3. Cette valeur ne représente ni le zinc total du sol, ni directement la quantité absorbable par le riz. L'interprétation doit tenir compte du pH, des conditions d'oxydoréduction, de la disponibilité du phosphore et du système cultural.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Les travaux malgaches signalent des teneurs faibles en micronutriments dans certains Ferralsols. Toutefois, les données disponibles ne permettent pas de définir des classes S1, S2, S3 et N pour le zinc Mehlich-3 du riz irrigué de bas-fond. Ne pas confondre zinc du grain, zinc du tissu végétal et zinc extractible du sol."
+            },
+            {
+              "variable": "extractable_sulphur",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du soufre extractible par extraction Mehlich-3.",
+              "measurement_basis": "Soufre extractible estimé par Mehlich-3. Cette mesure ne doit pas être assimilée automatiquement au sulfate présent dans la solution du sol, au soufre total ou à la quantité effectivement absorbée par le riz.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021",
+                "MADAGASCAR_RICE_SULPHUR_PAPRIZ_2013"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Des travaux malgaches indiquent que le soufre peut constituer une limitation dans certains contextes rizicoles. Les résultats disponibles ne permettent pas de fixer des seuils Mehlich-3 applicables à tous les bas-fonds irrigués. L'interprétation doit tenir compte de la matière organique, du régime hydrique et des apports fertilisants."
+            },
+            {
+              "variable": "effective_cation_exchange_capacity",
+              "unit": "cmol(+)/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil de la capacité d'échange cationique effective par méthode Mehlich-3.",
+              "measurement_basis": "Capacité d'échange cationique effective estimée. Elle renseigne sur la capacité du sol à retenir et échanger des cations. Elle ne correspond pas à une mesure directe des quantités de N, P, K, Ca ou Mg disponibles pour la culture.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La CEC doit être interprétée en relation avec la texture, la matière organique, le pH et les cations échangeables. Une CEC faible peut limiter la rétention de certains éléments nutritifs, mais ne constitue pas à elle seule un diagnostic de carence ni un critère suffisant d'inaptitude."
+            },
+            {
+              "variable": "bulk_density",
+              "unit": "g/cm3",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; mesure directe possible par méthode au cylindre.",
+              "measurement_basis": "Masse sèche du sol rapportée au volume total de l'échantillon. Interprétation selon la texture et la matière organique.",
+              "depth_cm": {
+                "minimum": 0,
+                "maximum": 20
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif de l'état physique du sol. Aucun seuil de classement n'est appliqué dans le MVP."
+            },
+            {
+              "variable": "stone_content",
+              "unit": "%",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; observation de terrain ou analyse granulométrique possible.",
+              "measurement_basis": "Proportion d'éléments grossiers dans le sol. À distinguer de la fraction sableuse.",
+              "depth_cm": {
+                "minimum": 0,
+                "maximum": 20
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif pouvant influencer le volume de terre fine exploitable. Aucun seuil de classement n'est appliqué dans le MVP."
             }
           ],
           "categorical": [
@@ -431,6 +659,13 @@
     "FAO_WETLAND_RICE_NITROGEN_001",
     "ISDA_API_001",
     "ISDA_FAQ_001",
-    "MADAGASCAR_RICE_P_RETENTION_2021"
+    "MADAGASCAR_RICE_P_RETENTION_2021",
+    "MADAGASCAR_RICE_NUTRIENT_SURVEY_2012",
+    "MADAGASCAR_LOWLAND_RICE_K_2010",
+    "MADAGASCAR_RICE_MAGNESIUM_IRON_2023",
+    "MADAGASCAR_UPLAND_RICE_AL_TOXICITY_2020",
+    "MADAGASCAR_RICE_IRON_TOXICITY_2023",
+    "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021",
+    "MADAGASCAR_RICE_SULPHUR_PAPRIZ_2013"
   ]
 }

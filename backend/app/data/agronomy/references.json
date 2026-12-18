@@ -193,5 +193,109 @@
     "url": "https://doi.org/10.1016/j.geoderma.2021.115326",
     "geographical_scope": "Rizières inondées des Hautes Terres centrales de Madagascar",
     "notes": "Étude portant sur la rétention du phosphore et la réponse du riz à la fertilisation phosphatée. La rétention du phosphore et l'aluminium extractible à l'oxalate influencent la réponse des cultures. Le phosphore extractible seul ne suffit pas à prédire la réponse agronomique."
+  },
+  {
+    "id": "MADAGASCAR_RICE_NUTRIENT_SURVEY_2012",
+    "title": "Larger bioavailability of soil phosphorus for irrigated rice compared with rainfed rice in Madagascar: results from a soil and plant survey",
+    "authors": [
+      "Rabeharisoa",
+      "Razanakoto",
+      "Razafimanantsoa",
+      "Rakotoson",
+      "Amery",
+      "Smolders"
+    ],
+    "year": 2012,
+    "publisher": "Soil Use and Management",
+    "url": "https://doi.org/10.1111/j.1475-2743.2012.00444.x",
+    "geographical_scope": "Parcelles rizicoles irriguées et pluviales de Madagascar",
+    "notes": "Enquête sur 38 parcelles de riz irrigué et 46 parcelles de riz pluvial. Les carences en azote et potassium étaient moins fréquentes que les carences en phosphore. Ces résultats ne permettent pas de définir des seuils universels de potassium extractible."
+  },
+  {
+    "id": "MADAGASCAR_LOWLAND_RICE_K_2010",
+    "title": "The effects of soil drying and rewetting on rice growth in lowland aquatic Ferralsols in the southeastern forest region of Madagascar",
+    "authors": [
+      "Yasuhiro Tsujimoto",
+      "Koki Homma",
+      "Tatsuhiko Shiraiwa"
+    ],
+    "year": 2010,
+    "publisher": "Plant and Soil",
+    "url": "https://doi.org/10.1007/s11104-010-0337-y",
+    "geographical_scope": "Bas-fonds du Sud-Est forestier de Madagascar",
+    "notes": "Étude expérimentale sur l'assèchement et la réhumidification des sols rizicoles. Les traitements ont modifié les concentrations végétales en potassium et en phosphore. Elle souligne l'importance d'une gestion équilibrée de la nutrition minérale."
+  },
+  {
+    "id": "MADAGASCAR_RICE_MAGNESIUM_IRON_2023",
+    "title": "Magnesium supply alleviates iron toxicity-induced leaf bronzing in rice through exclusion and tissue-tolerance mechanisms",
+    "authors": [
+      "Toavintsoa Rajonandraina",
+      "Yoshiaki Ueda",
+      "Matthias Wissuwa",
+      "Guy J. D. Kirk",
+      "Tovohery Rakotoson",
+      "Hanna Manwaring",
+      "Andry Andriamananjara",
+      "Tantely Razafimbelo"
+    ],
+    "year": 2023,
+    "publisher": "Frontiers in Plant Science",
+    "url": "https://doi.org/10.3389/fpls.2023.1213456",
+    "geographical_scope": "Riziculture irriguée de Sambaina, Hautes Terres centrales de Madagascar, et expérimentations complémentaires en hydroponie",
+    "notes": "Étude expérimentale montrant que l'apport de magnésium réduit les symptômes de bronzage foliaire associés à la toxicité ferreuse chez le riz. Les résultats montrent l'importance de l'équilibre nutritionnel Mg-Fe. Des interactions Ca-Mg ont également été étudiées en conditions hydroponiques. Cette étude ne définit pas de seuils de calcium ou magnésium extractibles dans le sol."
+  },
+  {
+    "id": "MADAGASCAR_UPLAND_RICE_AL_TOXICITY_2020",
+    "title": "Farm yard manure application mitigates aluminium toxicity and phosphorus deficiency for different upland rice genotypes",
+    "authors": [
+      "Pieterjan De Bauw",
+      "Erina Shimamura",
+      "Tovohery Rakotoson",
+      "Andry Andriamananjara",
+      "Mieke Verbeeck",
+      "Roel Merckx",
+      "Erik Smolders"
+    ],
+    "year": 2020,
+    "publisher": "Journal of Agronomy and Crop Science",
+    "url": "https://doi.org/10.1111/jac.12436",
+    "geographical_scope": "Essais de riz pluvial sur sols acides et altérés de Madagascar",
+    "notes": "Essais au champ sur plusieurs génotypes de riz pluvial à Madagascar. L'étude montre que la toxicité aluminique et la carence en phosphore peuvent limiter la production. L'apport de fumier a augmenté le pH et réduit l'aluminium extractible au CaCl2. Cette forme d'aluminium ne doit pas être assimilée à l'aluminium Mehlich-3 d'iSDAsoil."
+  },
+  {
+    "id": "MADAGASCAR_RICE_IRON_TOXICITY_2023",
+    "title": "Mechanisms of genotypic differences in tolerance of iron toxicity in field-grown rice",
+    "authors": [
+      "Rajonandraina et al."
+    ],
+    "year": 2023,
+    "publisher": "Field Crops Research, volume 298, article 108953",
+    "url": "https://doi.org/10.1016/j.fcr.2023.108953",
+    "geographical_scope": "Essais de riz irrigué à Sambaina, Hautes Terres centrales de Madagascar",
+    "notes": "Étude au champ portant sur les différences de tolérance à la toxicité ferreuse entre génotypes de riz. Elle documente des conditions de toxicité ferreuse à Sambaina et l'importance des mécanismes variétaux de tolérance. Le fer total ou extractible du sol ne suffit pas à diagnostiquer la toxicité : les conditions de réduction, le fer soluble et la réponse de la plante doivent être considérés."
+  },
+  {
+    "id": "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021",
+    "title": "Carences nutritives des Ferralsols : Cas du riz pluvial à Madagascar",
+    "authors": [
+      "Manoa Raminoarison"
+    ],
+    "year": 2021,
+    "publisher": "UMR Eco&Sols",
+    "url": "https://www.umr-ecosols.fr/images/TheseHDR/These_RAMINOARISON_Version%20Finale.pdf",
+    "geographical_scope": "Ferralsols des Hautes Terres de Madagascar",
+    "notes": "Travaux sur les limitations nutritionnelles des Ferralsols pour le riz pluvial. Ils signalent notamment de faibles teneurs en micronutriments, dont le zinc, et discutent les limitations possibles en soufre. Les résultats sont spécifiques aux sols et systèmes étudiés et ne définissent pas de seuil Mehlich-3 applicable au riz irrigué."
+  },
+  {
+    "id": "MADAGASCAR_RICE_SULPHUR_PAPRIZ_2013",
+    "title": "Effect of Ammonium Sulfate on Rice Production in Madagascar in 2012-2013",
+    "authors": [
+      "PAPRiz"
+    ],
+    "year": 2013,
+    "publisher": "Project for Rice Productivity Improvement in the Central Highland of Madagascar (JICA)",
+    "url": "https://openjicareport.jica.go.jp/pdf/1000050947_04.pdf",
+    "geographical_scope": "Madagascar, plusieurs zones agroclimatiques",
+    "notes": "Essais comparant notamment l'urée et le sulfate d'ammonium dans des systèmes rizicoles. Le rapport signale un avantage possible du soufre dans un sol de riziculture pluviale présentant probablement une insuffisance en cet élément. Ne fournit pas de seuil de soufre Mehlich-3 universel."
   }
 ]
