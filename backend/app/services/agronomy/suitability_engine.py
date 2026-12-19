@@ -810,20 +810,33 @@ def rank_production_systems(
     evaluations: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     """
-    Classe les systèmes évalués sans transformer UNKNOWN en résultat favorable.
+    Classe les systèmes de production.
 
-    Les systèmes non évaluables sont placés à la fin.
-    Les égalités sont conservées.
+    Accepte deux formats :
+    - une liste de cultures contenant chacune une clé systems ;
+    - une liste de systèmes déjà aplatie.
+
+    Les systèmes UNKNOWN sont placés après les systèmes classifiés.
+    À classe égale, la couverture la plus élevée est prioritaire.
     """
 
+    systems = []
+
+    for item in evaluations:
+        if "systems" in item:
+            systems.extend(item.get("systems", []))
+        elif "suitability_class" in item:
+            systems.append(item)
+
     return sorted(
-        evaluations,
+        systems,
         key=lambda item: (
-            item["suitability_class"] == "UNKNOWN",
+            item.get("suitability_class", "UNKNOWN") == "UNKNOWN",
             SUITABILITY_ORDER.get(
-                item["suitability_class"],
+                item.get("suitability_class", "UNKNOWN"),
                 99,
             ),
-            -item["coverage"]["coverage_ratio"],
+            -item.get("coverage", {}).get("coverage_ratio", 0.0),
         ),
     )
+

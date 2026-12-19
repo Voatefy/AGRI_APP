@@ -389,3 +389,52 @@ def test_empty_category_is_marked_not_configured():
     assert result["classification_basis"] == "no_requirements"
     assert result["total_criteria"] == 0
     assert result["coverage_ratio"] == 0.0
+
+
+def test_rank_production_systems_flattens_crop_evaluations():
+    from app.services.agronomy.suitability_engine import (
+        rank_production_systems,
+    )
+
+    evaluations = [
+        {
+            "crop_id": "maize",
+            "crop_name": "Maïs",
+            "systems": [
+                {
+                    "production_system_id": "maize_rainfed",
+                    "suitability_class": "UNKNOWN",
+                    "coverage": {"coverage_ratio": 0.5},
+                },
+                {
+                    "production_system_id": "maize_irrigated",
+                    "suitability_class": "S2",
+                    "coverage": {"coverage_ratio": 0.7},
+                },
+            ],
+        },
+        {
+            "crop_id": "beans",
+            "crop_name": "Haricot commun",
+            "systems": [
+                {
+                    "production_system_id": "beans_rainfed",
+                    "suitability_class": "S1",
+                    "coverage": {"coverage_ratio": 0.4},
+                },
+            ],
+        },
+    ]
+
+    ranked = rank_production_systems(evaluations)
+
+    assert len(ranked) == 3
+
+    assert [
+        item["production_system_id"]
+        for item in ranked
+    ] == [
+        "beans_rainfed",
+        "maize_irrigated",
+        "maize_rainfed",
+    ]
