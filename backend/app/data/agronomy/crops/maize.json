@@ -449,7 +449,7 @@
             },
             {
               "variable": "annual_rainfall",
-              "unit": "mm",
+              "unit": "mm/year",
               "preferred": {
                 "minimum": 600.0,
                 "maximum": 1200.0,
@@ -485,8 +485,8 @@
                   "maximum_inclusive": true
                 }
               ],
-              "measurement_method": "Données pluviométriques CHIRPS agrégées sur 12 mois (cumul annuel).",
-              "measurement_basis": "Cumul annuel de précipitations, distinct du cumul sur la campagne agricole. Pour une culture pluviale, la répartition saisonnière compte autant que le cumul annuel.",
+              "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+              "measurement_basis": "Indicateur climatique de long terme. Il ne représente pas le cumul des précipitations pendant une campagne agricole particulière et ne renseigne pas sur leur répartition saisonnière.",
               "depth_cm": null,
               "source_ids": [
                 "ECOCROP_MAIZE_238663",
