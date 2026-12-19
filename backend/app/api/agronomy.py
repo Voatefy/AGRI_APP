@@ -1,8 +1,9 @@
-from typing import Any
-
 from fastapi import APIRouter, HTTPException, status
 
-from app.schemas.recommendation import CropRecommendationRequest
+from app.schemas.recommendation import (
+    CropRecommendationRequest,
+    CropRecommendationResponse,
+)
 from app.services.agronomy.isdasoil_service import (
     IsdaSoilAuthenticationError,
     IsdaSoilError,
@@ -20,27 +21,30 @@ router = APIRouter(
 
 @router.post(
     "/recommendations",
-    response_model=dict[str, Any],
+    response_model=CropRecommendationResponse,
     status_code=status.HTTP_200_OK,
     summary="Recommandation générale des cultures",
     description=(
         "Analyse les conditions agronomiques associées à un point GPS "
         "et classe les systèmes de production du catalogue VOLIKO. "
         "Les propriétés du sol proviennent d'iSDAsoil et peuvent être "
-        "complétées par des observations de l'agriculteur."
+        "complétées par des observations de l'agriculteur. "
+        "Les résultats distinguent les recommandations validées, "
+        "les propositions provisoires et les systèmes non évaluables."
     ),
 )
 def get_crop_recommendations(
     request: CropRecommendationRequest,
-) -> dict[str, Any]:
+) -> CropRecommendationResponse:
     """Lance une analyse générale des cultures."""
 
     try:
-        return generate_crop_recommendations(
+        result = generate_crop_recommendations(
             latitude=request.latitude,
             longitude=request.longitude,
             farmer_observations=request.farmer_observations,
         )
+        return CropRecommendationResponse.model_validate(result)
 
     except IsdaSoilAuthenticationError:
         raise HTTPException(
@@ -62,6 +66,6 @@ def get_crop_recommendations(
 
     except ValueError as exc:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=str(exc),
         ) from exc

@@ -121,6 +121,10 @@ class ProductionSystemProfile(BaseModel):
 
     geographical_validity: List[str] = Field(default_factory=list)
 
+    # False : système conservé pour l'analyse documentaire,
+    # mais exclu des recommandations culturales.
+    recommendation_eligible: bool = True
+
     requirements: AgronomicRequirements = Field(
         default_factory=AgronomicRequirements
     )

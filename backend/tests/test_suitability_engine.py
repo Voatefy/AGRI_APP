@@ -191,3 +191,201 @@ def test_missing_observations_do_not_produce_favorable_class():
     assert result["suitability_class"] == "UNKNOWN"
     assert result["coverage"]["classified_criteria"] == 0
     assert result["coverage"]["unknown_criteria"] > 0
+
+def test_partial_favorable_observation_does_not_produce_global_s1():
+    result = evaluate_production_system(
+        crop_id="sweet_potato",
+        system_id="sweet_potato_rainfed",
+        observations={
+            "soil": {
+                "soil_ph": {
+                    "value": 6.0,
+                    "unit": "pH",
+                    "depth": "0-20",
+                },
+            },
+        },
+    )
+
+    assert result["evaluation_status"] == "partial"
+    assert result["suitability_class"] == "UNKNOWN"
+    assert result["observed_class"] == "S1"
+    assert result["classification_basis"] == "insufficient_data"
+    assert result["is_provisional"] is True
+    assert result["coverage"]["classified_criteria"] == 1
+    assert result["coverage"]["unknown_criteria"] > 0
+    assert result["limiting_factors"] == []
+
+
+def test_known_unsuitable_factor_remains_n_with_missing_data():
+    result = evaluate_production_system(
+        crop_id="maize",
+        system_id="maize_rainfed",
+        observations={
+            "soil": {
+                "soil_ph": {
+                    "value": 4.0,
+                    "unit": "pH",
+                    "depth": "0-20",
+                },
+            },
+        },
+    )
+
+    assert result["suitability_class"] == "N"
+    assert result["observed_class"] == "N"
+    assert result["classification_basis"] == "known_unsuitable_factor"
+    assert result["evaluation_status"] == "partial"
+    assert result["is_provisional"] is True
+    assert any(
+        factor["class"] == "N"
+        for factor in result["limiting_factors"]
+    )
+
+
+def test_category_with_one_favorable_and_many_unknown_criteria_is_unknown(
+    monkeypatch,
+):
+    from types import SimpleNamespace
+
+    from app.services.agronomy import suitability_engine
+
+    requirements = SimpleNamespace(
+        numeric=[
+            SimpleNamespace(variable="soil_ph"),
+            SimpleNamespace(variable="organic_carbon"),
+            SimpleNamespace(variable="extractable_phosphorus"),
+        ],
+        categorical=[],
+    )
+
+    results = [
+        {
+            "variable": "soil_ph",
+            "value": 6.4,
+            "unit": "pH",
+            "class": "S1",
+            "status": "classified",
+        },
+        {
+            "variable": "organic_carbon",
+            "value": None,
+            "unit": "g/kg",
+            "class": "UNKNOWN",
+            "status": "missing_data",
+        },
+        {
+            "variable": "extractable_phosphorus",
+            "value": None,
+            "unit": "ppm",
+            "class": "UNKNOWN",
+            "status": "pending_validation",
+        },
+    ]
+
+    monkeypatch.setattr(
+        suitability_engine,
+        "_get_observation",
+        lambda *args: None,
+    )
+
+    monkeypatch.setattr(
+        suitability_engine,
+        "_evaluate_numeric_requirement",
+        lambda requirement, observation: results.pop(0),
+    )
+
+    result = suitability_engine._evaluate_requirement_category(
+        "soil",
+        requirements,
+        {},
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["evaluation_status"] == "partial"
+    assert result["classification_basis"] == "insufficient_data"
+    assert result["total_criteria"] == 3
+    assert result["classified_criteria"] == 1
+    assert result["unknown_criteria"] == 2
+    assert result["coverage_ratio"] == 0.3333
+
+
+def test_category_with_known_unsuitable_factor_remains_n_when_data_missing(
+    monkeypatch,
+):
+    from types import SimpleNamespace
+
+    from app.services.agronomy import suitability_engine
+
+    requirements = SimpleNamespace(
+        numeric=[
+            SimpleNamespace(variable="soil_ph"),
+            SimpleNamespace(variable="organic_carbon"),
+        ],
+        categorical=[],
+    )
+
+    results = [
+        {
+            "variable": "soil_ph",
+            "value": 3.0,
+            "unit": "pH",
+            "class": "N",
+            "status": "classified",
+        },
+        {
+            "variable": "organic_carbon",
+            "value": None,
+            "unit": "g/kg",
+            "class": "UNKNOWN",
+            "status": "missing_data",
+        },
+    ]
+
+    monkeypatch.setattr(
+        suitability_engine,
+        "_get_observation",
+        lambda *args: None,
+    )
+
+    monkeypatch.setattr(
+        suitability_engine,
+        "_evaluate_numeric_requirement",
+        lambda requirement, observation: results.pop(0),
+    )
+
+    result = suitability_engine._evaluate_requirement_category(
+        "soil",
+        requirements,
+        {},
+    )
+
+    assert result["class"] == "N"
+    assert result["evaluation_status"] == "partial"
+    assert result["classification_basis"] == "known_unsuitable_factor"
+    assert result["unknown_criteria"] == 1
+
+
+def test_empty_category_is_marked_not_configured():
+    from types import SimpleNamespace
+
+    from app.services.agronomy.suitability_engine import (
+        _evaluate_requirement_category,
+    )
+
+    requirements = SimpleNamespace(
+        numeric=[],
+        categorical=[],
+    )
+
+    result = _evaluate_requirement_category(
+        "terrain",
+        requirements,
+        {},
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["evaluation_status"] == "not_configured"
+    assert result["classification_basis"] == "no_requirements"
+    assert result["total_criteria"] == 0
+    assert result["coverage_ratio"] == 0.0

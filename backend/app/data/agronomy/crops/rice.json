@@ -859,7 +859,8 @@
           "numeric": [],
           "categorical": []
         }
-      }
+      },
+      "recommendation_eligible": false
     }
   ],
   "constraints": [],

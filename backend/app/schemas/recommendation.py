@@ -1,6 +1,11 @@
-from typing import Any
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+)
 
 
 OBSERVATION_CATEGORIES = {
@@ -9,6 +14,28 @@ OBSERVATION_CATEGORIES = {
     "climate",
     "terrain",
 }
+
+SuitabilityClass = Literal[
+    "S1",
+    "S2",
+    "S3",
+    "N",
+    "UNKNOWN",
+]
+
+EvaluationStatus = Literal[
+    "complete",
+    "partial",
+    "not_evaluable",
+]
+
+RecommendationStatus = Literal[
+    "recommended",
+    "provisional",
+    "unsuitable",
+    "insufficient_data",
+    "not_recommendable",
+]
 
 
 class CropRecommendationRequest(BaseModel):
@@ -52,7 +79,6 @@ class CropRecommendationRequest(BaseModel):
             return None
 
         for category, values in observations.items():
-
             if category not in OBSERVATION_CATEGORIES:
                 raise ValueError(
                     f"Catégorie inconnue : {category}. "
@@ -67,3 +93,153 @@ class CropRecommendationRequest(BaseModel):
                 )
 
         return observations
+
+
+class FactorResult(BaseModel):
+    """Résultat d'évaluation d'un critère agronomique."""
+
+    model_config = ConfigDict(extra="allow")
+
+    variable: str
+    value: Any = None
+    unit: str | None = None
+    classification: SuitabilityClass | None = Field(
+        default=None,
+        alias="class",
+    )
+    status: str
+    message: str
+    source_ids: list[str] = Field(default_factory=list)
+    evidence_status: str | None = None
+    observation_metadata: dict[str, Any] | None = None
+
+
+class CategoryResult(BaseModel):
+    """Résultat agrégé d'une catégorie de critères."""
+
+    model_config = ConfigDict(extra="allow")
+
+    category: str
+    classification: SuitabilityClass = Field(alias="class")
+    evaluation_status: str
+    classification_basis: str
+
+    total_criteria: int = Field(ge=0)
+    applicable_criteria: int = Field(ge=0)
+    classified_criteria: int = Field(ge=0)
+    unknown_criteria: int = Field(ge=0)
+    not_applicable_criteria: int = Field(ge=0)
+
+    coverage_ratio: float = Field(ge=0, le=1)
+    factors: list[FactorResult] = Field(default_factory=list)
+
+
+class EvaluationCoverage(BaseModel):
+    """Indicateurs de couverture des critères évalués."""
+
+    model_config = ConfigDict(extra="allow")
+
+    total_criteria: int = Field(ge=0)
+    classified_criteria: int = Field(ge=0)
+    unknown_criteria: int = Field(ge=0)
+    coverage_ratio: float = Field(ge=0, le=1)
+
+
+class ProductionSystemEvaluation(BaseModel):
+    """Évaluation agronomique d'un système de production."""
+
+    model_config = ConfigDict(extra="allow")
+
+    crop_id: str
+    crop_name: str
+    crop_scientific_name: str | None = None
+    crop_profile_status: str
+    profile_version: str
+
+    production_system_id: str
+    production_system_name: str
+    recommendation_eligible: bool
+
+    suitability_class: SuitabilityClass
+    observed_class: SuitabilityClass
+    classification_basis: str
+    evaluation_status: EvaluationStatus
+    is_provisional: bool
+
+    coverage: EvaluationCoverage
+    limiting_factors: list[FactorResult] = Field(default_factory=list)
+    categories: list[CategoryResult] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+    rank: int | None = Field(default=None, ge=1)
+    recommendation_status: RecommendationStatus | None = None
+
+
+class CropEvaluation(BaseModel):
+    """Évaluations des systèmes de production d'une culture."""
+
+    model_config = ConfigDict(extra="allow")
+
+    crop_id: str
+    crop_name: str
+    systems: list[ProductionSystemEvaluation] = Field(
+        default_factory=list
+    )
+
+
+class RecommendationSummary(BaseModel):
+    """Synthèse quantitative des résultats de recommandation."""
+
+    model_config = ConfigDict(extra="allow")
+
+    total_systems_evaluated: int = Field(ge=0)
+
+    suitability_classes: dict[str, int]
+    evaluation_statuses: dict[str, int]
+    recommendation_statuses: dict[str, int]
+
+    total_ranked_recommendations: int = Field(ge=0)
+    total_provisional_proposals: int = Field(ge=0)
+    unsuitable_systems: int = Field(ge=0)
+    insufficient_data_systems: int = Field(ge=0)
+    excluded_from_recommendations: int = Field(ge=0)
+
+    has_recommendations: bool
+    has_provisional_proposals: bool
+    has_determined_suitability: bool
+    has_evaluable_system: bool
+
+
+class RecommendationDataSources(BaseModel):
+    """Origine des données utilisées par l'analyse."""
+
+    model_config = ConfigDict(extra="allow")
+
+    soil: list[str] = Field(default_factory=list)
+    additional_observations: Literal["farmer"] | None = None
+
+
+class RecommendationLocation(BaseModel):
+    latitude: float = Field(ge=-90, le=90)
+    longitude: float = Field(ge=-180, le=180)
+
+
+class CropRecommendationResponse(BaseModel):
+    """Réponse complète de l'analyse générale des cultures."""
+
+    model_config = ConfigDict(extra="allow")
+
+    analysis_type: str
+    location: RecommendationLocation
+    data_sources: RecommendationDataSources
+
+    observations: dict[str, dict[str, Any]]
+    summary: RecommendationSummary
+
+    recommendations: list[ProductionSystemEvaluation] = Field(
+        default_factory=list
+    )
+    crop_evaluations: list[CropEvaluation] = Field(
+        default_factory=list
+    )
+    warnings: list[str] = Field(default_factory=list)

@@ -86,7 +86,16 @@ def _merge_observations(
 def _build_ranked_recommendations(
     crop_evaluations: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """Aplatit et classe les évaluations de tous les systèmes."""
+    """
+    Construit une liste transparente des systèmes évalués.
+
+    - Les systèmes non éligibles ne sont jamais recommandés.
+    - Les systèmes complets issus de profils validés sont recommandés.
+    - Les systèmes complets issus de profils provisoires sont présentés
+      comme propositions provisoires.
+    - Les systèmes N restent identifiés comme non adaptés.
+    - Les systèmes incomplets restent sans rang.
+    """
 
     systems = [
         system
@@ -94,14 +103,80 @@ def _build_ranked_recommendations(
         for system in crop["systems"]
     ]
 
-    ranked = rank_production_systems(systems)
+    eligible_systems = [
+        system
+        for system in systems
+        if system.get("recommendation_eligible", True)
+    ]
+
+    excluded_systems = [
+        system
+        for system in systems
+        if not system.get("recommendation_eligible", True)
+    ]
+
+    complete_candidates = [
+        system
+        for system in eligible_systems
+        if system["evaluation_status"] == "complete"
+        and system["suitability_class"] in {"S1", "S2", "S3"}
+    ]
+
+    validated_candidates = [
+        system
+        for system in complete_candidates
+        if not system.get("is_provisional", False)
+    ]
+
+    provisional_candidates = [
+        system
+        for system in complete_candidates
+        if system.get("is_provisional", False)
+    ]
+
+    remaining_systems = [
+        system
+        for system in eligible_systems
+        if system not in complete_candidates
+    ]
+
+    ranked_validated = rank_production_systems(validated_candidates)
+    ranked_provisional = rank_production_systems(provisional_candidates)
+    ordered_remaining = rank_production_systems(remaining_systems)
 
     recommendations = []
 
-    for position, system in enumerate(ranked, start=1):
+    for position, system in enumerate(ranked_validated, start=1):
         recommendations.append({
-            "rank": position,
             **system,
+            "rank": position,
+            "recommendation_status": "recommended",
+        })
+
+    for position, system in enumerate(ranked_provisional, start=1):
+        recommendations.append({
+            **system,
+            "rank": position,
+            "recommendation_status": "provisional",
+        })
+
+    for system in ordered_remaining:
+        if system["suitability_class"] == "N":
+            recommendation_status = "unsuitable"
+        else:
+            recommendation_status = "insufficient_data"
+
+        recommendations.append({
+            **system,
+            "rank": None,
+            "recommendation_status": recommendation_status,
+        })
+
+    for system in excluded_systems:
+        recommendations.append({
+            **system,
+            "rank": None,
+            "recommendation_status": "not_recommendable",
         })
 
     return recommendations
@@ -110,7 +185,7 @@ def _build_ranked_recommendations(
 def _build_summary(
     recommendations: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Construit un résumé transparent des résultats."""
+    """Construit un résumé séparant résultats validés et provisoires."""
 
     classes = {
         "S1": 0,
@@ -126,9 +201,18 @@ def _build_summary(
         "not_evaluable": 0,
     }
 
+    recommendation_statuses = {
+        "recommended": 0,
+        "provisional": 0,
+        "unsuitable": 0,
+        "insufficient_data": 0,
+        "not_recommendable": 0,
+    }
+
     for item in recommendations:
         suitability_class = item["suitability_class"]
         evaluation_status = item["evaluation_status"]
+        recommendation_status = item["recommendation_status"]
 
         classes[suitability_class] = (
             classes.get(suitability_class, 0) + 1
@@ -138,13 +222,37 @@ def _build_summary(
             statuses.get(evaluation_status, 0) + 1
         )
 
+        recommendation_statuses[recommendation_status] = (
+            recommendation_statuses.get(recommendation_status, 0) + 1
+        )
+
+    ranked_count = recommendation_statuses["recommended"]
+    provisional_count = recommendation_statuses["provisional"]
+    unsuitable_count = recommendation_statuses["unsuitable"]
+    insufficient_count = recommendation_statuses["insufficient_data"]
+    excluded_count = recommendation_statuses["not_recommendable"]
+
     return {
         "total_systems_evaluated": len(recommendations),
         "suitability_classes": classes,
         "evaluation_statuses": statuses,
-        "has_evaluable_system": any(
-            item["evaluation_status"] != "not_evaluable"
-            for item in recommendations
+        "recommendation_statuses": recommendation_statuses,
+        "total_ranked_recommendations": ranked_count,
+        "total_provisional_proposals": provisional_count,
+        "unsuitable_systems": unsuitable_count,
+        "insufficient_data_systems": insufficient_count,
+        "excluded_from_recommendations": excluded_count,
+        "has_recommendations": ranked_count > 0,
+        "has_provisional_proposals": provisional_count > 0,
+        "has_determined_suitability": (
+            ranked_count > 0
+            or provisional_count > 0
+            or unsuitable_count > 0
+        ),
+        "has_evaluable_system": (
+            ranked_count > 0
+            or provisional_count > 0
+            or unsuitable_count > 0
         ),
     }
 

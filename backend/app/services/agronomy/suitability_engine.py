@@ -433,7 +433,7 @@ def _evaluate_requirement_category(
     requirements: Any,
     observations: dict[str, Any],
 ) -> dict[str, Any]:
-    """Évalue tous les critères d'une catégorie agronomique."""
+    """Évalue une catégorie sans transformer les données inconnues en résultats favorables."""
 
     factors: list[dict[str, Any]] = []
 
@@ -470,9 +470,23 @@ def _evaluate_requirement_category(
         factors.append(result)
 
     classified = [
-        factor
-        for factor in factors
+        factor for factor in factors
         if factor["status"] == "classified"
+    ]
+
+    applicable = [
+        factor for factor in factors
+        if factor["status"] != "not_applicable"
+    ]
+
+    unknown = [
+        factor for factor in applicable
+        if factor["status"] != "classified"
+    ]
+
+    not_applicable = [
+        factor for factor in factors
+        if factor["status"] == "not_applicable"
     ]
 
     classes = [
@@ -480,22 +494,55 @@ def _evaluate_requirement_category(
         for factor in classified
     ]
 
-    category_class = (
-        max(classes, key=lambda item: SUITABILITY_ORDER[item])
-        if classes
-        else "UNKNOWN"
+    has_unsuitable_factor = "N" in classes
+
+    if not factors:
+        category_class = "UNKNOWN"
+        evaluation_status = "not_configured"
+        classification_basis = "no_requirements"
+
+    elif not applicable:
+        category_class = "UNKNOWN"
+        evaluation_status = "not_applicable"
+        classification_basis = "all_requirements_not_applicable"
+
+    elif has_unsuitable_factor:
+        category_class = "N"
+        evaluation_status = (
+            "partial" if unknown else "complete"
+        )
+        classification_basis = "known_unsuitable_factor"
+
+    elif unknown:
+        category_class = "UNKNOWN"
+        evaluation_status = "partial"
+        classification_basis = "insufficient_data"
+
+    else:
+        category_class = max(
+            classes,
+            key=lambda item: SUITABILITY_ORDER[item],
+        )
+        evaluation_status = "complete"
+        classification_basis = "complete_assessment"
+
+    coverage_ratio = (
+        round(len(classified) / len(applicable), 4)
+        if applicable
+        else 0.0
     )
 
     return {
         "category": category_name,
         "class": category_class,
+        "evaluation_status": evaluation_status,
+        "classification_basis": classification_basis,
         "total_criteria": len(factors),
+        "applicable_criteria": len(applicable),
         "classified_criteria": len(classified),
-        "unknown_criteria": sum(
-            factor["class"] == "UNKNOWN"
-            and factor["status"] != "not_applicable"
-            for factor in factors
-        ),
+        "unknown_criteria": len(unknown),
+        "not_applicable_criteria": len(not_applicable),
+        "coverage_ratio": coverage_ratio,
         "factors": factors,
     }
 
@@ -505,7 +552,15 @@ def _aggregate_system_result(
     system: ProductionSystemProfile,
     category_results: list[dict[str, Any]],
 ) -> dict[str, Any]:
-    """Calcule la classe globale par le principe du facteur limitant."""
+    """
+    Calcule la classe globale selon le principe du facteur limitant.
+
+    Une classe favorable ne peut être attribuée globalement si des
+    critères applicables restent inconnus.
+
+    En revanche, un facteur classé N suffit à identifier une
+    contrainte rédhibitoire, même si d'autres critères sont inconnus.
+    """
 
     all_factors = [
         factor
@@ -532,18 +587,39 @@ def _aggregate_system_result(
         if factor["status"] != "not_applicable"
     ]
 
-    classes = [
+    observed_classes = [
         factor["class"]
         for factor in classified
     ]
 
-    if not classes:
-        global_class = "UNKNOWN"
-    else:
-        global_class = max(
-            classes,
+    if observed_classes:
+        observed_class = max(
+            observed_classes,
             key=lambda item: SUITABILITY_ORDER[item],
         )
+    else:
+        observed_class = "UNKNOWN"
+
+    has_unsuitable_factor = any(
+        factor["class"] == "N"
+        for factor in classified
+    )
+
+    if has_unsuitable_factor:
+        global_class = "N"
+        classification_basis = "known_unsuitable_factor"
+
+    elif not classified:
+        global_class = "UNKNOWN"
+        classification_basis = "no_classified_criteria"
+
+    elif unknown:
+        global_class = "UNKNOWN"
+        classification_basis = "insufficient_data"
+
+    else:
+        global_class = observed_class
+        classification_basis = "complete_assessment"
 
     if not classified:
         evaluation_status = "not_evaluable"
@@ -551,6 +627,55 @@ def _aggregate_system_result(
         evaluation_status = "partial"
     else:
         evaluation_status = "complete"
+
+    coverage_ratio = (
+        round(len(classified) / len(applicable), 4)
+        if applicable
+        else 0.0
+    )
+
+    if global_class == "N":
+        limiting_factors = [
+            factor
+            for factor in classified
+            if factor["class"] == "N"
+        ]
+    elif evaluation_status == "complete" and global_class != "S1":
+        limiting_factors = [
+            factor
+            for factor in classified
+            if factor["class"] == global_class
+        ]
+    else:
+        limiting_factors = []
+
+    warnings = []
+
+    if crop.status != "validated":
+        warnings.append(
+            "Profil agronomique non encore validé : "
+            "résultat provisoire."
+        )
+
+    if classification_basis == "insufficient_data":
+        warnings.append(
+            "Classe globale indéterminée : des critères applicables "
+            "ne disposent pas de données suffisantes. "
+            "La classe observée ne concerne que les critères évalués."
+        )
+
+    elif classification_basis == "no_classified_criteria":
+        warnings.append(
+            "Aucun critère n'a pu être classé : "
+            "l'aptitude globale ne peut pas être déterminée."
+        )
+
+    elif classification_basis == "known_unsuitable_factor":
+        warnings.append(
+            "Au moins un facteur connu est classé N. "
+            "La présence de données manquantes ne supprime pas "
+            "cette contrainte rédhibitoire."
+        )
 
     return {
         "crop_id": crop.id,
@@ -560,35 +685,24 @@ def _aggregate_system_result(
         "profile_version": crop.profile_version,
         "production_system_id": system.id,
         "production_system_name": system.name,
+        "recommendation_eligible": system.recommendation_eligible,
         "suitability_class": global_class,
+        "observed_class": observed_class,
+        "classification_basis": classification_basis,
         "evaluation_status": evaluation_status,
-        "is_provisional": crop.status != "validated",
+        "is_provisional": (
+            crop.status != "validated"
+            or evaluation_status != "complete"
+        ),
         "coverage": {
             "total_criteria": len(applicable),
             "classified_criteria": len(classified),
             "unknown_criteria": len(unknown),
-            "coverage_ratio": (
-                round(len(classified) / len(applicable), 4)
-                if applicable
-                else 0.0
-            ),
+            "coverage_ratio": coverage_ratio,
         },
-        "limiting_factors": (
-            [
-                factor
-                for factor in classified
-                if factor["class"] == global_class
-            ]
-            if global_class != "S1"
-            else []
-        ),
+        "limiting_factors": limiting_factors,
         "categories": category_results,
-        "warnings": [
-            (
-                "Profil agronomique non encore validé : "
-                "résultat provisoire."
-            )
-        ] if crop.status != "validated" else [],
+        "warnings": warnings,
     }
 
 
