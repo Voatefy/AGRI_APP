@@ -8,6 +8,7 @@ from app.services.agronomy.isdasoil_service import (
     IsdaSoilAuthenticationError,
     IsdaSoilError,
 )
+from app.services.agronomy.nasa_power_service import NasaPowerService
 from app.services.agronomy.recommendation_engine import (
     generate_crop_recommendations,
 )
@@ -27,10 +28,11 @@ router = APIRouter(
     description=(
         "Analyse les conditions agronomiques associées à un point GPS "
         "et classe les systèmes de production du catalogue VOLIKO. "
-        "Les propriétés du sol proviennent d'iSDAsoil et peuvent être "
-        "complétées par des observations de l'agriculteur. "
-        "Les résultats distinguent les recommandations validées, "
-        "les propositions provisoires et les systèmes non évaluables."
+        "Les propriétés du sol proviennent d'iSDAsoil et les normales "
+        "climatiques de NASA POWER. Les données peuvent être complétées "
+        "par des observations de l'agriculteur. Les résultats distinguent "
+        "les recommandations validées, les propositions provisoires "
+        "et les systèmes non évaluables."
     ),
 )
 def get_crop_recommendations(
@@ -39,11 +41,17 @@ def get_crop_recommendations(
     """Lance une analyse générale des cultures."""
 
     try:
-        result = generate_crop_recommendations(
-            latitude=request.latitude,
-            longitude=request.longitude,
-            farmer_observations=request.farmer_observations,
-        )
+        # Le routeur possède le service et garantit sa fermeture.
+        # Le moteur absorbe NasaPowerError pour poursuivre l'analyse
+        # si NASA POWER est indisponible.
+        with NasaPowerService() as climate_service:
+            result = generate_crop_recommendations(
+                latitude=request.latitude,
+                longitude=request.longitude,
+                farmer_observations=request.farmer_observations,
+                climate_service=climate_service,
+            )
+
         return CropRecommendationResponse.model_validate(result)
 
     except IsdaSoilAuthenticationError:

@@ -15,6 +15,15 @@ class NumericRange(BaseModel):
 # ou plusieurs intervalles alternatifs.
 NumericRangeSet = Union[NumericRange, List[NumericRange]]
 
+TemporalBasis = Literal[
+    "annual_climatology",
+    "monthly_climatology",
+    "annual_total",
+    "campaign",
+    "growing_season",
+    "unspecified",
+]
+
 
 class NumericRequirement(BaseModel):
     variable: str
@@ -29,6 +38,7 @@ class NumericRequirement(BaseModel):
 
     measurement_method: Optional[str] = None
     measurement_basis: Optional[str] = None
+    temporal_basis: Optional[TemporalBasis] = None
     depth_cm: Optional[NumericRange] = None
 
     # Traçabilité documentaire
@@ -75,6 +85,7 @@ class CategoricalRequirement(BaseModel):
 
     measurement_method: Optional[str] = None
     measurement_basis: Optional[str] = None
+    temporal_basis: Optional[TemporalBasis] = None
     depth_cm: Optional[NumericRange] = None
 
     source_ids: List[str] = Field(default_factory=list)

@@ -10,6 +10,39 @@ from app.services.agronomy.isdasoil_service import (
 )
 
 
+class FakeNasaPowerService:
+    instances = []
+
+    def __init__(self):
+        self.closed = False
+        self.instances.append(self)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        self.closed = True
+
+    def get_climate_observations(self, latitude, longitude):
+        return {
+            "mean_temperature": {
+                "value": 18.13,
+                "unit": "C",
+                "source": "NASA POWER",
+            }
+        }
+
+
+@pytest.fixture(autouse=True)
+def fake_nasa_power_service(monkeypatch):
+    FakeNasaPowerService.instances = []
+    monkeypatch.setattr(
+        agronomy,
+        "NasaPowerService",
+        FakeNasaPowerService,
+    )
+
+
 client = TestClient(app)
 
 
@@ -22,6 +55,7 @@ def valid_engine_result():
         },
         "data_sources": {
             "soil": ["iSDAsoil"],
+            "climate": ["NASA POWER"],
             "additional_observations": None,
         },
         "observations": {
@@ -82,10 +116,12 @@ def test_recommendations_endpoint_returns_typed_response(monkeypatch):
         latitude,
         longitude,
         farmer_observations=None,
+        climate_service=None,
     ):
         captured["latitude"] = latitude
         captured["longitude"] = longitude
         captured["farmer_observations"] = farmer_observations
+        captured["climate_service"] = climate_service
         return valid_engine_result()
 
     monkeypatch.setattr(
@@ -110,6 +146,7 @@ def test_recommendations_endpoint_returns_typed_response(monkeypatch):
     assert data["location"]["latitude"] == -21.456444
     assert data["location"]["longitude"] == 47.085149
     assert data["data_sources"]["soil"] == ["iSDAsoil"]
+    assert data["data_sources"]["climate"] == ["NASA POWER"]
     assert data["observations"]["soil"]["soil_ph"]["value"] == 5.8
     assert data["summary"]["total_systems_evaluated"] == 0
     assert data["recommendations"] == []
@@ -118,6 +155,8 @@ def test_recommendations_endpoint_returns_typed_response(monkeypatch):
     assert captured["latitude"] == -21.456444
     assert captured["longitude"] == 47.085149
     assert captured["farmer_observations"] is None
+    assert isinstance(captured["climate_service"], FakeNasaPowerService)
+    assert FakeNasaPowerService.instances[0].closed is True
 
 
 def test_recommendations_endpoint_passes_farmer_observations(monkeypatch):
@@ -135,8 +174,10 @@ def test_recommendations_endpoint_passes_farmer_observations(monkeypatch):
         latitude,
         longitude,
         farmer_observations=None,
+        climate_service=None,
     ):
         captured["farmer_observations"] = farmer_observations
+        captured["climate_service"] = climate_service
         return valid_engine_result()
 
     monkeypatch.setattr(
@@ -156,6 +197,7 @@ def test_recommendations_endpoint_passes_farmer_observations(monkeypatch):
 
     assert response.status_code == 200
     assert captured["farmer_observations"] == farmer_observations
+    assert isinstance(captured["climate_service"], FakeNasaPowerService)
 
 
 def test_recommendations_endpoint_rejects_invalid_latitude():

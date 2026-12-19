@@ -566,7 +566,8 @@
               "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "growing_season"
             },
             {
               "variable": "mean_temperature",
@@ -579,7 +580,8 @@
               "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "campaign"
             }
           ],
           "categorical": []
@@ -681,7 +683,8 @@
               "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "growing_season"
             },
             {
               "variable": "mean_temperature",
@@ -694,7 +697,8 @@
               "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "campaign"
             }
           ],
           "categorical": []
@@ -759,7 +763,8 @@
               "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "growing_season"
             },
             {
               "variable": "mean_temperature",
@@ -772,7 +777,8 @@
               "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "campaign"
             }
           ],
           "categorical": []
@@ -837,7 +843,8 @@
               "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "growing_season"
             },
             {
               "variable": "mean_temperature",
@@ -850,7 +857,8 @@
               "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture."
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "campaign"
             }
           ],
           "categorical": []

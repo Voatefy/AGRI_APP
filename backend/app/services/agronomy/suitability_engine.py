@@ -37,6 +37,22 @@ def _normalize_category_value(value: Any) -> str:
     return " ".join(str(value).strip().casefold().split())
 
 
+def _normalize_unit(unit: str | None) -> str | None:
+    """Normalise les alias d'unités sans modifier l'observation d'origine."""
+    if unit is None:
+        return None
+
+    normalized = " ".join(unit.strip().casefold().split())
+
+    aliases = {
+        "°": "degrees",
+        "degree": "degrees",
+        "degrees": "degrees",
+    }
+
+    return aliases.get(normalized, normalized)
+
+
 def _get_observation(
     observations: dict[str, Any],
     category: str,
@@ -153,6 +169,47 @@ def _check_depth_compatibility(
     return None
 
 
+def _check_temporal_compatibility(
+    requirement: NumericRequirement | CategoricalRequirement,
+    metadata: dict[str, Any],
+) -> tuple[str, str] | None:
+    """
+    Vérifie que l'observation et l'exigence portent sur la même période.
+
+    Une normale climatologique annuelle n'est pas assimilée à une
+    température de campagne ni à un cumul annuel observé.
+    """
+    required_basis = requirement.temporal_basis
+
+    # Les critères sans période explicitement définie restent compatibles
+    # avec le comportement historique du moteur.
+    if required_basis is None:
+        return None
+
+    observed_basis = metadata.get("temporal_basis")
+
+    if not observed_basis:
+        return (
+            "temporal_basis_missing",
+            (
+                "La période de référence de l'observation est absente. "
+                f"Le profil exige : {required_basis}."
+            ),
+        )
+
+    if observed_basis != required_basis:
+        return (
+            "temporal_mismatch",
+            (
+                "Périodes de référence incompatibles : "
+                f"le profil exige '{required_basis}', "
+                f"mais l'observation indique '{observed_basis}'."
+            ),
+        )
+
+    return None
+
+
 def _unknown_result(
     variable: str,
     value: Any,
@@ -161,6 +218,7 @@ def _unknown_result(
     message: str,
     source_ids: list[str],
     evidence_status: str,
+    observation_metadata: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     return {
         "variable": variable,
@@ -171,6 +229,9 @@ def _unknown_result(
         "message": message,
         "source_ids": source_ids,
         "evidence_status": evidence_status,
+        "observation_available": value is not None,
+        "data_status": "available" if value is not None else "missing",
+        "observation_metadata": observation_metadata or {},
     }
 
 
@@ -191,18 +252,31 @@ def _evaluate_numeric_requirement(
             evidence_status=requirement.evidence_status,
         )
 
+    value, metadata = (
+        _extract_value(observation)
+        if observation is not None
+        else (None, {})
+    )
+
     if requirement.evidence_status != "documented":
         return _unknown_result(
             variable=requirement.variable,
-            value=None,
-            unit=requirement.unit,
+            value=value,
+            unit=metadata.get("unit", requirement.unit),
             status="pending_validation",
             message=(
                 "Les exigences agronomiques de ce critère "
-                "doivent encore être validées."
+                "doivent encore être validées. "
+                + (
+                    "La mesure est disponible, mais elle ne peut pas "
+                    "encore être classée."
+                    if value is not None
+                    else "La mesure nécessaire est également absente."
+                )
             ),
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
+            observation_metadata=metadata,
         )
 
     has_ranges = any(
@@ -253,6 +327,24 @@ def _evaluate_numeric_requirement(
             evidence_status=requirement.evidence_status,
         )
 
+    temporal_error = _check_temporal_compatibility(
+        requirement,
+        metadata,
+    )
+
+    if temporal_error:
+        temporal_status, temporal_message = temporal_error
+        return _unknown_result(
+            variable=requirement.variable,
+            value=value,
+            unit=metadata.get("unit"),
+            status=temporal_status,
+            message=temporal_message,
+            source_ids=requirement.source_ids,
+            evidence_status=requirement.evidence_status,
+            observation_metadata=metadata,
+        )
+
     depth_error = _check_depth_compatibility(requirement, metadata)
 
     if depth_error:
@@ -268,7 +360,10 @@ def _evaluate_numeric_requirement(
 
     observed_unit = metadata.get("unit")
 
-    if observed_unit and observed_unit != requirement.unit:
+    if (
+        observed_unit
+        and _normalize_unit(observed_unit) != _normalize_unit(requirement.unit)
+    ):
         return _unknown_result(
             variable=requirement.variable,
             value=value,
@@ -314,18 +409,31 @@ def _evaluate_categorical_requirement(
             evidence_status=requirement.evidence_status,
         )
 
+    value, metadata = (
+        _extract_value(observation)
+        if observation is not None
+        else (None, {})
+    )
+
     if requirement.evidence_status != "documented":
         return _unknown_result(
             variable=requirement.variable,
-            value=None,
-            unit=None,
+            value=value,
+            unit=metadata.get("unit"),
             status="pending_validation",
             message=(
                 "Les classes agronomiques de ce critère "
-                "doivent encore être validées."
+                "doivent encore être validées. "
+                + (
+                    "La mesure est disponible, mais elle ne peut pas "
+                    "encore être classée."
+                    if value is not None
+                    else "La mesure nécessaire est également absente."
+                )
             ),
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
+            observation_metadata=metadata,
         )
 
     classifications = (
@@ -376,6 +484,24 @@ def _evaluate_categorical_requirement(
             message="L'observation ne contient aucune valeur.",
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
+        )
+
+    temporal_error = _check_temporal_compatibility(
+        requirement,
+        metadata,
+    )
+
+    if temporal_error:
+        temporal_status, temporal_message = temporal_error
+        return _unknown_result(
+            variable=requirement.variable,
+            value=value,
+            unit=metadata.get("unit"),
+            status=temporal_status,
+            message=temporal_message,
+            source_ids=requirement.source_ids,
+            evidence_status=requirement.evidence_status,
+            observation_metadata=metadata,
         )
 
     depth_error = _check_depth_compatibility(requirement, metadata)

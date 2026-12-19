@@ -437,7 +437,8 @@
                 "FAO_CASSAVA_ENV_001"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "Deux sources. EcoCrop : optimal 20-29 °C ; limites absolues 10-35 °C. FAO : croissance optimale à 25-29 °C ; arrêt de croissance sous 10 °C. Règle R2 : préféré = intersection des optima (25-29) ; acceptable = 20 à < 25 ; marginal = 10 à < 20 et > 29 à 35 ; inapte < 10 et > 35 (la FAO ne donne pas de limite haute). Construction de l'auteur à valider localement. Le gel peut détruire la partie aérienne dans les zones subtropicales d'altitude (FAO, qui signale du manioc dans les hautes terres subtropicales de Madagascar)."
+              "evidence_notes": "Deux sources. EcoCrop : optimal 20-29 °C ; limites absolues 10-35 °C. FAO : croissance optimale à 25-29 °C ; arrêt de croissance sous 10 °C. Règle R2 : préféré = intersection des optima (25-29) ; acceptable = 20 à < 25 ; marginal = 10 à < 20 et > 29 à 35 ; inapte < 10 et > 35 (la FAO ne donne pas de limite haute). Construction de l'auteur à valider localement. Le gel peut détruire la partie aérienne dans les zones subtropicales d'altitude (FAO, qui signale du manioc dans les hautes terres subtropicales de Madagascar).",
+              "temporal_basis": "campaign"
             },
             {
               "variable": "annual_rainfall",
@@ -485,7 +486,8 @@
                 "FAO_CASSAVA_ENV_001"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : optimal 1000-1500 mm ; limites absolues 500-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La FAO confirme 1000-1500 mm bien répartis comme optimum et une tolérance jusqu'à environ 500 mm. La limite absolue haute de 5000 mm est très permissive et à interpréter avec prudence. À valider localement."
+              "evidence_notes": "EcoCrop : optimal 1000-1500 mm ; limites absolues 500-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La FAO confirme 1000-1500 mm bien répartis comme optimum et une tolérance jusqu'à environ 500 mm. La limite absolue haute de 5000 mm est très permissive et à interpréter avec prudence. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
+              "temporal_basis": "annual_climatology"
             },
             {
               "variable": "growing_season_rainfall",
@@ -499,7 +501,8 @@
               "depth_cm": null,
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Cumul des précipitations pendant la campagne. Le manioc est un cycle long (EcoCrop : 180-365 jours) ; aucun seuil saisonnier vérifié."
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Le manioc est un cycle long (EcoCrop : 180-365 jours) ; aucun seuil saisonnier vérifié.",
+              "temporal_basis": "growing_season"
             }
           ],
           "categorical": []

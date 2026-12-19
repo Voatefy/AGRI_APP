@@ -411,7 +411,8 @@
                 "ECOCROP_GROUNDNUT_2199"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : optimal 22-32 °C ; limites absolues 10-45 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les limites absolues (jusqu'à 45 °C) sont très permissives. Aucune donnée de température de la fiche FAO n'a été lue : pas de croisement possible. À valider localement."
+              "evidence_notes": "EcoCrop : optimal 22-32 °C ; limites absolues 10-45 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les limites absolues (jusqu'à 45 °C) sont très permissives. Aucune donnée de température de la fiche FAO n'a été lue : pas de croisement possible. À valider localement.",
+              "temporal_basis": "campaign"
             },
             {
               "variable": "annual_rainfall",
@@ -459,7 +460,8 @@
                 "FAO_CROP_GROUNDNUT_001"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : optimal 600-1500 mm ; limites absolues 400-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique environ 500-700 mm de pluie fiable sur le cycle en culture pluviale, cohérent avec la borne basse optimale EcoCrop. La limite absolue haute de 4000 mm est très permissive et à interpréter avec prudence. À valider localement."
+              "evidence_notes": "EcoCrop : optimal 600-1500 mm ; limites absolues 400-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique environ 500-700 mm de pluie fiable sur le cycle en culture pluviale, cohérent avec la borne basse optimale EcoCrop. La limite absolue haute de 4000 mm est très permissive et à interpréter avec prudence. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
+              "temporal_basis": "annual_climatology"
             },
             {
               "variable": "growing_season_rainfall",
@@ -473,7 +475,8 @@
               "depth_cm": null,
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Cumul des précipitations pendant la campagne. La FAO donne environ 500-700 mm de pluie fiable sur le cycle pour une culture pluviale, sans classes S1-S2-S3-N : aucun seuil retenu, à valider pour Madagascar."
+              "evidence_notes": "Cumul des précipitations pendant la campagne. La FAO donne environ 500-700 mm de pluie fiable sur le cycle pour une culture pluviale, sans classes S1-S2-S3-N : aucun seuil retenu, à valider pour Madagascar.",
+              "temporal_basis": "growing_season"
             }
           ],
           "categorical": []

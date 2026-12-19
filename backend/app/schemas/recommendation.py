@@ -216,6 +216,7 @@ class RecommendationDataSources(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     soil: list[str] = Field(default_factory=list)
+    climate: list[str] = Field(default_factory=list)
     additional_observations: Literal["farmer"] | None = None
 
 

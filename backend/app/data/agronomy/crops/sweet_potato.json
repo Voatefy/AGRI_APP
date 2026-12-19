@@ -418,7 +418,8 @@
                 "FAO_SWEET_POTATO_CUBA_001"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "Deux sources. EcoCrop : optimal 18-28 °C ; limites absolues 10-38 °C. FAO (Paneque Ramirez, Cuba) : 15-33 °C requis pendant le cycle végétatif, optimum 20-25 °C ; formation des tubercules entre 20 et 30 °C, arrêt généralisé sous 10 °C. Règle R2 : préféré = intersection des optima (20-25) ; acceptable = 18 à < 20 et > 25 à 28 ; marginal = 15 à < 18 et > 28 à 33 (limites FAO plus restrictives que EcoCrop) ; inapte < 15 et > 33. Construction de l'auteur à partir d'une source cubaine ; à valider localement. EcoCrop signale des dégâts possibles sous 10 °C et une forte sensibilité sous 1 °C."
+              "evidence_notes": "Deux sources. EcoCrop : optimal 18-28 °C ; limites absolues 10-38 °C. FAO (Paneque Ramirez, Cuba) : 15-33 °C requis pendant le cycle végétatif, optimum 20-25 °C ; formation des tubercules entre 20 et 30 °C, arrêt généralisé sous 10 °C. Règle R2 : préféré = intersection des optima (20-25) ; acceptable = 18 à < 20 et > 25 à 28 ; marginal = 15 à < 18 et > 28 à 33 (limites FAO plus restrictives que EcoCrop) ; inapte < 15 et > 33. Construction de l'auteur à partir d'une source cubaine ; à valider localement. EcoCrop signale des dégâts possibles sous 10 °C et une forte sensibilité sous 1 °C.",
+              "temporal_basis": "campaign"
             },
             {
               "variable": "annual_rainfall",
@@ -465,7 +466,8 @@
                 "ECOCROP_SWEET_POTATO_1265"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : optimal 750-2000 mm ; limites absolues 350-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite absolue haute de 5000 mm est très permissive. La source FAO (Cuba) insiste sur l'humidité du sol plutôt que sur le cumul annuel. À valider localement."
+              "evidence_notes": "EcoCrop : optimal 750-2000 mm ; limites absolues 350-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite absolue haute de 5000 mm est très permissive. La source FAO (Cuba) insiste sur l'humidité du sol plutôt que sur le cumul annuel. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
+              "temporal_basis": "annual_climatology"
             },
             {
               "variable": "growing_season_rainfall",
@@ -479,7 +481,8 @@
               "depth_cm": null,
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Cumul des précipitations pendant la campagne. Cycle de 80 à 170 jours (EcoCrop) ; aucun seuil saisonnier vérifié."
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Cycle de 80 à 170 jours (EcoCrop) ; aucun seuil saisonnier vérifié.",
+              "temporal_basis": "growing_season"
             }
           ],
           "categorical": []

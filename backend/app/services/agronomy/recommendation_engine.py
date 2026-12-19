@@ -12,6 +12,9 @@ from app.services.agronomy.suitability_engine import (
     rank_production_systems,
 )
 
+from app.services.agronomy.nasa_power_service import (
+    NasaPowerError,
+)
 
 OBSERVATION_CATEGORIES = ("soil", "water", "climate", "terrain")
 
@@ -250,9 +253,8 @@ def _build_summary(
             or unsuitable_count > 0
         ),
         "has_evaluable_system": (
-            ranked_count > 0
-            or provisional_count > 0
-            or unsuitable_count > 0
+            statuses["complete"] > 0
+            or statuses["partial"] > 0
         ),
     }
 
@@ -262,6 +264,7 @@ def generate_crop_recommendations(
     longitude: float,
     farmer_observations: dict[str, Any] | None = None,
     soil_service: Any | None = None,
+    climate_service: Any | None = None,
 ) -> dict[str, Any]:
     """
     Réalise une analyse générale de la parcelle et classe les cultures.
@@ -270,10 +273,15 @@ def generate_crop_recommendations(
     - propriétés du sol à 0-20 cm ;
     - pente à la profondeur de surface 0.
 
+    NASA POWER fournit des normales climatiques 2001-2025 :
+    - température moyenne annuelle ;
+    - précipitations annuelles estimées à partir des normales mensuelles.
+
+    La pluie annuelle n'est jamais substituée à la pluie de saison culturale.
     Les autres informations agronomiques peuvent être fournies par
     l'agriculteur dans farmer_observations.
 
-    soil_service est injectable pour les tests automatisés.
+    Les services sont injectables pour les tests automatisés.
     """
 
     if not -90 <= latitude <= 90:
@@ -286,31 +294,25 @@ def generate_crop_recommendations(
         farmer_observations
     )
 
-    owns_service = soil_service is None
-
+    owns_soil_service = soil_service is None
     service = soil_service or IsdaSoilService()
 
     try:
-        # Les profils actuels utilisent les propriétés du sol
-        # à 0-20 cm.
         shallow_layer = service.get_soil_properties(
             latitude=latitude,
             longitude=longitude,
             depth="0-20",
         )
 
-        # La pente est une propriété de surface.
         surface_layer = service.get_soil_properties(
             latitude=latitude,
             longitude=longitude,
             depth="0",
         )
-
     finally:
-        if owns_service:
+        if owns_soil_service:
             service.close()
 
-    # Format de profil complet attendu par le mapper.
     soil_profile = {
         "source": "iSDAsoil",
         "latitude": latitude,
@@ -330,6 +332,35 @@ def generate_crop_recommendations(
         soil_observations,
         additional_observations,
     )
+
+    climate_sources: list[str] = []
+    climate_warnings: list[str] = []
+
+    if climate_service is not None:
+        try:
+            climate_data = climate_service.get_climate_observations(
+                latitude=latitude,
+                longitude=longitude,
+            )
+
+            if climate_data:
+                observations = _merge_observations(
+                    observations,
+                    {"climate": climate_data},
+                )
+                climate_sources.append("NASA POWER")
+            else:
+                climate_warnings.append(
+                    "NASA POWER n'a fourni aucune donnée climatique exploitable."
+                )
+
+        except NasaPowerError:
+            # Une indisponibilité climatique ne doit pas bloquer
+            # l'analyse pédologique ni l'évaluation des autres critères.
+            climate_warnings.append(
+                "Le service NASA POWER est temporairement indisponible. "
+                "L'analyse continue sans ses données climatiques."
+            )
 
     crop_evaluations = evaluate_all_crops(observations)
 
@@ -353,13 +384,25 @@ def generate_crop_recommendations(
         (
             "Les données absentes ne sont pas considérées comme favorables."
         ),
+        (
+            "Les normales climatiques NASA POWER représentent la période "
+            "2001-2025 et ne constituent ni une prévision météorologique "
+            "ni une mesure locale de la parcelle."
+        ),
+        (
+            "Les précipitations annuelles ne remplacent pas les précipitations "
+            "de la saison culturale. Les critères growing_season_rainfall "
+            "restent non évalués en l'absence de données temporelles adaptées."
+        ),
     ]
+
+    warnings.extend(climate_warnings)
 
     if not additional_observations:
         warnings.append(
-            "Aucune donnée complémentaire sur l'eau, le drainage "
-            "ou le climat n'a été fournie. Certaines évaluations "
-            "peuvent donc rester partielles."
+            "Aucune observation complémentaire de l'agriculteur n'a été "
+            "fournie. Les critères dépendant notamment de l'eau disponible, "
+            "du drainage ou des pratiques culturales peuvent rester partiels."
         )
 
     return {
@@ -370,6 +413,7 @@ def generate_crop_recommendations(
         },
         "data_sources": {
             "soil": ["iSDAsoil"],
+            "climate": climate_sources,
             "additional_observations": (
                 "farmer" if additional_observations else None
             ),

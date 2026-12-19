@@ -438,3 +438,183 @@ def test_rank_production_systems_flattens_crop_evaluations():
         "maize_irrigated",
         "maize_rainfed",
     ]
+
+
+def test_numeric_requirement_accepts_equivalent_degree_unit():
+    requirement = NumericRequirement(
+        variable="slope_angle",
+        unit="degrees",
+        preferred=NumericRange(minimum=0, maximum=5),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {
+            "value": 0.8,
+            "unit": "°",
+            "source": "iSDAsoil",
+        },
+    )
+
+    assert result["class"] == "S1"
+    assert result["status"] == "classified"
+    assert result["observation_metadata"]["unit"] == "°"
+
+
+def test_numeric_requirement_still_rejects_incompatible_unit():
+    requirement = NumericRequirement(
+        variable="slope_angle",
+        unit="degrees",
+        preferred=NumericRange(minimum=0, maximum=5),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {
+            "value": 0.8,
+            "unit": "g/kg",
+        },
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "unit_mismatch"
+
+
+
+# VOLIKO_TEMPORAL_COMPATIBILITY_TESTS
+
+def test_numeric_requirement_rejects_annual_climatology_for_campaign():
+    requirement = NumericRequirement(
+        variable="mean_temperature",
+        unit="C",
+        preferred=NumericRange(minimum=20, maximum=30),
+        evidence_status="documented",
+        temporal_basis="campaign",
+    )
+
+    observation = {
+        "value": 25,
+        "unit": "C",
+        "temporal_basis": "annual_climatology",
+        "source": "NASA POWER",
+    }
+
+    result = _evaluate_numeric_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "temporal_mismatch"
+    assert result["value"] == 25
+    assert result["observation_metadata"]["temporal_basis"] == "annual_climatology"
+
+
+def test_numeric_requirement_rejects_climatology_for_annual_total():
+    requirement = NumericRequirement(
+        variable="annual_rainfall",
+        unit="mm/year",
+        preferred=NumericRange(minimum=800, maximum=1500),
+        evidence_status="documented",
+        temporal_basis="annual_total",
+    )
+
+    observation = {
+        "value": 1200,
+        "unit": "mm/year",
+        "temporal_basis": "annual_climatology",
+    }
+
+    result = _evaluate_numeric_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "temporal_mismatch"
+    assert result["value"] == 1200
+
+
+def test_numeric_requirement_rejects_observation_without_temporal_basis():
+    requirement = NumericRequirement(
+        variable="mean_temperature",
+        unit="C",
+        preferred=NumericRange(minimum=20, maximum=30),
+        evidence_status="documented",
+        temporal_basis="campaign",
+    )
+
+    observation = {
+        "value": 25,
+        "unit": "C",
+        "source": "Source de test",
+    }
+
+    result = _evaluate_numeric_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "temporal_basis_missing"
+    assert result["value"] == 25
+
+
+def test_numeric_requirement_accepts_matching_temporal_basis():
+    requirement = NumericRequirement(
+        variable="mean_temperature",
+        unit="C",
+        preferred=NumericRange(minimum=20, maximum=30),
+        evidence_status="documented",
+        temporal_basis="campaign",
+    )
+
+    observation = {
+        "value": 25,
+        "unit": "C",
+        "temporal_basis": "campaign",
+    }
+
+    result = _evaluate_numeric_requirement(requirement, observation)
+
+    assert result["class"] == "S1"
+    assert result["status"] == "classified"
+
+
+def test_categorical_requirement_rejects_temporal_mismatch():
+    requirement = CategoricalRequirement(
+        variable="rainfall_regime",
+        preferred_values=["regular"],
+        unsuitable_values=["irregular"],
+        evidence_status="documented",
+        temporal_basis="growing_season",
+    )
+
+    observation = {
+        "value": "regular",
+        "temporal_basis": "annual_climatology",
+        "source": "Source de test",
+    }
+
+    result = _evaluate_categorical_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "temporal_mismatch"
+    assert result["value"] == "regular"
+    assert (
+        result["observation_metadata"]["temporal_basis"]
+        == "annual_climatology"
+    )
+
+
+def test_categorical_requirement_accepts_matching_temporal_basis():
+    requirement = CategoricalRequirement(
+        variable="rainfall_regime",
+        preferred_values=["regular"],
+        unsuitable_values=["irregular"],
+        evidence_status="documented",
+        temporal_basis="growing_season",
+    )
+
+    observation = {
+        "value": "regular",
+        "temporal_basis": "growing_season",
+    }
+
+    result = _evaluate_categorical_requirement(requirement, observation)
+
+    assert result["class"] == "S1"
+    assert result["status"] == "classified"

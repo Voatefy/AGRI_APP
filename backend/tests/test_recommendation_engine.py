@@ -378,3 +378,157 @@ def test_recommendation_summary_distinguishes_provisional_proposals():
     assert summary["excluded_from_recommendations"] == 1
     assert summary["has_recommendations"] is True
     assert summary["has_provisional_proposals"] is True
+
+
+def test_summary_detects_partially_evaluable_systems():
+    from app.services.agronomy.recommendation_engine import (
+        _build_summary,
+    )
+
+    summary = _build_summary([
+        {
+            "suitability_class": "UNKNOWN",
+            "evaluation_status": "partial",
+            "recommendation_status": "insufficient_data",
+        },
+        {
+            "suitability_class": "UNKNOWN",
+            "evaluation_status": "not_evaluable",
+            "recommendation_status": "insufficient_data",
+        },
+    ])
+
+    assert summary["has_evaluable_system"] is True
+    assert summary["has_determined_suitability"] is False
+    assert summary["has_recommendations"] is False
+    assert summary["evaluation_statuses"]["partial"] == 1
+    assert summary["evaluation_statuses"]["not_evaluable"] == 1
+
+
+def test_summary_with_only_not_evaluable_systems():
+    from app.services.agronomy.recommendation_engine import (
+        _build_summary,
+    )
+
+    summary = _build_summary([
+        {
+            "suitability_class": "UNKNOWN",
+            "evaluation_status": "not_evaluable",
+            "recommendation_status": "insufficient_data",
+        },
+    ])
+
+    assert summary["has_evaluable_system"] is False
+    assert summary["has_determined_suitability"] is False
+    assert summary["has_recommendations"] is False
+
+class FakeClimateService:
+    def __init__(self, result=None, error=None):
+        self.calls = []
+        self.result = result if result is not None else {
+            "mean_temperature": {
+                "value": 18.13,
+                "unit": "C",
+                "source": "NASA POWER",
+                "source_parameter": "T2M",
+                "period": "2001-2025",
+                "is_model_estimate": True,
+                "measurement_type": "annual_climatological_mean",
+                "temporal_basis": "annual_climatology",
+            },
+            "annual_rainfall": {
+                "value": 1771.92,
+                "unit": "mm/year",
+                "source": "NASA POWER",
+                "source_parameter": "PRECTOTCORR",
+                "period": "2001-2025",
+                "is_model_estimate": True,
+                "measurement_type": "annual_climatological_total",
+                "temporal_basis": "annual_climatology",
+            },
+        }
+        self.error = error
+        self.closed = False
+
+    def get_climate_observations(self, latitude, longitude):
+        self.calls.append((latitude, longitude))
+        if self.error is not None:
+            raise self.error
+        return self.result
+
+    def close(self):
+        self.closed = True
+
+
+def test_nasa_power_observations_are_integrated_without_closing_injected_service():
+    soil_service = FakeSoilService()
+    climate_service = FakeClimateService()
+
+    result = generate_crop_recommendations(
+        latitude=-21.456444,
+        longitude=47.085149,
+        soil_service=soil_service,
+        climate_service=climate_service,
+    )
+
+    climate = result["observations"]["climate"]
+
+    assert climate["mean_temperature"]["value"] == 18.13
+    assert climate["mean_temperature"]["temporal_basis"] == "annual_climatology"
+    assert (
+        climate["mean_temperature"]["measurement_type"]
+        == "annual_climatological_mean"
+    )
+
+    assert climate["annual_rainfall"]["value"] == 1771.92
+    assert climate["annual_rainfall"]["temporal_basis"] == "annual_climatology"
+    assert (
+        climate["annual_rainfall"]["measurement_type"]
+        == "annual_climatological_total"
+    )
+
+    assert result["data_sources"]["climate"] == ["NASA POWER"]
+    assert climate_service.calls == [(-21.456444, 47.085149)]
+    assert climate_service.closed is False
+
+
+def test_nasa_power_failure_does_not_stop_soil_analysis():
+    from app.services.agronomy.nasa_power_service import NasaPowerError
+
+    soil_service = FakeSoilService()
+    climate_service = FakeClimateService(
+        error=NasaPowerError("Service indisponible")
+    )
+
+    result = generate_crop_recommendations(
+        latitude=-21.456444,
+        longitude=47.085149,
+        soil_service=soil_service,
+        climate_service=climate_service,
+    )
+
+    assert "soil" in result["observations"]
+    assert result["data_sources"]["climate"] == []
+    assert any(
+        "NASA POWER" in warning and "indisponible" in warning
+        for warning in result["warnings"]
+    )
+
+
+def test_empty_nasa_power_result_is_reported_without_stopping_analysis():
+    soil_service = FakeSoilService()
+    climate_service = FakeClimateService(result={})
+
+    result = generate_crop_recommendations(
+        latitude=-21.456444,
+        longitude=47.085149,
+        soil_service=soil_service,
+        climate_service=climate_service,
+    )
+
+    assert "soil" in result["observations"]
+    assert result["data_sources"]["climate"] == []
+    assert any(
+        "aucune donnée climatique exploitable" in warning
+        for warning in result["warnings"]
+    )
