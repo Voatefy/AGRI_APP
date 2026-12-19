@@ -487,6 +487,56 @@ def test_nasa_power_observations_are_integrated_without_closing_injected_service
         == "annual_climatological_total"
     )
 
+    # Vérifier la traçabilité complète de la pluie annuelle
+    # entre l'observation NASA POWER et les facteurs agronomiques.
+
+    annual_rainfall_factors = []
+
+    def collect_annual_rainfall(obj):
+        if isinstance(obj, dict):
+            if obj.get("variable") == "annual_rainfall":
+                annual_rainfall_factors.append(obj)
+
+            for value in obj.values():
+                collect_annual_rainfall(value)
+
+        elif isinstance(obj, list):
+            for value in obj:
+                collect_annual_rainfall(value)
+
+    collect_annual_rainfall(result)
+
+    assert len(annual_rainfall_factors) >= 5
+
+    for factor in annual_rainfall_factors:
+        assert factor["value"] == 1771.92
+        assert factor["unit"] == "mm/year"
+        assert factor["status"] == "classified"
+
+        # La méthode décrit l'exigence agronomique,
+        # sans imposer un fournisseur météorologique.
+        assert factor["measurement_method"] == (
+            "Cumul annuel des précipitations exprimé en mm/an, "
+            "comparé à une normale climatologique annuelle."
+        )
+        assert "CHIRPS" not in factor["measurement_method"]
+
+        assert factor["measurement_basis"] == (
+            "Indicateur climatique de long terme. Il ne représente pas "
+            "le cumul des précipitations pendant une campagne agricole "
+            "particulière et ne renseigne pas sur leur répartition saisonnière."
+        )
+
+        # La provenance réelle est conservée séparément.
+        metadata = factor["observation_metadata"]
+
+        assert metadata["source"] == "NASA POWER"
+        assert metadata["source_parameter"] == "PRECTOTCORR"
+        assert metadata["period"] == "2001-2025"
+        assert metadata["measurement_type"] == "annual_climatological_total"
+        assert metadata["temporal_basis"] == "annual_climatology"
+        assert metadata["is_model_estimate"] is True
+
     assert result["data_sources"]["climate"] == ["NASA POWER"]
     assert climate_service.calls == [(-21.456444, 47.085149)]
     assert climate_service.closed is False
