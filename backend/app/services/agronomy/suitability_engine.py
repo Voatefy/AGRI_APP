@@ -48,6 +48,12 @@ def _normalize_unit(unit: str | None) -> str | None:
         "°": "degrees",
         "degree": "degrees",
         "degrees": "degrees",
+        "c": "celsius",
+        "°c": "celsius",
+        "degc": "celsius",
+        "degree celsius": "celsius",
+        "degrees celsius": "celsius",
+        "celsius": "celsius",
     }
 
     return aliases.get(normalized, normalized)
@@ -321,13 +327,14 @@ def _evaluate_numeric_requirement(
     if not has_ranges:
         return _unknown_numeric_result(
             requirement=requirement,
-            value=None,
-            unit=requirement.unit,
+            value=value,
+            unit=metadata.get("unit", requirement.unit),
             status="insufficient_profile",
             message=(
                 "Le critère est documenté, mais aucun seuil "
                 "de classement n'est défini."
             ),
+            observation_metadata=metadata,
         )
 
     if observation is None:
@@ -345,9 +352,10 @@ def _evaluate_numeric_requirement(
         return _unknown_numeric_result(
             requirement=requirement,
             value=None,
-            unit=requirement.unit,
+            unit=metadata.get("unit", requirement.unit),
             status="missing_data",
             message="L'observation ne contient aucune valeur.",
+            observation_metadata=metadata,
         )
 
     temporal_error = _check_temporal_compatibility(
@@ -375,6 +383,7 @@ def _evaluate_numeric_requirement(
             unit=metadata.get("unit"),
             status="depth_mismatch",
             message=depth_error,
+            observation_metadata=metadata,
         )
 
     observed_unit = metadata.get("unit")
@@ -392,9 +401,20 @@ def _evaluate_numeric_requirement(
                 f"Unité incompatible : unité attendue "
                 f"'{requirement.unit}', unité reçue '{observed_unit}'."
             ),
+            observation_metadata=metadata,
         )
 
     result = classify_numeric_value(value, requirement)
+
+    if result.get("class") == "UNKNOWN":
+        return _unknown_numeric_result(
+            requirement=requirement,
+            value=result.get("value"),
+            unit=result.get("unit", metadata.get("unit", requirement.unit)),
+            status=result.get("status", "invalid_data"),
+            message=result.get("message", "Valeur numérique non classifiable."),
+            observation_metadata=metadata,
+        )
 
     result["evidence_status"] = requirement.evidence_status
     result["measurement_method"] = requirement.measurement_method
@@ -468,8 +488,8 @@ def _evaluate_categorical_requirement(
     if not has_values:
         return _unknown_result(
             variable=requirement.variable,
-            value=None,
-            unit=None,
+            value=value,
+            unit=metadata.get("unit"),
             status="insufficient_profile",
             message=(
                 "Le critère est documenté, mais aucune valeur "
@@ -477,6 +497,7 @@ def _evaluate_categorical_requirement(
             ),
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
+            observation_metadata=metadata,
         )
 
     if observation is None:
@@ -496,11 +517,12 @@ def _evaluate_categorical_requirement(
         return _unknown_result(
             variable=requirement.variable,
             value=None,
-            unit=None,
+            unit=metadata.get("unit"),
             status="missing_data",
             message="L'observation ne contient aucune valeur.",
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
+            observation_metadata=metadata,
         )
 
     temporal_error = _check_temporal_compatibility(
@@ -532,6 +554,7 @@ def _evaluate_categorical_requirement(
             message=depth_error,
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
+            observation_metadata=metadata,
         )
 
     normalized_value = _normalize_category_value(value)
@@ -568,6 +591,7 @@ def _evaluate_categorical_requirement(
         ),
         source_ids=requirement.source_ids,
         evidence_status=requirement.evidence_status,
+        observation_metadata=metadata,
     )
 
 

@@ -16,22 +16,49 @@ from app.services.agronomy.explanation.explanation_builder import (
 )
 
 
+def _validate_mapping(value: Any, context: str) -> dict[str, Any]:
+    """Vérifie qu'un élément structurel est un dictionnaire."""
+    if not isinstance(value, dict):
+        raise ValueError(f"{context} doit être un dictionnaire.")
+    return value
+
+
+def _optional_list(source: dict[str, Any], key: str) -> list:
+    """Retourne une liste facultative ou rejette une structure incorrecte."""
+    value = source.get(key)
+
+    if value is None:
+        return []
+
+    if not isinstance(value, list):
+        raise ValueError(
+            f"Le champ « {key} » doit être une liste ou None."
+        )
+
+    return value
+
+
 def _enrich_factor(factor: dict[str, Any]) -> None:
+    _validate_mapping(factor, "Le facteur")
     factor["explanation"] = build_factor_explanation(factor)
 
 
 def _enrich_category(category: dict[str, Any]) -> None:
-    for factor in category.get("factors", []):
+    _validate_mapping(category, "La catégorie")
+
+    for factor in _optional_list(category, "factors"):
         _enrich_factor(factor)
 
     category["explanation"] = build_category_explanation(category)
 
 
 def _enrich_system(system: dict[str, Any]) -> None:
-    for factor in system.get("limiting_factors", []):
+    _validate_mapping(system, "Le système de production")
+
+    for factor in _optional_list(system, "limiting_factors"):
         _enrich_factor(factor)
 
-    for category in system.get("categories", []):
+    for category in _optional_list(system, "categories"):
         _enrich_category(category)
 
     system["explanation"] = build_system_explanation(system)
@@ -45,20 +72,25 @@ def enrich_recommendation_result(
 ) -> dict[str, Any]:
     """Retourne une copie enrichie sans modifier le résultat du moteur."""
 
-    if not isinstance(result, dict):
-        raise ValueError("Le résultat de recommandation doit être un dictionnaire.")
+    _validate_mapping(
+        result,
+        "Le résultat de recommandation",
+    )
 
     enriched = deepcopy(result)
 
     summary = enriched.get("summary")
-    if isinstance(summary, dict):
+    if summary is not None:
+        _validate_mapping(summary, "Le résumé")
         summary["explanation"] = build_summary_explanation(summary)
 
-    for system in enriched.get("recommendations", []):
+    for system in _optional_list(enriched, "recommendations"):
         _enrich_system(system)
 
-    for crop in enriched.get("crop_evaluations", []):
-        for system in crop.get("systems", []):
+    for crop in _optional_list(enriched, "crop_evaluations"):
+        _validate_mapping(crop, "L'évaluation de culture")
+
+        for system in _optional_list(crop, "systems"):
             _enrich_system(system)
 
     return enriched

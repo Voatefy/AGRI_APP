@@ -1,3 +1,5 @@
+import math
+
 import pytest
 
 from app.schemas.crop import (
@@ -691,3 +693,327 @@ def test_not_applicable_criteria_are_excluded_from_coverage():
     assert result["unknown_criteria"] == 0
     assert result["not_applicable_criteria"] == 2
     assert result["coverage_ratio"] == 1.0
+
+def test_temperature_unit_accepts_c_when_requirement_uses_celsius():
+    requirement = NumericRequirement(
+        variable="mean_temperature",
+        unit="°C",
+        preferred=NumericRange(minimum=20, maximum=30),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {"value": 25, "unit": "C"},
+    )
+
+    assert result["class"] == "S1"
+    assert result["status"] == "classified"
+    assert result["observation_metadata"]["unit"] == "C"
+
+
+def test_temperature_unit_accepts_celsius_symbol_when_requirement_uses_c():
+    requirement = NumericRequirement(
+        variable="mean_temperature",
+        unit="C",
+        preferred=NumericRange(minimum=20, maximum=30),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {"value": 25, "unit": "°C"},
+    )
+
+    assert result["class"] == "S1"
+    assert result["status"] == "classified"
+    assert result["observation_metadata"]["unit"] == "°C"
+
+
+def test_temperature_unit_still_rejects_fahrenheit():
+    requirement = NumericRequirement(
+        variable="mean_temperature",
+        unit="°C",
+        preferred=NumericRange(minimum=20, maximum=30),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {"value": 25, "unit": "°F"},
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "unit_mismatch"
+
+
+# VOLIKO_OBSERVATION_METADATA_RETENTION_TESTS
+
+def test_numeric_depth_mismatch_preserves_observation_metadata(monkeypatch):
+    import app.services.agronomy.suitability_engine as engine
+
+    monkeypatch.setattr(
+        engine,
+        "_check_depth_compatibility",
+        lambda requirement, metadata: "Profondeur incompatible.",
+    )
+
+    requirement = NumericRequirement(
+        variable="organic_carbon",
+        unit="g/kg",
+        preferred=NumericRange(minimum=1, maximum=10),
+        evidence_status="documented",
+    )
+    observation = {
+        "value": 5,
+        "unit": "g/kg",
+        "depth": "0-50",
+        "source": "iSDAsoil",
+    }
+
+    result = _evaluate_numeric_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "depth_mismatch"
+    assert result["observation_metadata"]["depth"] == "0-50"
+    assert result["observation_metadata"]["source"] == "iSDAsoil"
+
+
+def test_numeric_unit_mismatch_preserves_observation_metadata():
+    requirement = NumericRequirement(
+        variable="organic_carbon",
+        unit="g/kg",
+        preferred=NumericRange(minimum=1, maximum=10),
+        evidence_status="documented",
+    )
+    observation = {
+        "value": 5,
+        "unit": "mg/kg",
+        "source": "iSDAsoil",
+        "depth": "0-20",
+    }
+
+    result = _evaluate_numeric_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "unit_mismatch"
+    assert result["observation_metadata"]["source"] == "iSDAsoil"
+    assert result["observation_metadata"]["depth"] == "0-20"
+
+
+def test_categorical_depth_mismatch_preserves_observation_metadata(monkeypatch):
+    import app.services.agronomy.suitability_engine as engine
+
+    monkeypatch.setattr(
+        engine,
+        "_check_depth_compatibility",
+        lambda requirement, metadata: "Profondeur incompatible.",
+    )
+
+    requirement = CategoricalRequirement(
+        variable="soil_drainage_class",
+        preferred_values=["well_drained"],
+        evidence_status="documented",
+    )
+    observation = {
+        "value": "well_drained",
+        "depth": "0-50",
+        "source": "observation_agriculteur",
+    }
+
+    result = _evaluate_categorical_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "depth_mismatch"
+    assert result["observation_metadata"]["depth"] == "0-50"
+    assert result["observation_metadata"]["source"] == "observation_agriculteur"
+
+
+def test_categorical_unrecognized_value_preserves_observation_metadata():
+    requirement = CategoricalRequirement(
+        variable="soil_drainage_class",
+        preferred_values=["well_drained"],
+        unsuitable_values=["poorly_drained"],
+        evidence_status="documented",
+    )
+    observation = {
+        "value": "unknown_drainage",
+        "source": "observation_agriculteur",
+        "method": "observation_directe",
+    }
+
+    result = _evaluate_categorical_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "unrecognized_value"
+    assert result["observation_metadata"]["source"] == "observation_agriculteur"
+    assert result["observation_metadata"]["method"] == "observation_directe"
+
+# VOLIKO_INCOMPLETE_OBSERVATION_METADATA_TESTS
+
+# VOLIKO_INCOMPLETE_OBSERVATION_METADATA_TESTS
+
+def test_numeric_insufficient_profile_preserves_observed_value_and_metadata():
+    requirement = NumericRequirement(
+        variable="organic_carbon",
+        unit="g/kg",
+        evidence_status="documented",
+    )
+    observation = {
+        "value": 5.2,
+        "unit": "g/kg",
+        "depth": "0-20",
+        "source": "iSDAsoil",
+        "method": "estimation",
+    }
+
+    result = _evaluate_numeric_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "insufficient_profile"
+    assert result["value"] == 5.2
+    assert result["unit"] == "g/kg"
+    assert result["observation_available"] is True
+    assert result["data_status"] == "available"
+    assert result["observation_metadata"]["depth"] == "0-20"
+    assert result["observation_metadata"]["source"] == "iSDAsoil"
+    assert result["observation_metadata"]["method"] == "estimation"
+
+
+def test_numeric_missing_value_preserves_available_metadata():
+    requirement = NumericRequirement(
+        variable="organic_carbon",
+        unit="g/kg",
+        preferred=NumericRange(minimum=1, maximum=10),
+        evidence_status="documented",
+    )
+    observation = {
+        "value": None,
+        "unit": "g/kg",
+        "depth": "0-20",
+        "source": "iSDAsoil",
+        "method": "estimation",
+    }
+
+    result = _evaluate_numeric_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "missing_data"
+    assert result["value"] is None
+    assert result["unit"] == "g/kg"
+    assert result["observation_available"] is False
+    assert result["data_status"] == "missing"
+    assert result["observation_metadata"]["depth"] == "0-20"
+    assert result["observation_metadata"]["source"] == "iSDAsoil"
+    assert result["observation_metadata"]["method"] == "estimation"
+
+
+def test_categorical_insufficient_profile_preserves_observed_value_and_metadata():
+    requirement = CategoricalRequirement(
+        variable="soil_drainage_class",
+        evidence_status="documented",
+    )
+    observation = {
+        "value": "well_drained",
+        "source": "observation_agriculteur",
+        "method": "observation_directe",
+    }
+
+    result = _evaluate_categorical_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "insufficient_profile"
+    assert result["value"] == "well_drained"
+    assert result["observation_available"] is True
+    assert result["data_status"] == "available"
+    assert result["observation_metadata"]["source"] == "observation_agriculteur"
+    assert result["observation_metadata"]["method"] == "observation_directe"
+
+
+def test_categorical_missing_value_preserves_available_metadata():
+    requirement = CategoricalRequirement(
+        variable="soil_drainage_class",
+        preferred_values=["well_drained"],
+        evidence_status="documented",
+    )
+    observation = {
+        "value": None,
+        "source": "observation_agriculteur",
+        "method": "observation_directe",
+    }
+
+    result = _evaluate_categorical_requirement(requirement, observation)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "missing_data"
+    assert result["value"] is None
+    assert result["observation_available"] is False
+    assert result["data_status"] == "missing"
+    assert result["observation_metadata"]["source"] == "observation_agriculteur"
+    assert result["observation_metadata"]["method"] == "observation_directe"
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["abc", True, math.nan, math.inf, -math.inf],
+)
+def test_numeric_invalid_observation_preserves_availability_and_metadata(
+    value,
+):
+    requirement = NumericRequirement(
+        variable="soil_ph",
+        unit="pH",
+        preferred=NumericRange(minimum=5.0, maximum=7.0),
+        evidence_status="documented",
+        source_ids=["TEST_SOURCE"],
+    )
+
+    observation = {
+        "value": value,
+        "unit": "pH",
+        "source": "iSDAsoil",
+        "depth": "0-20",
+        "method": "estimation",
+    }
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        observation,
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "invalid_data"
+    assert result["observation_available"] is True
+    assert result["data_status"] == "available"
+    assert result["observation_metadata"]["source"] == "iSDAsoil"
+    assert result["observation_metadata"]["depth"] == "0-20"
+    assert result["observation_metadata"]["method"] == "estimation"
+
+
+def test_numeric_outside_ranges_preserves_availability_and_metadata():
+    requirement = NumericRequirement(
+        variable="soil_ph",
+        unit="pH",
+        preferred=NumericRange(minimum=5.0, maximum=7.0),
+        evidence_status="documented",
+        source_ids=["TEST_SOURCE"],
+    )
+
+    observation = {
+        "value": 3.0,
+        "unit": "pH",
+        "source": "iSDAsoil",
+        "depth": "0-20",
+        "method": "estimation",
+    }
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        observation,
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "outside_defined_ranges"
+    assert result["observation_available"] is True
+    assert result["data_status"] == "available"
+    assert result["observation_metadata"]["source"] == "iSDAsoil"

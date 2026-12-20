@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from typing import Any
+import math
 
 from app.services.agronomy.explanation.explanation_validator import (
     validate_explanation,
@@ -94,6 +95,29 @@ STATUS_MESSAGES = {
 }
 
 
+def _safe_count(source: dict[str, Any], key: str) -> int:
+    """Retourne un compteur entier valide ou zéro si la donnée est absente."""
+    value = source.get(key)
+
+    if value is None:
+        return 0
+
+    if type(value) is not int or value < 0:
+        raise ValueError(
+            f"Le compteur « {key} » doit être un entier positif ou nul."
+        )
+
+    return value
+
+
+def _display_text(value: Any, fallback: str) -> str:
+    """Retourne un texte descriptif exploitable sans inventer de contenu."""
+    if not isinstance(value, str) or not value.strip():
+        return fallback
+
+    return value.strip()
+
+
 def _variable_label(variable: Any) -> str:
     if not isinstance(variable, str) or not variable.strip():
         return "Critère agronomique"
@@ -112,6 +136,9 @@ def _format_value(value: Any) -> str:
         return "oui" if value else "non"
 
     if isinstance(value, float):
+        if not math.isfinite(value):
+            return "non disponible"
+
         formatted = f"{value:.4f}".rstrip("0").rstrip(".")
         return formatted.replace(".", ",")
 
@@ -125,10 +152,13 @@ def _format_observation(factor: dict[str, Any]) -> str:
     value = _format_value(factor.get("value"))
     unit = factor.get("unit")
 
-    if unit:
-        return f"{value} {unit}"
+    if unit is None or unit == "":
+        return value
 
-    return value
+    if not isinstance(unit, str):
+        raise ValueError("L'unité du facteur doit être une chaîne de caractères.")
+
+    return f"{value} {unit.strip()}" if unit.strip() else value
 
 
 def _class_label(classification: Any) -> str:
@@ -206,9 +236,9 @@ def build_category_explanation(
     status = category.get("evaluation_status")
     basis = category.get("classification_basis")
 
-    total = category.get("total_criteria", 0)
-    classified = category.get("classified_criteria", 0)
-    unknown = category.get("unknown_criteria", 0)
+    total = _safe_count(category, "total_criteria")
+    classified = _safe_count(category, "classified_criteria")
+    unknown = _safe_count(category, "unknown_criteria")
 
     if basis == "no_requirements":
         message = (
@@ -279,14 +309,19 @@ def build_system_explanation(
     classification = system.get("suitability_class")
     status = system.get("evaluation_status")
     basis = system.get("classification_basis")
-    coverage = system.get("coverage") or {}
+    coverage = system.get("coverage")
 
-    classified = coverage.get("classified_criteria", 0)
-    unknown = coverage.get("unknown_criteria", 0)
-    total = coverage.get("total_criteria", 0)
+    if coverage is None:
+        coverage = {}
+    elif not isinstance(coverage, dict):
+        raise ValueError("La couverture du système doit être un dictionnaire.")
 
-    system_name = system.get(
-        "production_system_name",
+    classified = _safe_count(coverage, "classified_criteria")
+    unknown = _safe_count(coverage, "unknown_criteria")
+    total = _safe_count(coverage, "total_criteria")
+
+    system_name = _display_text(
+        system.get("production_system_name"),
         "Système de production",
     )
 
@@ -358,8 +393,8 @@ def build_recommendation_explanation(
     recommendation_status = recommendation.get("recommendation_status")
     classification = recommendation.get("suitability_class")
     status = recommendation.get("evaluation_status")
-    name = recommendation.get(
-        "production_system_name",
+    name = _display_text(
+        recommendation.get("production_system_name"),
         "Ce système de production",
     )
     rank = recommendation.get("rank")
@@ -428,12 +463,12 @@ def build_summary_explanation(
     if not isinstance(summary, dict):
         raise ValueError("Le résumé doit être un dictionnaire.")
 
-    total = summary.get("total_systems_evaluated", 0)
-    recommended = summary.get("total_ranked_recommendations", 0)
-    provisional = summary.get("total_provisional_proposals", 0)
-    unsuitable = summary.get("unsuitable_systems", 0)
-    insufficient = summary.get("insufficient_data_systems", 0)
-    excluded = summary.get("excluded_from_recommendations", 0)
+    total = _safe_count(summary, "total_systems_evaluated")
+    recommended = _safe_count(summary, "total_ranked_recommendations")
+    provisional = _safe_count(summary, "total_provisional_proposals")
+    unsuitable = _safe_count(summary, "unsuitable_systems")
+    insufficient = _safe_count(summary, "insufficient_data_systems")
+    excluded = _safe_count(summary, "excluded_from_recommendations")
 
     message = (
         f"L'analyse a évalué {total} système(s) de production : "

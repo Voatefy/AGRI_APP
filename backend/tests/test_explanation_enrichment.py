@@ -1,5 +1,7 @@
 from copy import deepcopy
 
+import pytest
+
 from app.services.agronomy.explanation.explanation_enrichment import (
     enrich_recommendation_result,
 )
@@ -127,3 +129,184 @@ def test_enrichment_does_not_change_classifications_statuses_or_messages():
 
     assert result_factor["explanation"]["classification"] == original_factor_class
     assert result_factor["explanation"]["status"] == original_factor_status
+
+# TESTS DE ROBUSTESSE STRUCTURELLE
+
+
+def test_enrichment_accepts_missing_optional_lists():
+    result = enrich_recommendation_result({})
+
+    assert result == {}
+
+
+def test_enrichment_accepts_none_for_optional_lists():
+    result = enrich_recommendation_result({
+        "summary": None,
+        "recommendations": None,
+        "crop_evaluations": None,
+    })
+
+    assert result["summary"] is None
+    assert result["recommendations"] is None
+    assert result["crop_evaluations"] is None
+
+
+def test_enrichment_accepts_missing_nested_lists():
+    system = {
+        "production_system_name": "Maïs pluvial",
+        "suitability_class": "UNKNOWN",
+        "evaluation_status": "not_evaluable",
+        "classification_basis": "no_classified_criteria",
+    }
+
+    result = enrich_recommendation_result({
+        "recommendations": [system],
+    })
+
+    enriched_system = result["recommendations"][0]
+
+    assert enriched_system["explanation"]["type"] == "production_system"
+    assert enriched_system["recommendation_explanation"]["type"] == "recommendation"
+
+
+@pytest.mark.parametrize(
+    "field",
+    ["recommendations", "crop_evaluations"],
+)
+@pytest.mark.parametrize("value", ["invalid", {}, 12, True])
+def test_enrichment_rejects_invalid_root_lists(field, value):
+    with pytest.raises(ValueError, match="doit être une liste"):
+        enrich_recommendation_result({field: value})
+
+
+@pytest.mark.parametrize(
+    ("result", "message"),
+    [
+        ({"recommendations": ["invalid"]}, "système"),
+        ({"recommendations": [None]}, "système"),
+        ({"crop_evaluations": ["invalid"]}, "culture"),
+        ({"crop_evaluations": [None]}, "culture"),
+    ],
+)
+def test_enrichment_rejects_invalid_root_items(result, message):
+    with pytest.raises(ValueError, match=message):
+        enrich_recommendation_result(result)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("systems", "invalid"),
+        ("systems", {}),
+        ("systems", 12),
+    ],
+)
+def test_enrichment_rejects_invalid_crop_systems(field, value):
+    crop = {
+        "crop_id": "rice",
+        "crop_name": "Riz",
+        field: value,
+    }
+
+    with pytest.raises(ValueError, match="doit être une liste"):
+        enrich_recommendation_result({
+            "crop_evaluations": [crop],
+        })
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("limiting_factors", "invalid"),
+        ("limiting_factors", {}),
+        ("categories", "invalid"),
+        ("categories", {}),
+    ],
+)
+def test_enrichment_rejects_invalid_system_lists(field, value):
+    system = make_system()
+    system[field] = value
+
+    with pytest.raises(ValueError, match="doit être une liste"):
+        enrich_recommendation_result({
+            "recommendations": [system],
+        })
+
+
+@pytest.mark.parametrize(
+    "factor",
+    ["invalid", None, 12],
+)
+def test_enrichment_rejects_invalid_limiting_factor_items(factor):
+    system = make_system()
+    system["limiting_factors"] = [factor]
+
+    with pytest.raises(ValueError, match="facteur"):
+        enrich_recommendation_result({
+            "recommendations": [system],
+        })
+
+
+@pytest.mark.parametrize(
+    "category",
+    ["invalid", None, 12],
+)
+def test_enrichment_rejects_invalid_category_items(category):
+    system = make_system()
+    system["categories"] = [category]
+
+    with pytest.raises(ValueError, match="catégorie"):
+        enrich_recommendation_result({
+            "recommendations": [system],
+        })
+
+
+@pytest.mark.parametrize(
+    "factor",
+    ["invalid", None, 12],
+)
+def test_enrichment_rejects_invalid_category_factor_items(factor):
+    system = make_system()
+    system["categories"][0]["factors"] = [factor]
+
+    with pytest.raises(ValueError, match="facteur"):
+        enrich_recommendation_result({
+            "recommendations": [system],
+        })
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["invalid", [], 12, True],
+)
+def test_enrichment_rejects_invalid_summary(value):
+    with pytest.raises(ValueError, match="résumé"):
+        enrich_recommendation_result({
+            "summary": value,
+        })
+
+
+def test_enrichment_rejects_non_dictionary_root():
+    with pytest.raises(ValueError, match="résultat de recommandation"):
+        enrich_recommendation_result([])
+
+
+def test_enrichment_does_not_mutate_source_when_validation_fails():
+    original = {
+        "recommendations": [
+            {
+                **make_system(),
+                "categories": ["invalid"],
+            }
+        ]
+    }
+    snapshot = deepcopy(original)
+
+    try:
+        enrich_recommendation_result(original)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Une structure invalide aurait dû être rejetée.")
+
+    assert original == snapshot

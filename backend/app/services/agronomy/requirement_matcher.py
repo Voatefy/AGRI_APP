@@ -61,6 +61,19 @@ def classify_numeric_value(
             "source_ids": requirement.source_ids,
         }
 
+    if isinstance(value, bool):
+        return {
+            "variable": requirement.variable,
+            "value": value,
+            "unit": requirement.unit,
+            "class": "UNKNOWN",
+            "status": "invalid_data",
+            "message": (
+                "Valeur booléenne invalide pour une mesure numérique."
+            ),
+            "source_ids": requirement.source_ids,
+        }
+
     try:
         numeric_value = float(value)
     except (TypeError, ValueError):
