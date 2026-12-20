@@ -95,6 +95,22 @@ class CropRecommendationRequest(BaseModel):
         return observations
 
 
+class ExplanationResult(BaseModel):
+    """Explication textuelle déterministe associée à un résultat agronomique."""
+
+    model_config = ConfigDict(extra="allow")
+
+    type: str
+    title: str
+    message: str
+    classification: SuitabilityClass | None = None
+    status: str | None = None
+    recommendation_status: RecommendationStatus | None = None
+    total_systems_evaluated: int | None = None
+    recommendation_count: int | None = None
+    provisional_count: int | None = None
+
+
 class FactorResult(BaseModel):
     """Résultat d'évaluation d'un critère agronomique."""
 
@@ -109,6 +125,7 @@ class FactorResult(BaseModel):
     )
     status: str
     message: str
+    explanation: ExplanationResult | None = None
     source_ids: list[str] = Field(default_factory=list)
     evidence_status: str | None = None
     observation_metadata: dict[str, Any] | None = None
@@ -132,6 +149,7 @@ class CategoryResult(BaseModel):
 
     coverage_ratio: float = Field(ge=0, le=1)
     factors: list[FactorResult] = Field(default_factory=list)
+    explanation: ExplanationResult | None = None
 
 
 class EvaluationCoverage(BaseModel):
@@ -173,6 +191,8 @@ class ProductionSystemEvaluation(BaseModel):
 
     rank: int | None = Field(default=None, ge=1)
     recommendation_status: RecommendationStatus | None = None
+    explanation: ExplanationResult | None = None
+    recommendation_explanation: ExplanationResult | None = None
 
 
 class CropEvaluation(BaseModel):
@@ -208,6 +228,7 @@ class RecommendationSummary(BaseModel):
     has_provisional_proposals: bool
     has_determined_suitability: bool
     has_evaluable_system: bool
+    explanation: ExplanationResult | None = None
 
 
 class RecommendationDataSources(BaseModel):

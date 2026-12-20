@@ -12,6 +12,9 @@ from app.services.agronomy.nasa_power_service import NasaPowerService
 from app.services.agronomy.recommendation_engine import (
     generate_crop_recommendations,
 )
+from app.services.agronomy.explanation.explanation_enrichment import (
+    enrich_recommendation_result,
+)
 
 
 router = APIRouter(
@@ -52,7 +55,8 @@ def get_crop_recommendations(
                 climate_service=climate_service,
             )
 
-        return CropRecommendationResponse.model_validate(result)
+        enriched_result = enrich_recommendation_result(result)
+        return CropRecommendationResponse.model_validate(enriched_result)
 
     except IsdaSoilAuthenticationError:
         raise HTTPException(

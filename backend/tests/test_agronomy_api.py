@@ -295,3 +295,129 @@ def test_recommendations_endpoint_handles_engine_value_error(monkeypatch):
 
     assert response.status_code == 422
     assert response.json()["detail"] == "Observations invalides."
+
+
+def test_recommendations_endpoint_returns_all_explanation_levels(monkeypatch):
+    from copy import deepcopy
+
+    factor = {
+        "variable": "soil_ph",
+        "value": 6.0,
+        "unit": "pH",
+        "class": "S1",
+        "status": "classified",
+        "message": "Résultat technique original.",
+    }
+
+    category = {
+        "category": "soil",
+        "class": "S1",
+        "evaluation_status": "complete",
+        "classification_basis": "complete_assessment",
+        "total_criteria": 1,
+        "applicable_criteria": 1,
+        "classified_criteria": 1,
+        "unknown_criteria": 0,
+        "not_applicable_criteria": 0,
+        "coverage_ratio": 1.0,
+        "factors": [factor],
+    }
+
+    system = {
+        "crop_id": "rice",
+        "crop_name": "Riz",
+        "crop_scientific_name": "Oryza sativa",
+        "crop_profile_status": "validated",
+        "profile_version": "1.0",
+        "production_system_id": "irrigated_lowland",
+        "production_system_name": "Riziculture irriguée de bas-fond",
+        "recommendation_eligible": True,
+        "suitability_class": "S1",
+        "observed_class": "S1",
+        "classification_basis": "complete_assessment",
+        "evaluation_status": "complete",
+        "is_provisional": False,
+        "coverage": {
+            "total_criteria": 1,
+            "classified_criteria": 1,
+            "unknown_criteria": 0,
+            "coverage_ratio": 1.0,
+        },
+        "limiting_factors": [deepcopy(factor)],
+        "categories": [category],
+        "warnings": [],
+        "rank": 1,
+        "recommendation_status": "recommended",
+    }
+
+    engine_result = valid_engine_result()
+    engine_result["summary"].update({
+        "total_systems_evaluated": 1,
+        "suitability_classes": {
+            "S1": 1, "S2": 0, "S3": 0, "N": 0, "UNKNOWN": 0,
+        },
+        "evaluation_statuses": {
+            "complete": 1, "partial": 0, "not_evaluable": 0,
+        },
+        "recommendation_statuses": {
+            "recommended": 1,
+            "provisional": 0,
+            "unsuitable": 0,
+            "insufficient_data": 0,
+            "not_recommendable": 0,
+        },
+        "total_ranked_recommendations": 1,
+        "has_recommendations": True,
+        "has_determined_suitability": True,
+        "has_evaluable_system": True,
+    })
+    engine_result["recommendations"] = [deepcopy(system)]
+    engine_result["crop_evaluations"] = [
+        {
+            "crop_id": "rice",
+            "crop_name": "Riz",
+            "systems": [deepcopy(system)],
+        }
+    ]
+
+    monkeypatch.setattr(
+        agronomy,
+        "generate_crop_recommendations",
+        lambda **kwargs: engine_result,
+    )
+
+    response = client.post(
+        "/api/v1/agronomy/recommendations",
+        json={
+            "latitude": -21.456444,
+            "longitude": 47.085149,
+        },
+    )
+
+    assert response.status_code == 200, response.text
+    data = response.json()
+
+    assert data["summary"]["explanation"]["type"] == "analysis_summary"
+
+    recommended_system = data["recommendations"][0]
+    assert recommended_system["explanation"]["type"] == "production_system"
+    assert recommended_system["recommendation_explanation"]["type"] == "recommendation"
+
+    recommended_category = recommended_system["categories"][0]
+    assert recommended_category["explanation"]["type"] == "category"
+    assert recommended_category["factors"][0]["explanation"]["type"] == "factor"
+
+    assert (
+        recommended_system["limiting_factors"][0]["explanation"]["type"]
+        == "factor"
+    )
+
+    crop_system = data["crop_evaluations"][0]["systems"][0]
+    assert crop_system["explanation"]["type"] == "production_system"
+    assert crop_system["recommendation_explanation"]["type"] == "recommendation"
+
+    # Les explications restent distinctes des messages techniques.
+    assert (
+        recommended_category["factors"][0]["message"]
+        == "Résultat technique original."
+    )
