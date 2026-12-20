@@ -1,0 +1,551 @@
+{
+  "id": "sweet_potato",
+  "name": "Patate douce",
+  "scientific_name": "Ipomoea batatas",
+  "family": "Convolvulaceae",
+  "category": "root_tuber",
+  "profile_version": "1.0",
+  "status": "draft",
+  "production_systems": [
+    {
+      "id": "sweet_potato_rainfed",
+      "name": "Patate douce pluviale",
+      "description": "Patate douce cultivée en pluvial en plein champ. Un seul système est défini : les sources consultées ne documentent pas de seuils distincts pour une culture de contre-saison sur humidité résiduelle ou irriguée. Ce profil ne couvre pas ces systèmes.",
+      "geographical_validity": [
+        "Madagascar"
+      ],
+      "requirements": {
+        "soil": {
+          "numeric": [
+            {
+              "variable": "soil_ph",
+              "unit": "pH",
+              "preferred": {
+                "minimum": 5.5,
+                "maximum": 6.5,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": [
+                {
+                  "minimum": 5.0,
+                  "maximum": 5.5,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 6.5,
+                  "maximum": 7.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "marginal": [
+                {
+                  "minimum": 4.0,
+                  "maximum": 5.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 7.0,
+                  "maximum": 8.7,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 4.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 8.7,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.",
+              "measurement_basis": "pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ECOCROP_SWEET_POTATO_1265",
+                "FAO_SWEET_POTATO_CUBA_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Deux sources. EcoCrop : pH optimal 5-7 ; limites absolues 4-8,7. FAO (Paneque Ramirez, contexte cubain) : optimum 5,5-6,5. Règle R2 : préféré = intersection (5,5-6,5) ; acceptable = 5 à < 5,5 et > 6,5 à 7 ; marginal = 4 à < 5 et > 7 à 8,7 ; inapte < 4 et > 8,7. Construction de l'auteur ; la source FAO provient de Cuba. À valider localement. La même source indique que les propriétés chimiques du sol sont moins limitantes que les propriétés structurales."
+            },
+            {
+              "variable": "effective_soil_depth",
+              "unit": "cm",
+              "preferred": {
+                "minimum": 50.0,
+                "maximum": null,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": null,
+              "marginal": {
+                "minimum": 20.0,
+                "maximum": 50.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "unsuitable": {
+                "minimum": null,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "measurement_method": "Observation d'un profil pédologique ou mesure de terrain permettant d'identifier la profondeur réellement exploitable par les racines",
+              "measurement_basis": "Épaisseur de sol pénétrable par les racines avant rencontre d'une limitation physique ou chimique importante. Ne correspond pas automatiquement à la profondeur jusqu'à la roche mère.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_SWEET_POTATO_1265"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm (EcoCrop : profondeur optimale 'moyenne', 50-150 cm) ; marginal 20 à < 50 cm (EcoCrop : profondeur absolue 'faible', 20-50 cm) ; inapte < 20 cm (non listé par EcoCrop). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. La source FAO (Paneque Ramirez) indique une profondeur supérieure à 25 cm comme idéale, valeur plus basse que l'optimum EcoCrop : la règle la plus restrictive (50 cm) est conservée en préféré ; à valider. La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
+            },
+            {
+              "variable": "electrical_conductivity_saturation_extract",
+              "unit": "dS/m",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Mesure de la conductivité électrique de l'extrait de pâte saturée du sol (ECe), à 25 °C.",
+              "measurement_basis": "Conductivité électrique de l'extrait de pâte saturée. Ne pas confondre avec la conductivité de l'eau d'irrigation.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_SWEET_POTATO_1265"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop classe la salinité en niveaux qualitatifs (optimal : faible, < 4 dS/m ; absolu : faible, < 4 dS/m) sans préciser la méthode de mesure (ECe, extrait 1:5 ou autre). Faute de méthode vérifiable, aucun seuil S1-S2-S3-N n'est retenu. iSDAsoil ne fournit pas cette propriété."
+            },
+            {
+              "variable": "organic_carbon",
+              "unit": "g/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation du carbone organique du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
+              "measurement_basis": "Carbone organique du sol (SOC), distinct de la matière organique totale. Conserver la valeur originale en g/kg. Ne pas appliquer automatiquement un facteur de conversion SOC vers matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_SWEET_POTATO_CUBA_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Descriptif. La source FAO (Cuba) rapporte de bons rendements sur sols sableux pauvres et une végétation excessive sur sols riches. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_phosphorus",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du phosphore extractible par extraction Mehlich-3.",
+              "measurement_basis": "Phosphore extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le phosphore total ni directement toute la quantité disponible pour la culture. La capacité de rétention et de fixation du phosphore doit aussi être considérée.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucune source malgache vérifiée ne fournit de seuil. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_potassium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du potassium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Potassium extractible par Mehlich-3, estimé par modélisation. Cette mesure ne représente pas le potassium total du sol ni directement toute la quantité disponible pour la plante. Les seuils établis pour le potassium échangeable ou d'autres méthodes d'extraction ne doivent pas être transposés directement aux valeurs Mehlich-3.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_SWEET_POTATO_CUBA_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La source FAO (Cuba) estime que 15 t/ha de tubercules exportent environ 70 kg de N, 20 kg de P2O5 et 110 kg de K2O (exports, non seuils de sol). Aucun seuil Mehlich-3 retenu."
+            },
+            {
+              "variable": "extractable_aluminium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil de l'aluminium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Aluminium extractible Mehlich-3 estimé par modélisation. Cette mesure ne doit pas être confondue avec l'aluminium échangeable, la saturation en aluminium, l'aluminium extractible à l'oxalate ou la concentration d'aluminium dans la solution du sol : ces grandeurs correspondent à des fractions et méthodes analytiques différentes.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucune source vérifiée ne fournit de seuil d'aluminium pour la patate douce. Aucun seuil retenu."
+            },
+            {
+              "variable": "bulk_density",
+              "unit": "g/cm3",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; mesure directe possible par méthode au cylindre.",
+              "measurement_basis": "Masse sèche du sol rapportée au volume total de l'échantillon. Interprétation selon la texture et la matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_SWEET_POTATO_CUBA_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La source FAO (Cuba) préfère des sols friables ; elle ne donne pas de densité. Aucun seuil retenu."
+            },
+            {
+              "variable": "stone_content",
+              "unit": "%",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; observation de terrain ou analyse granulométrique possible.",
+              "measurement_basis": "Proportion d'éléments grossiers dans le sol. À distinguer de la fraction sableuse.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif. Aucun seuil retenu."
+            }
+          ],
+          "categorical": [
+            {
+              "variable": "texture_class",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Classification texturale USDA fournie par iSDAsoil",
+              "measurement_basis": "Classe texturale estimée à partir de la distribution granulométrique. iSDAsoil fournit une classe distincte à 0-20 cm et 20-50 cm : chaque profondeur doit être évaluée séparément.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ECOCROP_SWEET_POTATO_1265",
+                "ISDA_TEXTURE_CLASS_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La fiche EcoCrop (1265) ne renseigne pas la texture. La source FAO (Cuba) cite une large gamme de sols, avec un sol friable idéal. Aucune valeur USDA classée. À valider."
+            },
+            {
+              "variable": "soil_drainage_class",
+              "preferred_values": [
+                "well_drained"
+              ],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+              "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_SWEET_POTATO_CUBA_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "La fiche EcoCrop (1265) ne renseigne pas le drainage. La source FAO (Cuba) indique un bon drainage superficiel et interne comme idéal. Seule la classe préférée est renseignée ; aucune information de tolérance n'est disponible, donc aucune classe marginale ni inapte. Classes non listées = inconnues, non favorables. À valider localement."
+            }
+          ]
+        },
+        "water": {
+          "numeric": [],
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_SWEET_POTATO_CUBA_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue. La source FAO (Cuba) indique que l'humidité du sol est déterminante : sol maintenu humide pendant la croissance (60-120 jours) et plus sec à la récolte pour éviter la pourriture."
+            },
+            {
+              "variable": "dry_spell_exposure",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "RAKOTOARISOA_ROOT_TUBERS_MG"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue. Rakotoarisoa indique que la sécheresse fait baisser la production des racines et tubercules à Madagascar ; la patate douce est cultivée jusque dans les zones semi-arides."
+            },
+            {
+              "variable": "flooding_risk",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_SWEET_POTATO_CUBA_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Risque d'engorgement ou d'inondation de la parcelle pendant le cycle : faible, modéré, élevé ou inconnu. Un excès d'humidité les trois premiers mois retarde la formation des tubercules et peut en réduire le nombre (source FAO, Cuba)."
+            }
+          ]
+        },
+        "climate": {
+          "numeric": [
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": {
+                "minimum": 20.0,
+                "maximum": 25.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": [
+                {
+                  "minimum": 18.0,
+                  "maximum": 20.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 25.0,
+                  "maximum": 28.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "marginal": [
+                {
+                  "minimum": 15.0,
+                  "maximum": 18.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 28.0,
+                  "maximum": 33.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 15.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 33.0,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_SWEET_POTATO_1265",
+                "FAO_SWEET_POTATO_CUBA_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Deux sources. EcoCrop : optimal 18-28 °C ; limites absolues 10-38 °C. FAO (Paneque Ramirez, Cuba) : 15-33 °C requis pendant le cycle végétatif, optimum 20-25 °C ; formation des tubercules entre 20 et 30 °C, arrêt généralisé sous 10 °C. Règle R2 : préféré = intersection des optima (20-25) ; acceptable = 18 à < 20 et > 25 à 28 ; marginal = 15 à < 18 et > 28 à 33 (limites FAO plus restrictives que EcoCrop) ; inapte < 15 et > 33. Construction de l'auteur à partir d'une source cubaine ; à valider localement. EcoCrop signale des dégâts possibles sous 10 °C et une forte sensibilité sous 1 °C.",
+              "temporal_basis": "campaign"
+            },
+            {
+              "variable": "annual_rainfall",
+              "unit": "mm/year",
+              "preferred": {
+                "minimum": 750.0,
+                "maximum": 2000.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": null,
+              "marginal": [
+                {
+                  "minimum": 350.0,
+                  "maximum": 750.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 2000.0,
+                  "maximum": 5000.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 350.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 5000.0,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+              "measurement_basis": "Indicateur climatique de long terme. Il ne représente pas le cumul des précipitations pendant une campagne agricole particulière et ne renseigne pas sur leur répartition saisonnière.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_SWEET_POTATO_1265"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop : optimal 750-2000 mm ; limites absolues 350-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite absolue haute de 5000 mm est très permissive. La source FAO (Cuba) insiste sur l'humidité du sol plutôt que sur le cumul annuel. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
+              "temporal_basis": "annual_climatology"
+            },
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "depth_cm": null,
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Cycle de 80 à 170 jours (EcoCrop) ; aucun seuil saisonnier vérifié.",
+              "temporal_basis": "growing_season"
+            }
+          ],
+          "categorical": []
+        },
+        "terrain": {
+          "numeric": [
+            {
+              "variable": "altitude",
+              "unit": "m",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": {
+                "minimum": 2800.0,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "measurement_method": "Altitude issue du modèle numérique de terrain utilisé par VOLIKO (source à préciser).",
+              "measurement_basis": "Altitude de la parcelle en mètres au-dessus du niveau de la mer.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_SWEET_POTATO_1265"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (2800 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 2800 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. La source FAO (Cuba) cite une culture du niveau de la mer à 2500 m en région tropicale (observation). Limite sans effet pratique à Madagascar. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
+            },
+            {
+              "variable": "slope_angle",
+              "unit": "degrees",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation géospatiale de la pente",
+              "measurement_basis": "Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle. Ne pas confondre degrés et pourcentage.",
+              "depth_cm": null,
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil de pente vérifié pour la patate douce dans les sources consultées. Aucun seuil retenu."
+            }
+          ],
+          "categorical": []
+        }
+      }
+    }
+  ],
+  "constraints": [
+    "Humidité du sol déterminante, avec un excès d'humidité en début de cycle qui retarde la formation des tubercules (source FAO, Cuba).",
+    "Sensible au froid : dégâts possibles sous 10 °C et forte sensibilité sous 1 °C (EcoCrop).",
+    "À Madagascar, les maladies et ravageurs sont les principales contraintes ; la sécheresse et le gel font baisser la production, tandis que la culture est présente sur des sols très pauvres des Hautes Terres et jusque dans les zones semi-arides (Rakotoarisoa)."
+  ],
+  "recommendations": [
+    "Privilégier des sols friables, de plus de 25 cm de profondeur et bien drainés ; les propriétés structurales sont jugées plus limitantes que les propriétés chimiques (source FAO, Cuba).",
+    "Maintenir le sol humide pendant la croissance puis plus sec à la récolte pour limiter la pourriture (source FAO, Cuba).",
+    "Éviter les zones sujettes au gel ou aux températures inférieures à 10 °C (EcoCrop)."
+  ],
+  "reference_ids": [
+    "ECOCROP_SWEET_POTATO_1265",
+    "FAO_SWEET_POTATO_CUBA_001",
+    "RAKOTOARISOA_ROOT_TUBERS_MG",
+    "ISDA_API_001",
+    "ISDA_FAQ_001",
+    "ISDA_TEXTURE_CLASS_001"
+  ]
+}

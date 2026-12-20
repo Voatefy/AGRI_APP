@@ -511,7 +511,14 @@ def test_nasa_power_observations_are_integrated_without_closing_injected_service
     for factor in annual_rainfall_factors:
         assert factor["value"] == 1771.92
         assert factor["unit"] == "mm/year"
-        assert factor["status"] == "classified"
+        expected_status_by_evidence = {
+            "documented": "classified",
+            "to_validate": "pending_validation",
+        }
+
+        evidence_status = factor["evidence_status"]
+        assert evidence_status in expected_status_by_evidence
+        assert factor["status"] == expected_status_by_evidence[evidence_status]
 
         # La méthode décrit l'exigence agronomique,
         # sans imposer un fournisseur météorologique.
@@ -521,11 +528,30 @@ def test_nasa_power_observations_are_integrated_without_closing_injected_service
         )
         assert "CHIRPS" not in factor["measurement_method"]
 
-        assert factor["measurement_basis"] == (
-            "Indicateur climatique de long terme. Il ne représente pas "
-            "le cumul des précipitations pendant une campagne agricole "
-            "particulière et ne renseigne pas sur leur répartition saisonnière."
-        )
+        # Trois formulations agronomiques documentées sont acceptées :
+        # - indicateur climatologique de long terme ;
+        # - distinction entre cumul annuel et cumul de campagne ;
+        # - normale climatologique annuelle explicitement distinguée
+        #   d'une année particulière et d'une campagne agricole.
+        allowed_measurement_bases = {
+            (
+                "Normale climatologique du cumul annuel des précipitations. "
+                "Elle ne représente pas le cumul d'une année particulière "
+                "ni celui d'une campagne agricole."
+            ),
+            (
+                "Indicateur climatique de long terme. Il ne représente pas "
+                "le cumul des précipitations pendant une campagne agricole "
+                "particulière et ne renseigne pas sur leur répartition saisonnière."
+            ),
+            (
+                "Cumul annuel de précipitations, distinct du cumul sur la "
+                "campagne agricole. Pour une culture pluviale, la répartition "
+                "saisonnière compte autant que le cumul annuel."
+            ),
+        }
+
+        assert factor["measurement_basis"] in allowed_measurement_bases
 
         # La provenance réelle est conservée séparément.
         metadata = factor["observation_metadata"]

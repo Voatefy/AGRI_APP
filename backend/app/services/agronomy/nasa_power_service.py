@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import calendar
+import math
 from typing import Any
 
 import httpx
@@ -54,10 +55,10 @@ class NasaPowerService:
 
         try:
             number = float(value)
-        except (TypeError, ValueError):
+        except (OverflowError, TypeError, ValueError):
             return None
 
-        if number == -999.0:
+        if not math.isfinite(number) or number == -999.0:
             return None
 
         return number

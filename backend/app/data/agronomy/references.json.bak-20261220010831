@@ -1,0 +1,498 @@
+[
+  {
+    "id": "ISDA_API_001",
+    "title": "iSDAsoil Developer Portal",
+    "authors": [
+      "iSDA"
+    ],
+    "publisher": "iSDA",
+    "url": "https://www.isda-africa.com/isdasoil/developer/",
+    "geographical_scope": "Afrique",
+    "notes": "Documentation officielle de l'API iSDAsoil : propriétés, profondeurs, unités et métadonnées."
+  },
+  {
+    "id": "ISDA_FAQ_001",
+    "title": "iSDAsoil Frequently Asked Questions",
+    "authors": [
+      "iSDA"
+    ],
+    "publisher": "iSDA",
+    "url": "https://www.isda-africa.com/isdasoil/faq/",
+    "geographical_scope": "Afrique",
+    "notes": "Informations sur les propriétés du sol, méthodes d'analyse, unités, résolution spatiale et incertitudes."
+  },
+  {
+    "id": "FAO_FLE_2025",
+    "title": "Framework for Land Evaluation",
+    "authors": [
+      "FAO"
+    ],
+    "year": 2025,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/land/land-governance-and-planning/land-resources-planning-toolbox/detail/framework-for-land-evaluation-(fle)/en",
+    "geographical_scope": "International",
+    "notes": "Cadre méthodologique d'évaluation de l'aptitude des terres : classes S1, S2, S3 et N."
+  },
+  {
+    "id": "FAO_LAND_EVAL_GUIDE",
+    "title": "Guidelines for Land Evaluation for Irrigated Agriculture - Procedures for Land Evaluation",
+    "authors": [
+      "FAO"
+    ],
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/4/x5648e/x5648e05.htm",
+    "geographical_scope": "International",
+    "notes": "Procédures d'évaluation des terres et comparaison des caractéristiques avec les exigences agricoles."
+  },
+  {
+    "id": "FAO_RICE_ECOLOGY_001",
+    "title": "Wetland Characterization and Classification for Sustainable Agricultural Development",
+    "authors": [
+      "FAO"
+    ],
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/4/x6611e/x6611e03c.htm",
+    "geographical_scope": "International",
+    "notes": "Classification des environnements rizicoles selon le régime hydrique, notamment riz irrigué, riz pluvial de bas-fond et autres environnements."
+  },
+  {
+    "id": "DROGE_MADAGASCAR_RICE_2022",
+    "title": "Constraints on Rice Cultivation in Eastern Madagascar: Which Factors Matter to Smallholders, and Which Influence Food Security?",
+    "authors": [
+      "Dröge, S. et al."
+    ],
+    "year": 2022,
+    "publisher": "Human Ecology, Springer Nature",
+    "url": "https://doi.org/10.1007/s10745-022-00336-2",
+    "geographical_scope": "Est de Madagascar",
+    "notes": "Étude scientifique comparant les systèmes rizicoles irrigués et pluviaux, leurs contraintes hydriques, agronomiques et les difficultés rencontrées par les petits exploitants."
+  },
+  {
+    "id": "IRRI_RICE_ALMANAC_001",
+    "title": "Rice Almanac: Source Book for One of the Most Important Economic Activities on Earth",
+    "authors": [
+      "International Rice Research Institute et al."
+    ],
+    "publisher": "International Rice Research Institute",
+    "geographical_scope": "International avec données sur Madagascar",
+    "url": "https://ageconsearch.umn.edu/record/164484/",
+    "notes": "Description des quatre principaux environnements rizicoles de Madagascar : irrigué, pluvial de bas-fond, pluvial de hauteur et tavy."
+  },
+  {
+    "id": "FAO_MADAGASCAR_RICE_001",
+    "title": "Madagascar - Rice production practices and constraints",
+    "authors": [
+      "FAO"
+    ],
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "geographical_scope": "Madagascar",
+    "url": "https://www.fao.org/4/y4347e/y4347e13.htm",
+    "notes": "Informations sur les pratiques de production, les écologies rizicoles, les contraintes de production et les variétés cultivées à Madagascar."
+  },
+  {
+    "id": "FAO_LAND_EVAL_STEP5",
+    "title": "Step 5. Evaluate land suitability",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/T0715e/t0715e06.htm",
+    "geographical_scope": "International",
+    "notes": "Méthodologie de classification des terres S1, S2, S3 et N. Présente un exemple de critères pour le riz en parcelle aménagée. Les seuils doivent être adaptés au contexte du système de production évalué."
+  },
+  {
+    "id": "FAO_SURFACE_IRRIGATION_SOIL_001",
+    "title": "Chapter 3: Soil and terrain suitability for surface irrigation",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/w4347e/w4347e08.htm",
+    "geographical_scope": "International",
+    "notes": "Critères de terrain et de sol pour l'irrigation de surface, avec une colonne spécifique au riz inondé. Les hypothèses incluent une infrastructure d'irrigation existante et une eau de bonne qualité."
+  },
+  {
+    "id": "DGM_RICE_CALENDAR_MG_2025_2026",
+    "title": "Calendriers culturaux - Riz selon les perspectives climatiques de la saison chaude et humide 2025-2026",
+    "authors": [
+      "Ministère de l'Agriculture et de l'Élevage",
+      "Ministère des Transports et de la Météorologie",
+      "Direction Générale de la Météorologie",
+      "FOFIFA"
+    ],
+    "year": 2025,
+    "publisher": "Météo Madagascar et partenaires institutionnels",
+    "url": "https://www.meteomadagascar.mg/wp-content/uploads/Calendriers_culturaux-Riz-2025-2026.pdf",
+    "geographical_scope": "Madagascar",
+    "notes": "Calendriers régionaux pour les systèmes rizicoles pluviaux de bas-fond et de tanety. Les recommandations sont liées aux perspectives climatiques de la saison 2025-2026 et ne constituent pas des seuils permanents nationaux."
+  },
+  {
+    "id": "FAO_PADDY_SOIL_SURVEY_001",
+    "title": "Soil survey investigations for irrigation - Soils Bulletin No. 42",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/ar121e/ar121e.pdf",
+    "geographical_scope": "International",
+    "notes": "Souligne l'importance de la perméabilité, de l'infiltration, des couches peu perméables et de la capacité à maintenir l'eau en surface dans les parcelles de riz irrigué."
+  },
+  {
+    "id": "ISDA_TEXTURE_CLASS_001",
+    "title": "African soil properties and nutrients mapped at 30 m spatial resolution using two-scale ensemble machine learning",
+    "authors": [
+      "Hengl et al."
+    ],
+    "year": 2021,
+    "publisher": "Scientific Reports",
+    "url": "https://doi.org/10.1038/s41598-021-85639-y",
+    "geographical_scope": "Afrique",
+    "notes": "Source scientifique de la cartographie iSDAsoil à environ 30 m. La couche texture_class fournit des classes texturales USDA pour les profondeurs 0-20 cm et 20-50 cm. Les valeurs sont des estimations spatialisées et non des analyses directes de laboratoire."
+  },
+  {
+    "id": "FAO_SOIL_EFFECTIVE_DEPTH_001",
+    "title": "Soil survey investigations for irrigation - Soils Bulletin No. 42",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/ar121e/ar121e.pdf",
+    "geographical_scope": "International",
+    "notes": "Définit la profondeur effective comme la profondeur de sol réellement exploitable par les racines. Décrit les obstacles mécaniques, chimiques et liés au drainage qui peuvent limiter la pénétration racinaire."
+  },
+  {
+    "id": "FAO_DRAINAGE_CLASSES_001",
+    "title": "Land Resource Survey and Evaluation for Agricultural Projects",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/ar871e/ar871e.pdf",
+    "geographical_scope": "International",
+    "notes": "Décrit les classes de drainage des sols, notamment le drainage excessif, bon, modérément bon, imparfait et mauvais. Les classes caractérisent la vitesse d'évacuation de l'eau et la durée de saturation du sol."
+  },
+  {
+    "id": "FAO_WETLAND_RICE_NITROGEN_001",
+    "title": "Wetland Characterization and Classification for Sustainable Agricultural Development",
+    "authors": [
+      "Food and Agriculture Organization of the United Nations"
+    ],
+    "publisher": "FAO",
+    "url": "https://www.fao.org/4/x6611e/x6611e03c.htm",
+    "geographical_scope": "International",
+    "notes": "Décrit les contraintes de fertilité des sols rizicoles inondés. Souligne que la fourniture d'azote au riz dépend des transformations et de la qualité chimique de l'azote organique, et pas uniquement de la quantité totale d'azote présente dans le sol."
+  },
+  {
+    "id": "MADAGASCAR_RICE_P_RETENTION_2021",
+    "title": "Soil phosphorus retention can predict responses of phosphorus uptake and yield of rice plants to P fertilizer application in flooded weathered soils in the central highlands of Madagascar",
+    "authors": [
+      "Nishigaki et al."
+    ],
+    "year": 2021,
+    "publisher": "Geoderma",
+    "url": "https://doi.org/10.1016/j.geoderma.2021.115326",
+    "geographical_scope": "Rizières inondées des Hautes Terres centrales de Madagascar",
+    "notes": "Étude portant sur la rétention du phosphore et la réponse du riz à la fertilisation phosphatée. La rétention du phosphore et l'aluminium extractible à l'oxalate influencent la réponse des cultures. Le phosphore extractible seul ne suffit pas à prédire la réponse agronomique."
+  },
+  {
+    "id": "MADAGASCAR_RICE_NUTRIENT_SURVEY_2012",
+    "title": "Larger bioavailability of soil phosphorus for irrigated rice compared with rainfed rice in Madagascar: results from a soil and plant survey",
+    "authors": [
+      "Rabeharisoa",
+      "Razanakoto",
+      "Razafimanantsoa",
+      "Rakotoson",
+      "Amery",
+      "Smolders"
+    ],
+    "year": 2012,
+    "publisher": "Soil Use and Management",
+    "url": "https://doi.org/10.1111/j.1475-2743.2012.00444.x",
+    "geographical_scope": "Parcelles rizicoles irriguées et pluviales de Madagascar",
+    "notes": "Enquête sur 38 parcelles de riz irrigué et 46 parcelles de riz pluvial. Les carences en azote et potassium étaient moins fréquentes que les carences en phosphore. Ces résultats ne permettent pas de définir des seuils universels de potassium extractible."
+  },
+  {
+    "id": "MADAGASCAR_LOWLAND_RICE_K_2010",
+    "title": "The effects of soil drying and rewetting on rice growth in lowland aquatic Ferralsols in the southeastern forest region of Madagascar",
+    "authors": [
+      "Yasuhiro Tsujimoto",
+      "Koki Homma",
+      "Tatsuhiko Shiraiwa"
+    ],
+    "year": 2010,
+    "publisher": "Plant and Soil",
+    "url": "https://doi.org/10.1007/s11104-010-0337-y",
+    "geographical_scope": "Bas-fonds du Sud-Est forestier de Madagascar",
+    "notes": "Étude expérimentale sur l'assèchement et la réhumidification des sols rizicoles. Les traitements ont modifié les concentrations végétales en potassium et en phosphore. Elle souligne l'importance d'une gestion équilibrée de la nutrition minérale."
+  },
+  {
+    "id": "MADAGASCAR_RICE_MAGNESIUM_IRON_2023",
+    "title": "Magnesium supply alleviates iron toxicity-induced leaf bronzing in rice through exclusion and tissue-tolerance mechanisms",
+    "authors": [
+      "Toavintsoa Rajonandraina",
+      "Yoshiaki Ueda",
+      "Matthias Wissuwa",
+      "Guy J. D. Kirk",
+      "Tovohery Rakotoson",
+      "Hanna Manwaring",
+      "Andry Andriamananjara",
+      "Tantely Razafimbelo"
+    ],
+    "year": 2023,
+    "publisher": "Frontiers in Plant Science",
+    "url": "https://doi.org/10.3389/fpls.2023.1213456",
+    "geographical_scope": "Riziculture irriguée de Sambaina, Hautes Terres centrales de Madagascar, et expérimentations complémentaires en hydroponie",
+    "notes": "Étude expérimentale montrant que l'apport de magnésium réduit les symptômes de bronzage foliaire associés à la toxicité ferreuse chez le riz. Les résultats montrent l'importance de l'équilibre nutritionnel Mg-Fe. Des interactions Ca-Mg ont également été étudiées en conditions hydroponiques. Cette étude ne définit pas de seuils de calcium ou magnésium extractibles dans le sol."
+  },
+  {
+    "id": "MADAGASCAR_UPLAND_RICE_AL_TOXICITY_2020",
+    "title": "Farm yard manure application mitigates aluminium toxicity and phosphorus deficiency for different upland rice genotypes",
+    "authors": [
+      "Pieterjan De Bauw",
+      "Erina Shimamura",
+      "Tovohery Rakotoson",
+      "Andry Andriamananjara",
+      "Mieke Verbeeck",
+      "Roel Merckx",
+      "Erik Smolders"
+    ],
+    "year": 2020,
+    "publisher": "Journal of Agronomy and Crop Science",
+    "url": "https://doi.org/10.1111/jac.12436",
+    "geographical_scope": "Essais de riz pluvial sur sols acides et altérés de Madagascar",
+    "notes": "Essais au champ sur plusieurs génotypes de riz pluvial à Madagascar. L'étude montre que la toxicité aluminique et la carence en phosphore peuvent limiter la production. L'apport de fumier a augmenté le pH et réduit l'aluminium extractible au CaCl2. Cette forme d'aluminium ne doit pas être assimilée à l'aluminium Mehlich-3 d'iSDAsoil."
+  },
+  {
+    "id": "MADAGASCAR_RICE_IRON_TOXICITY_2023",
+    "title": "Mechanisms of genotypic differences in tolerance of iron toxicity in field-grown rice",
+    "authors": [
+      "Rajonandraina et al."
+    ],
+    "year": 2023,
+    "publisher": "Field Crops Research, volume 298, article 108953",
+    "url": "https://doi.org/10.1016/j.fcr.2023.108953",
+    "geographical_scope": "Essais de riz irrigué à Sambaina, Hautes Terres centrales de Madagascar",
+    "notes": "Étude au champ portant sur les différences de tolérance à la toxicité ferreuse entre génotypes de riz. Elle documente des conditions de toxicité ferreuse à Sambaina et l'importance des mécanismes variétaux de tolérance. Le fer total ou extractible du sol ne suffit pas à diagnostiquer la toxicité : les conditions de réduction, le fer soluble et la réponse de la plante doivent être considérés."
+  },
+  {
+    "id": "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021",
+    "title": "Carences nutritives des Ferralsols : Cas du riz pluvial à Madagascar",
+    "authors": [
+      "Manoa Raminoarison"
+    ],
+    "year": 2021,
+    "publisher": "UMR Eco&Sols",
+    "url": "https://www.umr-ecosols.fr/images/TheseHDR/These_RAMINOARISON_Version%20Finale.pdf",
+    "geographical_scope": "Ferralsols des Hautes Terres de Madagascar",
+    "notes": "Travaux sur les limitations nutritionnelles des Ferralsols pour le riz pluvial. Ils signalent notamment de faibles teneurs en micronutriments, dont le zinc, et discutent les limitations possibles en soufre. Les résultats sont spécifiques aux sols et systèmes étudiés et ne définissent pas de seuil Mehlich-3 applicable au riz irrigué."
+  },
+  {
+    "id": "MADAGASCAR_RICE_SULPHUR_PAPRIZ_2013",
+    "title": "Effect of Ammonium Sulfate on Rice Production in Madagascar in 2012-2013",
+    "authors": [
+      "PAPRiz"
+    ],
+    "year": 2013,
+    "publisher": "Project for Rice Productivity Improvement in the Central Highland of Madagascar (JICA)",
+    "url": "https://openjicareport.jica.go.jp/pdf/1000050947_04.pdf",
+    "geographical_scope": "Madagascar, plusieurs zones agroclimatiques",
+    "notes": "Essais comparant notamment l'urée et le sulfate d'ammonium dans des systèmes rizicoles. Le rapport signale un avantage possible du soufre dans un sol de riziculture pluviale présentant probablement une insuffisance en cet élément. Ne fournit pas de seuil de soufre Mehlich-3 universel."
+  },
+  {
+    "id": "ECOCROP_MAIZE_238663",
+    "title": "EcoCrop datasheet: Zea mays ssp. mays (code EcoCrop 238663)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=238663",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 18-33 °C, absolue 10-47 °C ; pluie annuelle optimale 600-1200 mm, absolue 400-1800 mm ; pH optimal 5-7, absolu 4,5-8,5 ; altitude absolue maximale 4000 m ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne ou légère ; salinité optimale faible (<4 dS/m), absolue moyenne (4-10 dS/m) ; drainage optimal bon, absolu bon ou excessif. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_MAIZE_2175",
+    "title": "EcoCrop datasheet: Zea mays (code EcoCrop 2175)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2175",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Mêmes valeurs de température, pluie, pH, altitude, profondeur et salinité que la fiche 238663 ; texture et drainage non renseignés. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_CASSAVA_1420",
+    "title": "EcoCrop datasheet: Manihot esculenta (code EcoCrop 1420)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1420",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 20-29 °C, absolue 10-35 °C ; pluie annuelle optimale 1000-1500 mm, absolue 500-5000 mm ; pH optimal 5,5-8, absolu 4-9 ; altitude absolue maximale 2000 m ; profondeur optimale et absolue moyenne (50-150 cm) ; texture optimale moyenne ou légère, absolue lourde, moyenne, légère ou organique ; salinité faible (<4 dS/m) en optimal et absolu ; drainage optimal bon, absolu bon ou excessif. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_COMMON_BEAN_1668",
+    "title": "EcoCrop datasheet: Phaseolus vulgaris (code EcoCrop 1668)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1668",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 16-25 °C, absolue 7-32 °C ; pluie annuelle optimale 500-2000 mm, absolue 300-4300 mm ; pH optimal 5,5-7,5, absolu 4-9 ; altitude absolue maximale 3000 m ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne ou légère ; salinité faible (<4 dS/m) ; drainage bon en optimal et absolu. Les fleurs sont endommagées à 5 °C ou moins. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_GROUNDNUT_2199",
+    "title": "EcoCrop datasheet: Arachis hypogaea (code EcoCrop 2199)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2199",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 22-32 °C, absolue 10-45 °C ; pluie annuelle optimale 600-1500 mm, absolue 400-4000 mm ; pH optimal 5,5-6,5, absolu 4,5-8,5 ; altitude absolue maximale 1650 m ; profondeur optimale et absolue moyenne (50-150 cm) ; texture optimale moyenne, absolue lourde, moyenne, légère ou organique ; salinité faible (<4 dS/m) ; drainage bon en optimal et absolu. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_SWEET_POTATO_1265",
+    "title": "EcoCrop datasheet: Ipomoea batatas (code EcoCrop 1265)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1265",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 18-28 °C, absolue 10-38 °C ; pluie annuelle optimale 750-2000 mm, absolue 350-5000 mm ; pH optimal 5-7, absolu 4-8,7 ; altitude absolue maximale 2800 m ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; salinité faible (<4 dS/m) ; texture et drainage non renseignés. Dégâts possibles sous 10 °C, forte sensibilité sous 1 °C. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Consultée en décembre 2026."
+  },
+  {
+    "id": "FAO_CROP_MAIZE_001",
+    "title": "Crop information: Maize (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/maize/zh",
+    "geographical_scope": "International",
+    "notes": "Page FAO (version linguistique zh dont le texte lu est en anglais). Utilisée pour : besoins hydriques (éviter les déficits à la floraison puis à la formation du rendement) et remarque sur la culture fourragère à 10-15 °C de température moyenne. Titre déduit de la rubrique de la page. Année non précisée. Lecture partielle (extraits)."
+  },
+  {
+    "id": "FAO_CROP_BEAN_001",
+    "title": "Crop information: Bean (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/bean/zh",
+    "geographical_scope": "International",
+    "notes": "Page FAO (version zh, texte en anglais). Utilisée pour : température moyenne journalière optimale 15-20 °C, minimum de croissance 10 °C, maximum 27 °C ; sols friables et profonds de pH 5,5-6,0 préférés ; cycle de 90-120 jours pour le haricot sec ; sensibilité à l'excès de pluie et inadaptation aux tropiques humides (page fr). Titre déduit de la rubrique. Année non précisée."
+  },
+  {
+    "id": "FAO_CROP_GROUNDNUT_001",
+    "title": "Crop information: Groundnut (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/groundnut/en/",
+    "geographical_scope": "International",
+    "notes": "Page FAO. Utilisée pour : 500-700 mm de pluie fiable sur le cycle en pluvial ; floraison la plus sensible au déficit hydrique ; excès d'eau nuisible ; couche superficielle meuble ; 300-600 kg/ha de calcium au début de la formation des gousses ; chaulage possible sous pH 6 (page zh). Titre déduit de la rubrique. Année non précisée. Lecture partielle (extraits)."
+  },
+  {
+    "id": "FAO_CASSAVA_ENV_001",
+    "title": "Strategic environmental assessment (Proceedings of the validation forum on the global cassava development strategy, vol. 5 Rev. 1)",
+    "authors": [],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/3/y2413e/y2413e07.htm",
+    "geographical_scope": "International (Afrique, Asie, Amérique latine), mention de Madagascar",
+    "notes": "Chapitre 'Impact of cassava production on the environment' (forum de validation, FAO, Rome, 26-28 avril 2000). Contenu lu en entier : température moyenne optimale 25-29 °C, arrêt de croissance sous 10 °C ; pluie optimale 1000-1500 mm, tolérance jusqu'à environ 500 mm ; pH optimal 4,5-6,5, tolérance 4,0-4,2 et saturation en Al jusqu'à 85 % ; sols mal drainés, gravillonnaires, salins ou indurés défavorables ; manioc dans les hautes terres subtropicales de Madagascar. Auteurs et année de publication non précisés par la page."
+  },
+  {
+    "id": "FAO_SWEET_POTATO_CUBA_001",
+    "title": "Cultivation harvesting and storage of sweet potato products (in: Roots, tubers, plantains and bananas in animal feeding)",
+    "authors": [
+      "G. Paneque Ramirez"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/4/T0554E/T0554E14.htm",
+    "geographical_scope": "Cuba (conditions cubaines ; à transposer avec prudence)",
+    "notes": "Contenu lu en entier : température de 15-33 °C requise, optimum 20-25 °C ; altitude du niveau de la mer à 2500 m en tropiques ; profondeur de sol supérieure à 25 cm idéale ; pH optimal 5,5-6,5 (Cairo, 1980) ; humidité du sol déterminante ; excès d'humidité en début de cycle défavorable. Année de la publication non précisée par la page."
+  },
+  {
+    "id": "RAKOTOARISOA_ROOT_TUBERS_MG",
+    "title": "Constraintes liés à la production et utilisation des plantes à racines et tubercules à Madagascar",
+    "authors": [
+      "B.E. Rakotoarisoa"
+    ],
+    "year": null,
+    "publisher": "Acta Horticulturae 380 (International Society for Horticultural Science), p. 521",
+    "url": "https://ishs.org/ishs-article/380_107/",
+    "geographical_scope": "Madagascar",
+    "notes": "Résumé lu : manioc, patate douce et pomme de terre comme principales plantes à racines et tubercules ; adaptation à divers sols ; manioc et patate douce cultivés jusqu'aux zones semi-arides ; patate douce sur sols très pauvres des Hautes Terres ; maladies et ravageurs comme principales contraintes ; sécheresse et gel réduisent la production. Seul le résumé a été consulté. L'année de publication n'a pas pu être vérifiée."
+  },
+  {
+    "id": "RABOIN_2016_LIMING_BIOCHAR_MG",
+    "title": "Improving the fertility of tropical acid soils: Liming versus biochar application? A long term comparison in the highlands of Madagascar",
+    "authors": [
+      "Louis-Marie Raboin",
+      "Andrianantenaina Hilaire Damase Razafimahafaly",
+      "Mandaheriniaina Berthin Rabenjarisoa",
+      "Bodovololona Rabary",
+      "Julie Dusserre",
+      "Thierry Becquer"
+    ],
+    "year": 2016,
+    "publisher": "Field Crops Research, 199, 99-108",
+    "url": "https://doi.org/10.1016/j.fcr.2016.09.005",
+    "geographical_scope": "Hautes Terres de Madagascar (sol acide)",
+    "notes": "Essai de six ans maïs associé au haricot puis riz pluvial. La dolomie et le biochar ont amélioré les rendements de maïs et de haricot (hausse du pH, baisse de l'aluminium échangeable), sans effet sur le riz pluvial ; 3 t/ha de dolomie équivalent à 50 t/ha de biochar. Résumé consulté via HAL (hal-02635483) et IRD ; DOI relevé sur ces notices, non résolu via doi.org."
+  },
+  {
+    "id": "PALCHETTI_2019_MAIZE_SOUTH_MG",
+    "title": "Open field screening of the productive parameters, protein content, phenolic compounds, and antioxidant capacity of maize (Zea mays L.) in the marginal uplands of southern Madagascar",
+    "authors": [
+      "Enrico Palchetti",
+      "Alessandro Calamai",
+      "Elena Valenzi",
+      "Giacomo Rella",
+      "Anne Whittaker",
+      "Alberto Masoni",
+      "Marco Bindi",
+      "Marco Moriondo",
+      "Lorenzo Brilli"
+    ],
+    "year": 2019,
+    "publisher": "Journal of Agriculture and Rural Development in the Tropics and Subtropics, 120(1), 45-54",
+    "url": "https://doi.org/10.17170/kobra-20190613556",
+    "geographical_scope": "Plateau de l'Horombe, Sud de Madagascar (deux sites)",
+    "notes": "Texte intégral lu. Deux sites (Andiolava pH 5,8, Satrokala pH 4,8) ; 24 génotypes ; rendement moyen 3,6 t/ha contre 1,2 t/ha. Les auteurs relient la différence à la matière organique et au pH, sans établir de seuil. Pluie de saison humide 798,7 mm (2012-2013). Étude à deux sites, non généralisable. DOI relevé sur le document, non résolu via doi.org."
+  },
+  {
+    "id": "RAZAFINTSALAMA_2022_BEAN_RHIZOBIUM_MG",
+    "title": "Effect of Rhizobium Inoculation on Growth of Common Bean in Low-Fertility Tropical Soil Amended with Phosphorus and Lime",
+    "authors": [
+      "Harimenja Razafintsalama",
+      "Jean Trap",
+      "Bodovololona Rabary",
+      "Adamson Tsoushima Ernest Razakatiana",
+      "Heriniaina Ramanankierana",
+      "Lilia Rabeharisoa",
+      "Thierry Becquer"
+    ],
+    "year": 2022,
+    "publisher": "Sustainability, 14(9), 4907",
+    "url": "https://doi.org/10.3390/su14094907",
+    "geographical_scope": "Ankazomiriotra, région Vakinankaratra, Hautes Terres de Madagascar (Ferralsols)",
+    "notes": "Deux essais au champ sur sols acides pauvres en P. L'inoculation avec des souches natives de Rhizobium a fortement augmenté la nodulation (jusqu'à 15 fois), la croissance (+78 %) et le rendement (+126 %) ; la chaux n'a pas eu d'effet ; le phosphore a diminué la mycorhization. Liste d'auteurs possiblement incomplète : seuls les noms relevés sur les notices HAL, MDPI et IRD sont listés. Résumé et introduction consultés ; DOI relevé sur ces notices, non résolu via doi.org."
+  }
+]

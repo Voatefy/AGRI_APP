@@ -235,6 +235,39 @@ def _unknown_result(
     }
 
 
+def _unknown_numeric_result(
+    requirement: NumericRequirement,
+    *,
+    value: Any,
+    unit: str | None,
+    status: str,
+    message: str,
+    observation_metadata: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Conserve les métadonnées du profil pour tout résultat numérique inconnu."""
+
+    result = _unknown_result(
+        variable=requirement.variable,
+        value=value,
+        unit=unit,
+        status=status,
+        message=message,
+        source_ids=requirement.source_ids,
+        evidence_status=requirement.evidence_status,
+        observation_metadata=observation_metadata,
+    )
+
+    result["measurement_method"] = requirement.measurement_method
+    result["measurement_basis"] = requirement.measurement_basis
+    result["depth_cm"] = (
+        requirement.depth_cm.model_dump()
+        if requirement.depth_cm
+        else None
+    )
+
+    return result
+
+
 def _evaluate_numeric_requirement(
     requirement: NumericRequirement,
     observation: Any,
@@ -242,14 +275,12 @@ def _evaluate_numeric_requirement(
     """Évalue un critère numérique à partir du profil agronomique."""
 
     if requirement.evidence_status == "not_applicable":
-        return _unknown_result(
-            variable=requirement.variable,
+        return _unknown_numeric_result(
+            requirement=requirement,
             value=None,
             unit=requirement.unit,
             status="not_applicable",
             message="Ce critère est déclaré non applicable.",
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
         )
 
     value, metadata = (
@@ -259,8 +290,8 @@ def _evaluate_numeric_requirement(
     )
 
     if requirement.evidence_status != "documented":
-        return _unknown_result(
-            variable=requirement.variable,
+        return _unknown_numeric_result(
+            requirement=requirement,
             value=value,
             unit=metadata.get("unit", requirement.unit),
             status="pending_validation",
@@ -274,8 +305,6 @@ def _evaluate_numeric_requirement(
                     else "La mesure nécessaire est également absente."
                 )
             ),
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
             observation_metadata=metadata,
         )
 
@@ -290,8 +319,8 @@ def _evaluate_numeric_requirement(
     )
 
     if not has_ranges:
-        return _unknown_result(
-            variable=requirement.variable,
+        return _unknown_numeric_result(
+            requirement=requirement,
             value=None,
             unit=requirement.unit,
             status="insufficient_profile",
@@ -299,32 +328,26 @@ def _evaluate_numeric_requirement(
                 "Le critère est documenté, mais aucun seuil "
                 "de classement n'est défini."
             ),
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
         )
 
     if observation is None:
-        return _unknown_result(
-            variable=requirement.variable,
+        return _unknown_numeric_result(
+            requirement=requirement,
             value=None,
             unit=requirement.unit,
             status="missing_data",
             message="La donnée nécessaire à cette évaluation est absente.",
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
         )
 
     value, metadata = _extract_value(observation)
 
     if value is None:
-        return _unknown_result(
-            variable=requirement.variable,
+        return _unknown_numeric_result(
+            requirement=requirement,
             value=None,
             unit=requirement.unit,
             status="missing_data",
             message="L'observation ne contient aucune valeur.",
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
         )
 
     temporal_error = _check_temporal_compatibility(
@@ -334,28 +357,24 @@ def _evaluate_numeric_requirement(
 
     if temporal_error:
         temporal_status, temporal_message = temporal_error
-        return _unknown_result(
-            variable=requirement.variable,
+        return _unknown_numeric_result(
+            requirement=requirement,
             value=value,
             unit=metadata.get("unit"),
             status=temporal_status,
             message=temporal_message,
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
             observation_metadata=metadata,
         )
 
     depth_error = _check_depth_compatibility(requirement, metadata)
 
     if depth_error:
-        return _unknown_result(
-            variable=requirement.variable,
+        return _unknown_numeric_result(
+            requirement=requirement,
             value=value,
             unit=metadata.get("unit"),
             status="depth_mismatch",
             message=depth_error,
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
         )
 
     observed_unit = metadata.get("unit")
@@ -364,8 +383,8 @@ def _evaluate_numeric_requirement(
         observed_unit
         and _normalize_unit(observed_unit) != _normalize_unit(requirement.unit)
     ):
-        return _unknown_result(
-            variable=requirement.variable,
+        return _unknown_numeric_result(
+            requirement=requirement,
             value=value,
             unit=observed_unit,
             status="unit_mismatch",
@@ -373,8 +392,6 @@ def _evaluate_numeric_requirement(
                 f"Unité incompatible : unité attendue "
                 f"'{requirement.unit}', unité reçue '{observed_unit}'."
             ),
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
         )
 
     result = classify_numeric_value(value, requirement)

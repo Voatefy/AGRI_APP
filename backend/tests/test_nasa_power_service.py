@@ -1,3 +1,5 @@
+import math
+
 import pytest
 
 from app.services.agronomy.nasa_power_service import (
@@ -130,6 +132,51 @@ def test_nasa_power_omits_annual_rainfall_when_a_month_is_missing():
     payload = sample_payload()
     payload["properties"]["parameter"]["PRECTOTCORR"]["FEB"] = -999
 
+    service = NasaPowerService()
+    service.client = FakeHttpClient(FakeResponse(payload))
+
+    result = service.get_climate_observations(-21.4, 47.0)
+
+    assert "mean_temperature" in result
+    assert "annual_rainfall" not in result
+
+
+@pytest.mark.parametrize(
+    "value",
+    [math.nan, math.inf, -math.inf, -999, 10**400],
+    ids=[
+        "nan",
+        "positive-infinity",
+        "negative-infinity",
+        "sentinel",
+        "overflow",
+    ],
+)
+def test_nasa_power_omits_non_finite_and_sentinel_annual_temperature(value):
+    payload = sample_payload()
+    payload["properties"]["parameter"]["T2M"]["ANN"] = value
+    service = NasaPowerService()
+    service.client = FakeHttpClient(FakeResponse(payload))
+
+    result = service.get_climate_observations(-21.4, 47.0)
+
+    assert "mean_temperature" not in result
+
+
+@pytest.mark.parametrize(
+    "value",
+    [math.nan, math.inf, -math.inf, -999, 10**400],
+    ids=[
+        "nan",
+        "positive-infinity",
+        "negative-infinity",
+        "sentinel",
+        "overflow",
+    ],
+)
+def test_nasa_power_omits_annual_rainfall_with_non_finite_or_sentinel_month(value):
+    payload = sample_payload()
+    payload["properties"]["parameter"]["PRECTOTCORR"]["JAN"] = value
     service = NasaPowerService()
     service.client = FakeHttpClient(FakeResponse(payload))
 

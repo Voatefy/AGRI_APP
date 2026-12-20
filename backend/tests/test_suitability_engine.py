@@ -618,3 +618,76 @@ def test_categorical_requirement_accepts_matching_temporal_basis():
 
     assert result["class"] == "S1"
     assert result["status"] == "classified"
+
+
+def test_categorical_requirement_pending_validation_is_not_classified():
+    requirement = CategoricalRequirement(
+        variable="soil_drainage_class",
+        preferred_values=["well_drained"],
+        unsuitable_values=["poorly_drained"],
+        evidence_status="to_validate",
+    )
+
+    result = _evaluate_categorical_requirement(
+        requirement,
+        "well_drained",
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "pending_validation"
+    assert result["evidence_status"] == "to_validate"
+    assert result["observation_available"] is True
+
+
+def test_not_applicable_criteria_are_excluded_from_coverage():
+    from types import SimpleNamespace
+
+    from app.services.agronomy.suitability_engine import (
+        _evaluate_requirement_category,
+    )
+
+    requirements = SimpleNamespace(
+        numeric=[
+            NumericRequirement(
+                variable="soil_ph",
+                unit="pH",
+                preferred=NumericRange(minimum=5.5, maximum=6.5),
+                evidence_status="documented",
+            ),
+            NumericRequirement(
+                variable="organic_carbon",
+                unit="g/kg",
+                evidence_status="not_applicable",
+            ),
+        ],
+        categorical=[
+            CategoricalRequirement(
+                variable="soil_drainage_class",
+                evidence_status="not_applicable",
+            ),
+        ],
+    )
+
+    result = _evaluate_requirement_category(
+        "soil",
+        requirements,
+        {
+            "soil": {
+                "soil_ph": {
+                    "value": 6.0,
+                    "unit": "pH",
+                },
+            },
+        },
+    )
+
+    assert result["class"] == "S1"
+    assert result["evaluation_status"] == "complete"
+    assert result["classification_basis"] == "complete_assessment"
+
+    assert result["total_criteria"] == 3
+    assert result["applicable_criteria"] == 1
+    assert result["classified_criteria"] == 1
+    assert result["unknown_criteria"] == 0
+    assert result["not_applicable_criteria"] == 2
+    assert result["coverage_ratio"] == 1.0

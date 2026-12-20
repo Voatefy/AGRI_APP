@@ -494,5 +494,279 @@
     "url": "https://doi.org/10.3390/su14094907",
     "geographical_scope": "Ankazomiriotra, région Vakinankaratra, Hautes Terres de Madagascar (Ferralsols)",
     "notes": "Deux essais au champ sur sols acides pauvres en P. L'inoculation avec des souches natives de Rhizobium a fortement augmenté la nodulation (jusqu'à 15 fois), la croissance (+78 %) et le rendement (+126 %) ; la chaux n'a pas eu d'effet ; le phosphore a diminué la mycorhization. Liste d'auteurs possiblement incomplète : seuls les noms relevés sur les notices HAL, MDPI et IRD sont listés. Résumé et introduction consultés ; DOI relevé sur ces notices, non résolu via doi.org."
+  },
+  {
+    "id": "ECOCROP_TOMATO_1379",
+    "title": "EcoCrop datasheet: Lycopersicon esculentum (Solanum lycopersicum) (code EcoCrop 1379)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1379",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 20-27 °C, absolue 7-35 °C ; pluie annuelle optimale 600-1300 mm, absolue 400-1800 mm ; altitude absolue maximale 2400 m ; pH optimal 5,5-6,8, absolu 5-7,5 ; profondeur optimale et absolue 'faible' (20-50 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne ou légère ; salinité faible (<4 dS/m) ; drainage bon ; cycle 70-150 jours. Notes : culture possible du niveau de la mer à 2000 m, rendements généralement plus élevés au-dessus de 1000 m. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_ONION_551",
+    "title": "EcoCrop datasheet: Allium cepa var. cepa (code EcoCrop 551)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=551",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 12-25 °C, absolue 4-30 °C ; pluie annuelle optimale 350-600 mm, absolue 300-2800 mm ; altitude absolue maximale 3000 m ; pH optimal 6-7, absolu 4,3-8,3 ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne ou légère ; salinité optimale faible (<4 dS/m), absolue non renseignée ; drainage bon ; cycle 85-175 jours. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_POTATO_1971",
+    "title": "EcoCrop datasheet: Solanum tuberosum (code EcoCrop 1971)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1971",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 15-25 °C, absolue 7-30 °C ; pluie annuelle optimale 500-800 mm, absolue 250-2000 mm ; altitude absolue maximale 2800 m ; pH optimal 5-6,2, absolu 4,2-8,5 ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne ou légère ; salinité faible (<4 dS/m) ; drainage optimal bon, absolu bon ou excessif ; cycle 90-160 jours ; température létale au repos -1 °C. Notes : aucun tubercule formé au-dessus de 32 °C. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_SUGARCANE_1884",
+    "title": "EcoCrop datasheet: Saccharum officinarum (code EcoCrop 1884)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1884",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 24-37 °C, absolue 15-41 °C ; pluie annuelle optimale 1500-2000 mm, absolue 1000-5000 mm ; altitude absolue maximale 1600 m ; pH optimal 5-8, absolu 4,5-9 ; profondeur optimale grande (>150 cm), absolue moyenne (50-150 cm) ; salinité optimale faible (<4 dS/m), absolue moyenne (4-10 dS/m) ; texture et drainage non renseignés ; cycle 210-365 jours ; températures létales -2 °C au repos, 0 °C en début de croissance. Notes : rendement pluvial environ la moitié du rendement irrigué ; maturation favorisée par 10-20 °C et temps sec. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "FAO_CROP_TOMATO_001",
+    "title": "Crop information: Tomato (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/tomato/fr/",
+    "geographical_scope": "International",
+    "notes": "Page FAO (contenu en anglais ; lue via les versions fr et ru). Utilisée pour : température moyenne journalière optimale 18-25 °C, sensibilité au gel, effet défavorable de plus de 25 °C avec forte humidité et vent ; besoins en eau 400-600 mm ; sols limoneux légers bien drainés de pH 5-7 ; engorgement et flétrissement bactérien ; baisse de rendement selon l'ECe. Titre déduit de la rubrique. Année non précisée. Lecture partielle (extraits)."
+  },
+  {
+    "id": "FAO_CROP_ONION_001",
+    "title": "Crop information: Onion (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/onion/fr",
+    "geographical_scope": "International",
+    "notes": "Page FAO lue en entier (contenu en anglais). Utilisée pour : température moyenne journalière optimale 15-20 °C ; durée du jour critique 11-16 h selon la variété ; pH optimal 6-7 ; sols de texture moyenne préférés ; besoins en eau 350-550 mm ; sensibilité au déficit hydrique et à la salinité (baisse de rendement selon l'ECe) ; système racinaire superficiel. Titre déduit de la rubrique. Année non précisée."
+  },
+  {
+    "id": "FAO_CROP_POTATO_001",
+    "title": "Crop information: Potato (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-and-software/crop-information/potato/fr",
+    "geographical_scope": "International",
+    "notes": "Page FAO (contenu en anglais ; lue via les versions fr, ru et es). Utilisée pour : température moyenne journalière optimale 18-20 °C ; croissance des tubercules inhibée sous 10 °C et au-dessus de 30 °C ; nuits sous 15 °C pour la tubérisation ; sol bien drainé, aéré et poreux de pH 5-6 ; besoins en eau 500-700 mm sur 120-150 jours ; sensibilité au déficit hydrique ; baisse de rendement selon l'ECe. Titre déduit de la rubrique. Année non précisée. Lecture partielle (extraits)."
+  },
+  {
+    "id": "FAO_CROP_SUGARCANE_001",
+    "title": "Crop information: Sugarcane (FAO Land and Water, rubrique Crop information)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations",
+    "url": "https://www.fao.org/land-water/databases-software/crop-information/sugarcane/en/",
+    "geographical_scope": "International",
+    "notes": "Page FAO (extrait lu). Utilisée pour : besoins en eau 1500-2500 mm bien répartis ; absence d'exigence de type de sol particulier ; sensibilité modérée à la salinité (baisse de rendement selon l'ECe) ; floraison commandée par la durée du jour. Titre déduit de la rubrique. Année non précisée. Lecture partielle."
+  },
+  {
+    "id": "RAVALISOA_2025_POTATO_BW_MG",
+    "title": "Diagnostic et analyse des pratiques culturales influant sur le flétrissement bactérien de la pomme de terre à Madagascar",
+    "authors": [
+      "Rojo Aina Ravalisoa",
+      "Péninna Deberdt",
+      "Béatrice Rhino",
+      "Bertrand Muller",
+      "Andry Rasamimanana",
+      "Tsiry Rasamiravaka",
+      "Santatra Ravelomanantsoa"
+    ],
+    "year": 2025,
+    "publisher": "Cahiers Agricultures, 34, article 33",
+    "url": "https://doi.org/10.1051/cagri/2025033",
+    "geographical_scope": "Région Vakinankaratra, Hautes Terres de Madagascar (259 parcelles)",
+    "notes": "Enquête sur 259 parcelles de pomme de terre en saison des pluies et en contre-saison ; typologie de six groupes de pratiques. Contexte climatique relevé : saison chaude et humide (octobre à mars) à 14-26 °C (moyenne 20 °C) et pluviométrie annuelle moyenne de 1350 mm ; production nationale de 252 400 t en 2022 dont 80 % dans la région. Texte partiellement consulté (résumé et début de l'article). Liste d'auteurs possiblement incomplète. DOI relevé sur la page de l'éditeur, non résolu via doi.org."
+  },
+  {
+    "id": "CASEF_CLIMATE_HAUTES_TERRES_2020",
+    "title": "Impacts du changement climatique sur certaines chaînes de valeur des Hautes Terres et propositions de mesures d'adaptation : ce que la science et les expériences précédentes nous enseignent",
+    "authors": [
+      "Bertrand Muller",
+      "Koloina Rahajaharilaza"
+    ],
+    "year": 2020,
+    "publisher": "CASEF Agribusiness Hautes Terres, Ministère de l'Agriculture, de l'Élevage et de la Pêche (MAEP) / CIRAD-FOFIFA",
+    "url": "https://open-library.cirad.fr/files/4/2769__2020_CASEF_Changements_Climatique.pdf",
+    "geographical_scope": "Hautes Terres de Madagascar (Vakinankaratra)",
+    "notes": "Étude sur l'évolution climatique des Hautes Terres et ses effets sur les systèmes de production. Extraits lus : baisse des ressources hydriques hivernales affectant les irrigations de contre-saison (pommes de terre, maraîchage) ; dégradation des conditions hydriques au début de la saison des pluies et difficultés d'installation des cultures pluviales. Année déduite du nom du fichier du dépôt CIRAD. Lecture partielle (résumé)."
+  },
+  {
+    "id": "NDIENOR_2006_TOMATO_ANTANANARIVO",
+    "title": "A trend towards urban integration and organization of the tomato subsector in Antananarivo, Madagascar",
+    "authors": [
+      "M. N'Dienor",
+      "M.H. Dabat",
+      "R. Ramananarivo",
+      "F. Ramananarivo",
+      "J. Randriamiharisoa",
+      "C. Aubry"
+    ],
+    "year": 2006,
+    "publisher": "Acta Horticulturae 699, pp. 317-326 (ISHS)",
+    "url": "https://ishs.org/ishs-article/699_37/",
+    "geographical_scope": "Antananarivo, Madagascar",
+    "notes": "Étude socio-économique de la filière : la tomate est une culture de diversification dans un système centré sur le riz ; les calendriers de culture et de commercialisation ont été ajustés pour une disponibilité toute l'année. Aucune donnée agronomique chiffrée utilisée. Année issue de la notice CIRAD ; résumé consulté."
+  },
+  {
+    "id": "ECOCROP_VANILLA_2131",
+    "title": "EcoCrop datasheet: Vanilla planifolia (code EcoCrop 2131)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2131",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 21-30 °C, absolue 10-33 °C ; pluie annuelle optimale 2000-2500 mm, absolue 1500-3000 mm ; altitude absolue maximale 600 m ; pH optimal 5,5-7, absolu 4,3-8 ; profondeur optimale et absolue 'faible' (20-50 cm) ; texture optimale moyenne ou organique, absolue moyenne ou légère ; salinité faible (<4 dS/m) ; drainage bon ; lumière optimale 'ombre légère' ; cycle 180-300 jours. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_CLOVE_2462",
+    "title": "EcoCrop datasheet: Eugenia aromatica (synonyme de Syzygium aromaticum) (code EcoCrop 2462)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2462",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 24-34 °C, absolue 20-38 °C ; pluie annuelle optimale 1500-3600 mm, absolue 1200-4000 mm ; altitude absolue maximale 900 m ; pH optimal 5-6, absolu 4,5-7 ; profondeur optimale grande (>150 cm), absolue moyenne (50-150 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne, légère, large ou organique ; salinité faible (<4 dS/m) ; drainage bon ; températures létales 5 °C (repos) et 0 °C (début de croissance). Notes : clou épice sans mois à moins de 80 mm de pluie ; kretek avec trois mois à moins de 60 mm. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_PEPPER_1714",
+    "title": "EcoCrop datasheet: Piper nigrum (code EcoCrop 1714)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1714",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 22-35 °C, absolue 10-40 °C ; pluie annuelle optimale 2500-4000 mm, absolue 2000-5500 mm ; altitude absolue maximale 2000 m ; pH optimal 6-7, absolu 5-7,5 ; profondeur optimale grande (>150 cm), absolue moyenne (50-150 cm) ; texture optimale lourde ou moyenne, absolue lourde, moyenne ou légère ; salinité faible (<4 dS/m) ; drainage bon. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_ARABICA_749",
+    "title": "EcoCrop datasheet: Coffea arabica (code EcoCrop 749)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=749",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Fiche lue en entier. Valeurs : température optimale 14-28 °C, absolue 10-34 °C ; pluie annuelle optimale 1400-2300 mm, absolue 750-4200 mm ; altitude absolue maximale 2800 m ; pH optimal 5,5-7, absolu 4,3-8,4 ; profondeur optimale grande (>150 cm), absolue moyenne (50-150 cm) ; texture optimale moyenne ou organique, absolue moyenne ou légère ; salinité faible (<4 dS/m) ; drainage bon ; cycle 210-330 jours ; sensibilité aux nématodes. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_ROBUSTA_750",
+    "title": "EcoCrop datasheet: Coffea canephora (robusta) (code EcoCrop 750)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=750",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Valeurs lues : température optimale 20-30 °C, absolue 12-36 °C ; pluie annuelle optimale 1700-3000 mm, absolue 900-4000 mm ; altitude absolue maximale 1300 m ; pH optimal 5-6,3, absolu 4-8 ; profondeur optimale moyenne (50-150 cm), absolue faible (20-50 cm) ; texture optimale lourde ou moyenne, absolue lourde, moyenne ou légère ; salinité faible (<4 dS/m) ; drainage optimal bon, absolu bon ou médiocre (saturé plus de la moitié de l'année) ; températures létales 5 °C. Notes : tolère 21-30 jours de sécheresse modérée et une submersion temporaire ; sensible au froid. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_COCOA_2074",
+    "title": "EcoCrop datasheet: Theobroma cacao (code EcoCrop 2074)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=2074",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Fiche lue en entier. Valeurs : température optimale 21-32 °C, absolue 10-38 °C ; pluie annuelle optimale 1200-3000 mm, absolue 900-7600 mm ; altitude absolue maximale 900 m ; pH optimal 5-6,5, absolu 4-8 ; profondeur optimale grande (>150 cm), absolue moyenne (50-150 cm) ; texture optimale lourde ou organique, absolue lourde, moyenne ou légère ; salinité faible (<4 dS/m) ; drainage bon ; températures létales 5 °C (repos) et 0 °C (début de croissance). Notes : températures fréquemment sous 18,8 °C ou au-dessus de 32,2 °C défavorables ; sensible aux vents forts. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ECOCROP_LITCHI_1357",
+    "title": "EcoCrop datasheet: Litchi chinensis (code EcoCrop 1357)",
+    "authors": [
+      "FAO"
+    ],
+    "year": null,
+    "publisher": "Food and Agriculture Organization of the United Nations (base EcoCrop)",
+    "url": "https://ecocrop.apps.fao.org/ecocrop/srv/en/dataSheet?id=1357",
+    "geographical_scope": "International (base mondiale)",
+    "notes": "Fiche lue en entier. Valeurs : température optimale 20-35 °C, absolue 15-40 °C ; pluie annuelle optimale 1000-1700 mm, absolue 700-2800 mm ; altitude absolue maximale 2000 m ; pH optimal 5,5-6,5, absolu 5-8,5 ; profondeur optimale grande (>150 cm), absolue faible (20-50 cm) ; texture optimale moyenne ou organique, absolue lourde, moyenne ou légère ; salinité faible (<4 dS/m) ; drainage optimal bon, absolu médiocre, bon ou excessif ; températures létales -5 °C (repos) et -1 °C (début de croissance) ; cycle 100-270 jours. Notes : rendement moyen d'environ 2 t/ha. Base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Année de la fiche non précisée par la page. Fiche lue en décembre 2026."
+  },
+  {
+    "id": "ICRAF_AGROFORESTDB_COFFEA_ARABICA",
+    "title": "Coffea arabica (arabica coffee) — Agroforestry Database 4.0",
+    "authors": [
+      "Orwa et al."
+    ],
+    "year": 2009,
+    "publisher": "World Agroforestry Centre (ICRAF), Agroforestry Database (éditeur déduit du domaine du fichier)",
+    "url": "https://apps.worldagroforestry.org/treedb/AFTPDFS/Coffea_arabica.PDF",
+    "geographical_scope": "International (tropiques)",
+    "notes": "Fiche espèce lue en partie (écologie, services). Valeurs relevées : altitude 1300-3000 m, température moyenne annuelle 15-25 °C, pluviométrie annuelle moyenne 1500-2000 mm ; sol profond et friable sur terrain ondulé préféré ; sols de savane d'acidité modérée à neutre ou légèrement alcaline adaptés. Auteurs complets non relevés (le document mentionne 'Orwa et al. 2009')."
+  },
+  {
+    "id": "ANDRIATSITOHAINA_2024_AGROFORESTRY_MG",
+    "title": "Agroforestry in Madagascar: past, present, and future",
+    "authors": [
+      "R.N.N. Andriatsitohaina",
+      "P. Laby",
+      "J.C. Llopis",
+      "et al."
+    ],
+    "year": 2024,
+    "publisher": "Agroforestry Systems (Springer)",
+    "url": "https://doi.org/10.1007/s10457-024-00975-y",
+    "geographical_scope": "Madagascar (vanille, girofle, café, cacao, litchi, poivre)",
+    "notes": "Revue lue en entier (texte intégral open access). Utilisée pour : régions et systèmes de production (vanille SAVA, girofle Analanjirofo, café côte est, cacao Sambirano, litchi Toamasina/Mananjary, poivre associé au café et au cacao) ; histoire (rouille orangée de l'arabica, remplacement par le robusta) ; contraintes (fusariose, cyclones, vieillissement des plantations). Aucun seuil agronomique chiffré. Liste d'auteurs partielle. DOI relevé sur la page de l'éditeur, non résolu via doi.org."
+  },
+  {
+    "id": "MARTIN_2021_VANILLA_SHADE_YIELD_MG",
+    "title": "Shade-tree rehabilitation in vanilla agroforests is yield neutral and may translate into landscape-scale canopy cover gains",
+    "authors": [
+      "D.A. Martin",
+      "A. Wurz",
+      "K. Osen",
+      "I. Grass",
+      "D. Hölscher",
+      "T. Rabemanantsoa",
+      "T. Tscharntke",
+      "H. Kreft"
+    ],
+    "year": 2021,
+    "publisher": "Ecosystems, 24(5), 1253-1267",
+    "url": "https://doi.org/10.1007/s10021-020-00586-5",
+    "geographical_scope": "Nord-est de Madagascar (SAVA)",
+    "notes": "Titre, auteurs et DOI relevés dans la liste de références d'Andriatsitohaina et al. (2024) ; page de l'éditeur consultée en extrait (introduction : vanille produite surtout en agroforêts extensives sans engrais ni pesticides). Conclusion sur le rendement neutre vis-à-vis de l'ombrage rapportée dans le titre et par Andriatsitohaina et al. (2024). Article non lu en entier. DOI non résolu via doi.org."
   }
 ]

@@ -1,4 +1,4 @@
-
+import math
 from time import monotonic
 from typing import Any
 
@@ -95,14 +95,29 @@ class IsdaSoilService:
                 "Réponse JSON invalide lors de l'authentification."
             ) from exc
 
+        if not isinstance(payload, dict):
+            raise IsdaSoilAuthenticationError(
+                "La réponse d'authentification iSDAsoil est invalide."
+            )
+
         token = payload.get("access_token")
 
-        if not token:
+        if not isinstance(token, str) or not token.strip():
             raise IsdaSoilAuthenticationError(
                 "Le serveur n'a pas retourné de jeton JWT."
             )
 
-        expires_in = float(payload.get("expires_in", 3600))
+        try:
+            expires_in = float(payload.get("expires_in", 3600))
+        except (OverflowError, TypeError, ValueError) as exc:
+            raise IsdaSoilAuthenticationError(
+                "La durée de validité du jeton iSDAsoil est invalide."
+            ) from exc
+
+        if not math.isfinite(expires_in) or expires_in <= 0:
+            raise IsdaSoilAuthenticationError(
+                "La durée de validité du jeton iSDAsoil est invalide."
+            )
 
         # Renouvellement anticipé pour éviter l'expiration
         # pendant une requête.
@@ -148,9 +163,14 @@ class IsdaSoilService:
                     },
                 )
 
-                if response.status_code == 401 and attempt == 0:
-                    self._token = None
-                    continue
+                if response.status_code == 401:
+                    if attempt == 0:
+                        self._token = None
+                        continue
+
+                    raise IsdaSoilAuthenticationError(
+                        "Échec de l'authentification après renouvellement du jeton."
+                    )
 
                 response.raise_for_status()
 
@@ -177,6 +197,11 @@ class IsdaSoilService:
                 raise IsdaSoilError(
                     "Réponse JSON invalide de iSDAsoil."
                 ) from exc
+
+            if not isinstance(payload, dict):
+                raise IsdaSoilError(
+                    "Structure inattendue dans la réponse iSDAsoil."
+                )
 
             properties = payload.get("property")
 

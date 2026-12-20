@@ -1,0 +1,545 @@
+{
+  "id": "groundnut",
+  "name": "Arachide",
+  "scientific_name": "Arachis hypogaea",
+  "family": "Fabaceae",
+  "category": "legume",
+  "profile_version": "1.0",
+  "status": "draft",
+  "production_systems": [
+    {
+      "id": "groundnut_rainfed",
+      "name": "Arachide pluviale",
+      "description": "Arachide cultivée en pluvial en plein champ. Un seul système est défini : les sources consultées ne documentent pas de seuils distincts par système. Aucune référence agronomique malgache spécifique à l'arachide n'a pu être vérifiée dans cette passe : le profil repose sur EcoCrop et la fiche FAO (régions tropicales).",
+      "geographical_validity": [
+        "Madagascar"
+      ],
+      "requirements": {
+        "soil": {
+          "numeric": [
+            {
+              "variable": "soil_ph",
+              "unit": "pH",
+              "preferred": {
+                "minimum": 5.5,
+                "maximum": 6.5,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": null,
+              "marginal": [
+                {
+                  "minimum": 4.5,
+                  "maximum": 5.5,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 6.5,
+                  "maximum": 8.5,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 4.5,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 8.5,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.",
+              "measurement_basis": "pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ECOCROP_GROUNDNUT_2199",
+                "FAO_CROP_GROUNDNUT_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop : pH optimal 5,5-6,5 ; limites absolues 4,5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique qu'à pH inférieur à 6 un chaulage peut être nécessaire pour éviter les toxicités aluminique et manganique. Référence internationale ; aucune donnée malgache vérifiée. À valider localement."
+            },
+            {
+              "variable": "effective_soil_depth",
+              "unit": "cm",
+              "preferred": {
+                "minimum": 50.0,
+                "maximum": null,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": {
+                "minimum": null,
+                "maximum": 50.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "measurement_method": "Observation d'un profil pédologique ou mesure de terrain permettant d'identifier la profondeur réellement exploitable par les racines",
+              "measurement_basis": "Épaisseur de sol pénétrable par les racines avant rencontre d'une limitation physique ou chimique importante. Ne correspond pas automatiquement à la profondeur jusqu'à la roche mère.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_GROUNDNUT_2199"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm ; inapte < 50 cm (EcoCrop : profondeurs optimale et absolue toutes deux 'moyenne', 50-150 cm, donc les sols plus minces sont hors plage). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. FAO : le système racinaire se concentre dans les 50-60 premiers cm. La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
+            },
+            {
+              "variable": "electrical_conductivity_saturation_extract",
+              "unit": "dS/m",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Mesure de la conductivité électrique de l'extrait de pâte saturée du sol (ECe), à 25 °C.",
+              "measurement_basis": "Conductivité électrique de l'extrait de pâte saturée. Ne pas confondre avec la conductivité de l'eau d'irrigation.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_GROUNDNUT_2199"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop classe la salinité en niveaux qualitatifs (optimal : faible, < 4 dS/m ; absolu : faible, < 4 dS/m) sans préciser la méthode de mesure (ECe, extrait 1:5 ou autre). Faute de méthode vérifiable, aucun seuil S1-S2-S3-N n'est retenu. iSDAsoil ne fournit pas cette propriété."
+            },
+            {
+              "variable": "organic_carbon",
+              "unit": "g/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation du carbone organique du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
+              "measurement_basis": "Carbone organique du sol (SOC), distinct de la matière organique totale. Conserver la valeur originale en g/kg. Ne pas appliquer automatiquement un facteur de conversion SOC vers matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Descriptif. Aucun seuil de carbone organique pour l'arachide dans les sources consultées. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_phosphorus",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du phosphore extractible par extraction Mehlich-3.",
+              "measurement_basis": "Phosphore extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le phosphore total ni directement toute la quantité disponible pour la culture. La capacité de rétention et de fixation du phosphore doit aussi être considérée.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucune source malgache vérifiée. Aucun seuil Mehlich-3 documenté. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_calcium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du calcium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Calcium extractible estimé par modélisation. Cette mesure ne représente pas le calcium total du sol ni directement toute la quantité disponible pour la plante. Elle ne doit pas être confondue avec une mesure directe du calcium échangeable.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_CROP_GROUNDNUT_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La fiche FAO indique un besoin de 300 à 600 kg/ha de calcium dans la couche superficielle au début de la formation des gousses. Il s'agit d'une dose, pas d'un seuil de calcium extractible (ppm) : non transposable. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_sulphur",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du soufre extractible par extraction Mehlich-3.",
+              "measurement_basis": "Soufre extractible estimé par Mehlich-3. Cette mesure ne doit pas être assimilée automatiquement au sulfate présent dans la solution du sol, au soufre total ou à la quantité effectivement absorbée par la plante.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucune source vérifiée ne fournit de seuil de soufre pour l'arachide applicable à Mehlich-3. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_aluminium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil de l'aluminium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Aluminium extractible Mehlich-3 estimé par modélisation. Cette mesure ne doit pas être confondue avec l'aluminium échangeable, la saturation en aluminium, l'aluminium extractible à l'oxalate ou la concentration d'aluminium dans la solution du sol : ces grandeurs correspondent à des fractions et méthodes analytiques différentes.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_CROP_GROUNDNUT_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La fiche FAO signale un risque de toxicité aluminique et manganique à pH inférieur à 6 sans chaulage. Pas de seuil d'aluminium Mehlich-3. Aucun seuil retenu."
+            },
+            {
+              "variable": "bulk_density",
+              "unit": "g/cm3",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; mesure directe possible par méthode au cylindre.",
+              "measurement_basis": "Masse sèche du sol rapportée au volume total de l'échantillon. Interprétation selon la texture et la matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_CROP_GROUNDNUT_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La fiche FAO indique que la couche superficielle doit être meuble pour permettre la pénétration des gynophores. Pas de valeur de densité. Aucun seuil retenu."
+            },
+            {
+              "variable": "stone_content",
+              "unit": "%",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; observation de terrain ou analyse granulométrique possible.",
+              "measurement_basis": "Proportion d'éléments grossiers dans le sol. À distinguer de la fraction sableuse.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif. Aucun seuil retenu."
+            }
+          ],
+          "categorical": [
+            {
+              "variable": "texture_class",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Classification texturale USDA fournie par iSDAsoil",
+              "measurement_basis": "Classe texturale estimée à partir de la distribution granulométrique. iSDAsoil fournit une classe distincte à 0-20 cm et 20-50 cm : chaque profondeur doit être évaluée séparément.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ECOCROP_GROUNDNUT_2199",
+                "ISDA_TEXTURE_CLASS_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop : texture optimale 'moyenne' ; absolue lourde, moyenne, légère ou organique. La FAO exige une couche superficielle meuble ; l'excès d'eau dans les sols lourds peut arracher les gousses à la récolte. Aucune table de correspondance vérifiée avec les classes USDA : aucune valeur USDA classée. À valider."
+            },
+            {
+              "variable": "soil_drainage_class",
+              "preferred_values": [
+                "well_drained"
+              ],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [
+                "poorly_drained",
+                "excessively_drained"
+              ],
+              "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+              "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_GROUNDNUT_2199"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop : drainage optimal 'bon' ; absolu 'bon' uniquement. La FAO signale que l'excès d'eau du sol est nuisible. Correspondance retenue : well_drained = préféré ; poorly_drained et excessively_drained = inaptes, déduits de leur absence dans EcoCrop (interprétation ; le classement de l'excessively_drained est discutable pour des sols sableux couramment cultivés en arachide). Classes intermédiaires non classées. À valider localement."
+            }
+          ]
+        },
+        "water": {
+          "numeric": [],
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_GROUNDNUT_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue. La fiche FAO indique qu'une culture pluviale demande environ 500 à 700 mm de pluie fiable sur l'ensemble du cycle (valeur à confirmer pour Madagascar)."
+            },
+            {
+              "variable": "dry_spell_exposure",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_GROUNDNUT_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue. La floraison est la phase la plus sensible au déficit hydrique, suivie de la formation du rendement (FAO)."
+            },
+            {
+              "variable": "flooding_risk",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_GROUNDNUT_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Risque d'engorgement ou d'inondation de la parcelle pendant le cycle : faible, modéré, élevé ou inconnu. La FAO indique que l'excès d'eau du sol est nuisible (manque d'oxygène et activité fixatrice d'azote réduite)."
+            }
+          ]
+        },
+        "climate": {
+          "numeric": [
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": {
+                "minimum": 22.0,
+                "maximum": 32.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": null,
+              "marginal": [
+                {
+                  "minimum": 10.0,
+                  "maximum": 22.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 32.0,
+                  "maximum": 45.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 10.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 45.0,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_GROUNDNUT_2199"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop : optimal 22-32 °C ; limites absolues 10-45 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les limites absolues (jusqu'à 45 °C) sont très permissives. Aucune donnée de température de la fiche FAO n'a été lue : pas de croisement possible. À valider localement.",
+              "temporal_basis": "campaign"
+            },
+            {
+              "variable": "annual_rainfall",
+              "unit": "mm",
+              "preferred": {
+                "minimum": 600.0,
+                "maximum": 1500.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": null,
+              "marginal": [
+                {
+                  "minimum": 400.0,
+                  "maximum": 600.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 1500.0,
+                  "maximum": 4000.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 400.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 4000.0,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur 12 mois (cumul annuel).",
+              "measurement_basis": "Cumul annuel de précipitations, distinct du cumul sur la campagne agricole. Pour une culture pluviale, la répartition saisonnière compte autant que le cumul annuel.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_GROUNDNUT_2199",
+                "FAO_CROP_GROUNDNUT_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop : optimal 600-1500 mm ; limites absolues 400-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique environ 500-700 mm de pluie fiable sur le cycle en culture pluviale, cohérent avec la borne basse optimale EcoCrop. La limite absolue haute de 4000 mm est très permissive et à interpréter avec prudence. À valider localement.",
+              "temporal_basis": "annual_total"
+            },
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "depth_cm": null,
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. La FAO donne environ 500-700 mm de pluie fiable sur le cycle pour une culture pluviale, sans classes S1-S2-S3-N : aucun seuil retenu, à valider pour Madagascar.",
+              "temporal_basis": "growing_season"
+            }
+          ],
+          "categorical": []
+        },
+        "terrain": {
+          "numeric": [
+            {
+              "variable": "altitude",
+              "unit": "m",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": {
+                "minimum": 1650.0,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "measurement_method": "Altitude issue du modèle numérique de terrain utilisé par VOLIKO (source à préciser).",
+              "measurement_basis": "Altitude de la parcelle en mètres au-dessus du niveau de la mer.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_GROUNDNUT_2199"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (1650 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 1650 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite pertinente pour certaines Hautes Terres cultivées au-dessus de 1650 m. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
+            },
+            {
+              "variable": "slope_angle",
+              "unit": "degrees",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation géospatiale de la pente",
+              "measurement_basis": "Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle. Ne pas confondre degrés et pourcentage.",
+              "depth_cm": null,
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil de pente vérifié pour l'arachide dans les sources consultées. Aucun seuil retenu."
+            }
+          ],
+          "categorical": []
+        }
+      }
+    }
+  ],
+  "constraints": [
+    "Phase de floraison la plus sensible au déficit hydrique ; l'excès d'eau du sol est nuisible (fiche FAO de l'arachide).",
+    "Besoin de calcium dans la couche superficielle au début de la formation des gousses ; sous pH 6, risque de toxicités Al/Mn sans chaulage (fiche FAO).",
+    "Couche superficielle meuble nécessaire à la pénétration des gynophores (fiche FAO).",
+    "Aucune référence malgache spécifique vérifiée : seuils internationaux uniquement."
+  ],
+  "recommendations": [
+    "Culture pluviale : viser une pluie fiable d'environ 500 à 700 mm sur le cycle (fiche FAO) ; à valider pour Madagascar.",
+    "Sous pH 6, envisager un chaulage pour limiter les toxicités Al/Mn (fiche FAO) ; à valider localement.",
+    "Légumineuse fixatrice d'azote : éviter les parcelles à excès d'eau, qui limite la fixation (fiche FAO)."
+  ],
+  "reference_ids": [
+    "ECOCROP_GROUNDNUT_2199",
+    "FAO_CROP_GROUNDNUT_001",
+    "ISDA_API_001",
+    "ISDA_FAQ_001",
+    "ISDA_TEXTURE_CLASS_001"
+  ]
+}

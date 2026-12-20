@@ -1,0 +1,900 @@
+{
+  "id": "rice",
+  "name": "Riz",
+  "scientific_name": "Oryza sativa",
+  "family": "Poaceae",
+  "category": "cereal",
+  "profile_version": "1.0",
+  "status": "draft",
+  "production_systems": [
+    {
+      "id": "rice_irrigated_lowland",
+      "name": "Riz irrigué de bas-fond",
+      "description": "Culture du riz dans une parcelle de bas-fond disposant d'un système d'irrigation permettant de contrôler l'approvisionnement en eau.",
+      "geographical_validity": [
+        "Madagascar"
+      ],
+      "requirements": {
+        "soil": {
+          "numeric": [
+            {
+              "variable": "effective_soil_depth",
+              "unit": "cm",
+              "preferred": {
+                "minimum": 80.0,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "acceptable": {
+                "minimum": 60.0,
+                "maximum": 80.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "marginal": {
+                "minimum": 40.0,
+                "maximum": 60.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "unsuitable": {
+                "minimum": 0.0,
+                "maximum": 40.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "measurement_method": "Observation d'un profil pédologique ou mesure de terrain permettant d'identifier la profondeur réellement exploitable par les racines",
+              "measurement_basis": "Épaisseur de sol pénétrable par les racines avant rencontre d'une limitation physique ou chimique importante. Ne correspond pas automatiquement à la profondeur jusqu'à la roche mère.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5",
+                "FAO_SOIL_EFFECTIVE_DEPTH_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes issues du tableau 6 de la FAO pour le bunded rice : S1 >80 cm ; S2 60-80 cm ; S3 40-60 cm ; N <40 cm. Convention de limites retenue pour éviter les chevauchements : 60 et 80 cm appartiennent à S2. Seuils internationaux à adapter et valider pour Madagascar. La profondeur bedrock_depth d'iSDAsoil peut fournir un indice complémentaire, mais ne mesure pas directement la profondeur effective."
+            },
+            {
+              "variable": "electrical_conductivity_saturation_extract",
+              "unit": "dS/m",
+              "preferred": {
+                "minimum": 0.0,
+                "maximum": 3.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "acceptable": {
+                "minimum": 3.0,
+                "maximum": 5.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "marginal": {
+                "minimum": 5.0,
+                "maximum": 7.0,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "unsuitable": {
+                "minimum": 7.0,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "measurement_method": "Mesure de la conductivité électrique de l'extrait de pâte saturée du sol (ECe), à 25 °C.",
+              "measurement_basis": "Conductivité électrique de l'extrait de pâte saturée. Ne pas confondre avec la conductivité de l'eau d'irrigation ou celle de l'eau de submersion.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Seuils issus de l'exemple FAO de classification des terres pour le riz irrigué en parcelle aménagée. Référence internationale indicative à valider dans les conditions malgaches. iSDAsoil ne fournit pas directement cette mesure dans les propriétés actuellement exploitées par VOLIKO."
+            },
+            {
+              "variable": "flooded_soil_ph",
+              "unit": "pH",
+              "preferred": {
+                "minimum": 6.0,
+                "maximum": 7.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": [
+                {
+                  "minimum": 5.0,
+                  "maximum": 6.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 7.0,
+                  "maximum": 8.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "marginal": [
+                {
+                  "minimum": 4.5,
+                  "maximum": 5.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 8.0,
+                  "maximum": 8.5,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 4.5,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 8.5,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Mesure directe du pH du sol en conditions de submersion, avec un pH-mètre étalonné et un protocole documenté.",
+              "measurement_basis": "pH du sol inondé. Cette mesure est distincte du pH du sol séché ou du pH estimé par iSDAsoil. La durée de submersion et les conditions de mesure doivent être consignées.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5",
+                "FAO_PADDY_SOIL_SURVEY_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes issues du tableau FAO d'exemple pour le riz irrigué en parcelle aménagée. Les limites sont réparties sans chevauchement pour permettre une classification informatique déterministe. Ces seuils sont indicatifs et doivent être validés dans les conditions malgaches. Le pH iSDAsoil ne doit jamais être utilisé comme substitut direct au pH mesuré sous submersion."
+            },
+            {
+              "variable": "organic_carbon",
+              "unit": "g/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation du carbone organique du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
+              "measurement_basis": "Carbone organique du sol (SOC), distinct de la matière organique totale. Conserver la valeur originale en g/kg. Ne pas appliquer automatiquement un facteur de conversion SOC vers matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_PADDY_SOIL_SURVEY_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Propriété utile à la caractérisation du sol et à l'interprétation de certaines propriétés physiques et chimiques. La FAO indique que la matière organique est rarement un critère direct de prédiction du rendement des cultures irriguées. Aucun seuil S1-S2-S3-N n'est retenu à ce stade pour le riz dans les conditions malgaches. La valeur SOC ne doit pas être confondue avec la matière organique totale."
+            },
+            {
+              "variable": "total_nitrogen",
+              "unit": "g/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation de l'azote total du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
+              "measurement_basis": "Azote total du sol, comprenant notamment les formes organiques et minérales. Cette propriété ne représente pas directement l'azote disponible pour les racines. Ne pas la confondre avec NH4-N ou NO3-N.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_WETLAND_RICE_NITROGEN_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La quantité totale d'azote ne suffit pas à prédire la fourniture d'azote au riz en conditions inondées. La minéralisation, le régime hydrique, les conditions d'oxydoréduction et les pertes par dénitrification influencent la disponibilité. Aucun seuil S1-S2-S3-N n'est retenu à ce stade. Les formes NH4-N et NO3-N doivent être évaluées séparément lorsqu'elles sont mesurées."
+            },
+            {
+              "variable": "extractable_phosphorus",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du phosphore extractible par extraction Mehlich-3.",
+              "measurement_basis": "Phosphore extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le phosphore total ni directement toute la quantité disponible pour le riz en conditions submergées. La capacité de rétention et de fixation du phosphore doit aussi être considérée.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_P_RETENTION_2021"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La méthode d'extraction iSDAsoil est Mehlich-3. Aucun seuil S1/S2/S3/N n'est défini à ce stade. La rétention et la fixation du phosphore, notamment par les oxydes d'aluminium et de fer, influencent la réponse du riz à la fertilisation. Ne pas interpréter isolément la concentration extractible."
+            },
+            {
+              "variable": "extractable_potassium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du potassium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Potassium extractible par Mehlich-3, estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le potassium total du sol ni directement toute la quantité de potassium disponible pour la plante. Les résultats doivent être interprétés avec les autres propriétés du sol et le système de culture.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_NUTRIENT_SURVEY_2012",
+                "MADAGASCAR_LOWLAND_RICE_K_2010"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini à ce stade. L'enquête malgache de Rabeharisoa et al. (2012) indique que les carences en potassium étaient moins fréquentes que celles en phosphore dans les parcelles étudiées. Cela ne garantit pas une disponibilité suffisante dans chaque parcelle. Les seuils établis pour le potassium échangeable ou d'autres méthodes d'extraction ne doivent pas être transposés directement aux valeurs Mehlich-3."
+            },
+            {
+              "variable": "extractable_calcium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du calcium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Calcium extractible estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le calcium total du sol ni directement toute la quantité disponible pour la plante. Elle ne doit pas être confondue avec une mesure directe du calcium échangeable.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_MAGNESIUM_IRON_2023"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini. L'interprétation doit tenir compte du pH, de l'acidité du sol, de la capacité d'échange cationique et de l'équilibre avec les autres cations. Les données disponibles ne suffisent pas à établir des seuils spécifiques au riz irrigué malgache."
+            },
+            {
+              "variable": "extractable_magnesium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du magnésium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Magnésium extractible estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le magnésium total du sol ni directement toute la quantité disponible pour la plante. Elle ne doit pas être confondue avec une mesure directe du magnésium échangeable.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_MAGNESIUM_IRON_2023"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini. L'interprétation doit tenir compte du pH, de l'acidité, de la capacité d'échange cationique et de l'équilibre Ca-Mg-K. L'étude de Rajonandraina et al. (2023), conduite à Sambaina, montre que l'apport de magnésium peut réduire les symptômes de toxicité ferreuse chez le riz. Elle ne définit toutefois pas de seuil de magnésium extractible dans le sol."
+            },
+            {
+              "variable": "extractable_aluminium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil de l'aluminium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Aluminium extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne doit pas être confondue avec l'aluminium échangeable, l'aluminium extractible à l'oxalate ou la concentration d'aluminium dans la solution du sol. Ces formes correspondent à des fractions et méthodes analytiques différentes.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_P_RETENTION_2021",
+                "MADAGASCAR_UPLAND_RICE_AL_TOXICITY_2020"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini pour l'aluminium extractible Mehlich-3. Les recherches malgaches montrent que l'aluminium échangeable ou extractible à l'oxalate peut contribuer à la toxicité aluminique et à la fixation du phosphore dans certains sols acides. Ces résultats ne permettent pas de transposer directement des seuils à l'aluminium Mehlich-3. Interpréter avec le pH, le système de culture et les conditions d'inondation."
+            },
+            {
+              "variable": "extractable_iron",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du fer extractible par extraction Mehlich-3.",
+              "measurement_basis": "Fer extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le fer total du sol, le fer ferreux soluble Fe2+ dans la solution du sol, ni directement la quantité absorbée par le riz. Elle ne permet pas, seule, de diagnostiquer une toxicité ferreuse.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_RICE_MAGNESIUM_IRON_2023",
+                "MADAGASCAR_RICE_IRON_TOXICITY_2023"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil S1/S2/S3/N n'est défini pour le fer extractible Mehlich-3. La toxicité ferreuse du riz est principalement associée à l'accumulation de fer soluble, notamment Fe2+, dans les conditions réductrices des sols inondés. L'interprétation doit considérer la durée d'inondation, le drainage, le contexte pédologique, l'équilibre nutritionnel et les symptômes végétaux. Les études de Sambaina montrent que des rizières irriguées malgaches peuvent être affectées. Ne pas confondre fer extractible, fer total et fer soluble."
+            },
+            {
+              "variable": "extractable_zinc",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du zinc extractible par extraction Mehlich-3.",
+              "measurement_basis": "Zinc extractible estimé par Mehlich-3. Cette valeur ne représente ni le zinc total du sol, ni directement la quantité absorbable par le riz. L'interprétation doit tenir compte du pH, des conditions d'oxydoréduction, de la disponibilité du phosphore et du système cultural.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Les travaux malgaches signalent des teneurs faibles en micronutriments dans certains Ferralsols. Toutefois, les données disponibles ne permettent pas de définir des classes S1, S2, S3 et N pour le zinc Mehlich-3 du riz irrigué de bas-fond. Ne pas confondre zinc du grain, zinc du tissu végétal et zinc extractible du sol."
+            },
+            {
+              "variable": "extractable_sulphur",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du soufre extractible par extraction Mehlich-3.",
+              "measurement_basis": "Soufre extractible estimé par Mehlich-3. Cette mesure ne doit pas être assimilée automatiquement au sulfate présent dans la solution du sol, au soufre total ou à la quantité effectivement absorbée par le riz.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021",
+                "MADAGASCAR_RICE_SULPHUR_PAPRIZ_2013"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Des travaux malgaches indiquent que le soufre peut constituer une limitation dans certains contextes rizicoles. Les résultats disponibles ne permettent pas de fixer des seuils Mehlich-3 applicables à tous les bas-fonds irrigués. L'interprétation doit tenir compte de la matière organique, du régime hydrique et des apports fertilisants."
+            },
+            {
+              "variable": "effective_cation_exchange_capacity",
+              "unit": "cmol(+)/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil de la capacité d'échange cationique effective par méthode Mehlich-3.",
+              "measurement_basis": "Capacité d'échange cationique effective estimée. Elle renseigne sur la capacité du sol à retenir et échanger des cations. Elle ne correspond pas à une mesure directe des quantités de N, P, K, Ca ou Mg disponibles pour la culture.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La CEC doit être interprétée en relation avec la texture, la matière organique, le pH et les cations échangeables. Une CEC faible peut limiter la rétention de certains éléments nutritifs, mais ne constitue pas à elle seule un diagnostic de carence ni un critère suffisant d'inaptitude."
+            },
+            {
+              "variable": "bulk_density",
+              "unit": "g/cm3",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; mesure directe possible par méthode au cylindre.",
+              "measurement_basis": "Masse sèche du sol rapportée au volume total de l'échantillon. Interprétation selon la texture et la matière organique.",
+              "depth_cm": {
+                "minimum": 0,
+                "maximum": 20
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif de l'état physique du sol. Aucun seuil de classement n'est appliqué dans le MVP."
+            },
+            {
+              "variable": "stone_content",
+              "unit": "%",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; observation de terrain ou analyse granulométrique possible.",
+              "measurement_basis": "Proportion d'éléments grossiers dans le sol. À distinguer de la fraction sableuse.",
+              "depth_cm": {
+                "minimum": 0,
+                "maximum": 20
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif pouvant influencer le volume de terre fine exploitable. Aucun seuil de classement n'est appliqué dans le MVP."
+            }
+          ],
+          "categorical": [
+            {
+              "variable": "texture_class",
+              "preferred_values": [
+                "Clay",
+                "Silty Clay",
+                "Silty Clay Loam",
+                "Loam"
+              ],
+              "acceptable_values": [
+                "Sandy Clay",
+                "Sandy Clay Loam",
+                "Silt Loam",
+                "Silt"
+              ],
+              "marginal_values": [
+                "Sandy Loam"
+              ],
+              "unsuitable_values": [
+                "Sand",
+                "Loamy Sand"
+              ],
+              "measurement_method": "Classification texturale USDA fournie par iSDAsoil",
+              "measurement_basis": "Classe texturale estimée à partir de la distribution granulométrique. Correspondance des classes USDA avec les classes FAO du tableau 6 relatif au riz aménagé.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5",
+                "ISDA_TEXTURE_CLASS_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes issues de l'exemple FAO international pour le bunded rice. Elles ne constituent pas encore des seuils validés pour toutes les régions et variétés de Madagascar. iSDAsoil fournit également une classe distincte à 20-50 cm : cette seconde profondeur devra être évaluée séparément. La texture seule ne permet pas de conclure sur la perméabilité réelle, l'infiltration ou la capacité de maintenir une lame d'eau."
+            },
+            {
+              "variable": "soil_drainage_class",
+              "preferred_values": [
+                "poorly_drained"
+              ],
+              "acceptable_values": [
+                "imperfectly_drained"
+              ],
+              "marginal_values": [
+                "moderately_well_drained"
+              ],
+              "unsuitable_values": [
+                "excessively_drained"
+              ],
+              "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+              "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5",
+                "FAO_DRAINAGE_CLASSES_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classement indicatif issu de l'exemple FAO pour le riz en parcelle aménagée et inondée : mal drainé = S1 ; imparfaitement drainé = S2 ; modérément bien drainé = S3 ; excessivement drainé = N. Ce classement ne doit pas être généralisé aux autres systèmes rizicoles ni aux autres cultures. Les sols très mal drainés nécessitent une évaluation spécifique : ils ne sont pas automatiquement assimilés à la classe mal drainée de ce tableau. iSDAsoil ne fournit pas directement cette classe ; une observation de terrain est nécessaire."
+            }
+          ]
+        },
+        "water": {
+          "numeric": [],
+          "categorical": [
+            {
+              "variable": "irrigation_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité réelle de l'eau pendant la campagne. Valeurs à collecter : disponible toute la saison, disponible une partie de la saison, indisponible, inconnue. Information indispensable pour évaluer un système irrigué."
+            },
+            {
+              "variable": "irrigation_water_source",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Origine de l'eau : canal, barrage, rivière, source, réservoir, eau souterraine, autre ou inconnue."
+            },
+            {
+              "variable": "irrigation_water_control",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Capacité de maîtrise de l'approvisionnement et de la distribution : maîtrisée, partiellement maîtrisée, non maîtrisée ou inconnue."
+            }
+          ]
+        },
+        "climate": {
+          "numeric": [
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "growing_season"
+            },
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "campaign"
+            }
+          ],
+          "categorical": []
+        },
+        "terrain": {
+          "numeric": [
+            {
+              "variable": "slope_angle",
+              "unit": "degrees",
+              "preferred": {
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "acceptable": {
+                "minimum": 1.0,
+                "maximum": 2.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "marginal": {
+                "minimum": 2.0,
+                "maximum": 6.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "unsuitable": {
+                "minimum": 6.0,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "measurement_method": "Estimation géospatiale de la pente",
+              "measurement_basis": "Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_LAND_EVAL_STEP5"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Seuils issus de l'exemple FAO de classification des terres pour le riz aménagé (bunded rice). Référence internationale à adapter et valider pour les conditions de Madagascar. Ne pas confondre degrés et pourcentage. L'évaluation d'une parcelle doit tenir compte de la variabilité spatiale si son polygone est disponible."
+            }
+          ],
+          "categorical": []
+        }
+      }
+    },
+    {
+      "id": "rice_rainfed_lowland",
+      "name": "Riz pluvial de bas-fond",
+      "description": "Culture du riz en bas-fond dépendant principalement des précipitations et des conditions hydriques naturelles de la parcelle.",
+      "geographical_validity": [
+        "Madagascar"
+      ],
+      "requirements": {
+        "soil": {
+          "numeric": [],
+          "categorical": []
+        },
+        "water": {
+          "numeric": [],
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité saisonnière de l'eau : suffisante, variable, insuffisante ou inconnue. À documenter selon la campagne."
+            },
+            {
+              "variable": "flooding_risk",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition de la parcelle aux inondations : faible, modérée, élevée ou inconnue. Information contextuelle à confirmer."
+            }
+          ]
+        },
+        "climate": {
+          "numeric": [
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "growing_season"
+            },
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "campaign"
+            }
+          ],
+          "categorical": []
+        },
+        "terrain": {
+          "numeric": [],
+          "categorical": []
+        }
+      }
+    },
+    {
+      "id": "rice_rainfed_upland",
+      "name": "Riz pluvial de hauteur (tanety)",
+      "description": "Culture du riz sur des terres non inondées, dépendant principalement des précipitations et de la capacité du sol à retenir l'eau.",
+      "geographical_validity": [
+        "Madagascar"
+      ],
+      "requirements": {
+        "soil": {
+          "numeric": [],
+          "categorical": []
+        },
+        "water": {
+          "numeric": [],
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité saisonnière de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue."
+            },
+            {
+              "variable": "dry_spell_exposure",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue."
+            }
+          ]
+        },
+        "climate": {
+          "numeric": [
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "growing_season"
+            },
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "campaign"
+            }
+          ],
+          "categorical": []
+        },
+        "terrain": {
+          "numeric": [],
+          "categorical": []
+        }
+      }
+    },
+    {
+      "id": "rice_tavy",
+      "name": "Riz de tavy",
+      "description": "Système rizicole traditionnel associé à la culture sur abattis-brûlis. Profil documentaire distinct pour caractériser les parcelles concernées et leurs contraintes environnementales. Ce système n'est pas une pratique à promouvoir par VOLIKO.",
+      "geographical_validity": [
+        "Madagascar"
+      ],
+      "requirements": {
+        "soil": {
+          "numeric": [],
+          "categorical": []
+        },
+        "water": {
+          "numeric": [],
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité saisonnière de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue."
+            },
+            {
+              "variable": "dry_spell_exposure",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue."
+            }
+          ]
+        },
+        "climate": {
+          "numeric": [
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "growing_season"
+            },
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Température moyenne pendant la campagne. Les seuils de classement restent à valider selon le système de culture.",
+              "temporal_basis": "campaign"
+            }
+          ],
+          "categorical": []
+        },
+        "terrain": {
+          "numeric": [],
+          "categorical": []
+        }
+      },
+      "recommendation_eligible": false
+    }
+  ],
+  "constraints": [],
+  "recommendations": [],
+  "reference_ids": [
+    "FAO_RICE_ECOLOGY_001",
+    "DROGE_MADAGASCAR_RICE_2022",
+    "IRRI_RICE_ALMANAC_001",
+    "FAO_MADAGASCAR_RICE_001",
+    "FAO_LAND_EVAL_STEP5",
+    "FAO_SURFACE_IRRIGATION_SOIL_001",
+    "DGM_RICE_CALENDAR_MG_2025_2026",
+    "FAO_PADDY_SOIL_SURVEY_001",
+    "ISDA_TEXTURE_CLASS_001",
+    "FAO_SOIL_EFFECTIVE_DEPTH_001",
+    "FAO_DRAINAGE_CLASSES_001",
+    "FAO_WETLAND_RICE_NITROGEN_001",
+    "ISDA_API_001",
+    "ISDA_FAQ_001",
+    "MADAGASCAR_RICE_P_RETENTION_2021",
+    "MADAGASCAR_RICE_NUTRIENT_SURVEY_2012",
+    "MADAGASCAR_LOWLAND_RICE_K_2010",
+    "MADAGASCAR_RICE_MAGNESIUM_IRON_2023",
+    "MADAGASCAR_UPLAND_RICE_AL_TOXICITY_2020",
+    "MADAGASCAR_RICE_IRON_TOXICITY_2023",
+    "MADAGASCAR_UPLAND_RICE_FERRALSOL_NUTRIENTS_2021",
+    "MADAGASCAR_RICE_SULPHUR_PAPRIZ_2013"
+  ]
+}

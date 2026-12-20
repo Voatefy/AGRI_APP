@@ -1,0 +1,507 @@
+{
+  "id": "onion",
+  "name": "Oignon",
+  "scientific_name": "Allium cepa",
+  "family": "Amaryllidaceae",
+  "category": "vegetable",
+  "profile_version": "1.0",
+  "status": "draft",
+  "production_systems": [
+    {
+      "id": "onion_open_field",
+      "name": "Oignon de plein champ",
+      "description": "Oignon bulbe cultivé en plein champ, avec irrigation fréquente (cas courant en contre-saison) ou en saison des pluies. Un seul système est défini : les sources consultées ne documentent pas de seuils distincts par saison. Le choix de la variété selon la durée du jour est déterminant pour la formation du bulbe et n'est pas modélisé ici. Ce profil ne couvre pas l'oignon de semence ni la production de plants.",
+      "geographical_validity": [
+        "Madagascar"
+      ],
+      "requirements": {
+        "soil": {
+          "numeric": [
+            {
+              "variable": "soil_ph",
+              "unit": "pH",
+              "preferred": {
+                "minimum": 6.0,
+                "maximum": 7.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": null,
+              "marginal": [
+                {
+                  "minimum": 4.3,
+                  "maximum": 6.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 7.0,
+                  "maximum": 8.3,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 4.3,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 8.3,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+              "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ECOCROP_ONION_551",
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop : pH optimal 6-7 ; limites absolues 4,3-8,3. La fiche FAO indique le même optimum (6-7). Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite basse absolue de 4,3 est très permissive. À valider localement."
+            },
+            {
+              "variable": "effective_soil_depth",
+              "unit": "cm",
+              "preferred": {
+                "minimum": 50.0,
+                "maximum": null,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": null,
+              "marginal": {
+                "minimum": 20.0,
+                "maximum": 50.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "unsuitable": {
+                "minimum": null,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": false
+              },
+              "measurement_method": "Observation d'un profil pédologique ou mesure de terrain permettant d'identifier la profondeur réellement exploitable par les racines",
+              "measurement_basis": "Épaisseur de sol pénétrable par les racines avant rencontre d'une limitation physique ou chimique importante. Ne correspond pas automatiquement à la profondeur jusqu'à la roche mère.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_ONION_551"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm (EcoCrop : profondeur optimale 'moyenne', 50-150 cm) ; marginal 20 à < 50 cm (EcoCrop : profondeur absolue 'faible', 20-50 cm) ; inapte < 20 cm (non listé par EcoCrop). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. La fiche FAO indique un système racinaire superficiel concentré dans les 0,3 premiers mètres, avec 100 % de l'absorption d'eau dans les 0,3-0,5 premiers mètres, ce qui est cohérent avec une exigence modérée de profondeur. La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
+            },
+            {
+              "variable": "electrical_conductivity_saturation_extract",
+              "unit": "dS/m",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Mesure de la conductivité électrique de l'extrait de pâte saturée du sol (ECe), à 25 °C.",
+              "measurement_basis": "Conductivité électrique de l'extrait de pâte saturée. Ne pas confondre avec la conductivité de l'eau d'irrigation.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_ONION_551",
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop (salinité, méthode non précisée) : optimal : faible, < 4 dS/m ; absolu : non renseigné. La fiche FAO donne, pour l'ECe (conductivité de l'extrait de pâte saturée, en mmhos/cm = dS/m), la baisse de rendement suivante : 0 % à 1,2, 10 % à 1,8, 25 % à 2,8, 50 % à 4,3 et 100 % à 7,5. Ces points décrivent une réponse du rendement, pas des classes S1-S2-S3-N : la correspondance entre pertes de rendement et classes d'aptitude n'est définie par aucune source consultée. Aucun seuil n'est retenu ; décision de convention à prendre. iSDAsoil ne fournit pas cette propriété. La culture est qualifiée de sensible à la salinité par la FAO."
+            },
+            {
+              "variable": "organic_carbon",
+              "unit": "g/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation du carbone organique du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
+              "measurement_basis": "Carbone organique du sol (SOC), distinct de la matière organique totale. Conserver la valeur originale en g/kg. Ne pas appliquer automatiquement un facteur de conversion SOC vers matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Descriptif. Aucun seuil de carbone organique pour l'oignon dans les sources consultées. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_phosphorus",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du phosphore extractible par extraction Mehlich-3.",
+              "measurement_basis": "Phosphore extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le phosphore total ni directement toute la quantité disponible pour la culture. La capacité de rétention et de fixation du phosphore doit aussi être considérée.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La fiche FAO donne des besoins en fertilisation (kg/ha) qui ne sont pas des seuils de phosphore du sol et ne sont pas repris comme recommandations. Aucun seuil Mehlich-3 retenu."
+            },
+            {
+              "variable": "extractable_potassium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du potassium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Potassium extractible par Mehlich-3, estimé par modélisation. Cette mesure ne représente pas le potassium total du sol ni directement toute la quantité disponible pour la plante. Les seuils établis pour le potassium échangeable ou d'autres méthodes d'extraction ne doivent pas être transposés directement aux valeurs Mehlich-3.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Idem : doses de fertilisation FAO non transposables en seuil de potassium extractible. Aucun seuil retenu."
+            },
+            {
+              "variable": "bulk_density",
+              "unit": "g/cm3",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; mesure directe possible par méthode au cylindre.",
+              "measurement_basis": "Masse sèche du sol rapportée au volume total de l'échantillon. Interprétation selon la texture et la matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "La fiche FAO indique qu'un sol maintenu relativement humide réduit la croissance racinaire et favorise le grossissement du bulbe ; pas de densité. Aucun seuil retenu."
+            },
+            {
+              "variable": "stone_content",
+              "unit": "%",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; observation de terrain ou analyse granulométrique possible.",
+              "measurement_basis": "Proportion d'éléments grossiers dans le sol. À distinguer de la fraction sableuse.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif. Aucun seuil retenu."
+            }
+          ],
+          "categorical": [
+            {
+              "variable": "texture_class",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Classification texturale USDA fournie par iSDAsoil",
+              "measurement_basis": "Classe texturale estimée à partir de la distribution granulométrique. iSDAsoil fournit une classe distincte à 0-20 cm et 20-50 cm : chaque profondeur doit être évaluée séparément.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ECOCROP_ONION_551",
+                "FAO_CROP_ONION_001",
+                "ISDA_TEXTURE_CLASS_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop : texture optimale 'moyenne' ou organique ; absolue lourde, moyenne ou légère. FAO : sols de texture moyenne préférés. Aucune table de correspondance vérifiée avec les classes USDA : aucune valeur USDA classée. À valider."
+            },
+            {
+              "variable": "soil_drainage_class",
+              "preferred_values": [
+                "well_drained"
+              ],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [
+                "poorly_drained",
+                "excessively_drained"
+              ],
+              "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+              "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_ONION_551"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop : drainage optimal et absolu 'bon'. La FAO indique que la sur-irrigation favorise le mildiou et la pourriture blanche. Correspondance retenue : well_drained = préféré ; poorly_drained et excessively_drained = inaptes, déduits de leur absence dans EcoCrop (interprétation). Classes intermédiaires non classées. iSDAsoil ne fournit pas cette classe. À valider localement."
+            }
+          ]
+        },
+        "water": {
+          "numeric": [],
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue. La FAO indique un besoin en eau de 350 à 550 mm pour un rendement optimal (besoin de la culture, non un critère de site)."
+            },
+            {
+              "variable": "dry_spell_exposure",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue. L'oignon est sensible au déficit hydrique, surtout pendant le grossissement du bulbe et au repiquage ; il demande des irrigations fréquentes et légères (FAO)."
+            },
+            {
+              "variable": "flooding_risk",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Risque d'engorgement ou d'inondation de la parcelle pendant le cycle : faible, modéré, élevé ou inconnu. La FAO recommande des climats sans pluies excessives ; la sur-irrigation favorise des maladies fongiques."
+            },
+            {
+              "variable": "irrigation_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "CASEF_CLIMATE_HAUTES_TERRES_2020"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité de l'eau d'irrigation pendant le cycle (par exemple en contre-saison) : suffisante, limitée, insuffisante ou inconnue. CASEF (2020) signale que la baisse des ressources hydriques hivernales affecte les irrigations de contre-saison du maraîchage sur les Hautes Terres."
+            }
+          ]
+        },
+        "climate": {
+          "numeric": [
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": {
+                "minimum": 15.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": [
+                {
+                  "minimum": 12.0,
+                  "maximum": 15.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 20.0,
+                  "maximum": 25.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "marginal": [
+                {
+                  "minimum": 4.0,
+                  "maximum": 12.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 25.0,
+                  "maximum": 30.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 4.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 30.0,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_ONION_551",
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Deux sources. EcoCrop : optimal 12-25 °C ; limites absolues 4-30 °C. FAO : température moyenne journalière optimale 15-20 °C ; temps frais à l'implantation puis chaud et sec à la maturation ; la floraison est déclenchée sous 14-16 °C. Règle R2 : préféré = intersection des optima (15-20) ; acceptable = 12 à < 15 et > 20 à 25 ; marginal = 4 à < 12 et > 25 à 30 ; inapte < 4 et > 30. Construction de l'auteur à valider localement. La température seule ne suffit pas : la formation du bulbe dépend de la durée du jour (seuil critique de 11 à 16 h selon la variété), et une variété de jours longs sous tropiques ne forme pas de bulbe (FAO).",
+              "temporal_basis": "campaign"
+            },
+            {
+              "variable": "annual_rainfall",
+              "unit": "mm/year",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur 12 mois (cumul annuel).",
+              "measurement_basis": "Cumul annuel de précipitations, distinct du cumul sur la campagne agricole. Pour une culture pluviale, la répartition saisonnière compte autant que le cumul annuel.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_ONION_551",
+                "FAO_CROP_ONION_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop indique une pluviométrie annuelle optimale de 350-600 mm (absolue 300-2800 mm), valeurs très proches du besoin en eau FAO (350-550 mm) : le chiffre EcoCrop semble refléter un besoin de culture plutôt qu'un cumul annuel de site. La culture est le plus souvent conduite avec irrigation fréquente, de sorte que la pluviométrie annuelle n'est pas le critère limitant. Aucun seuil retenu ; à valider.",
+              "temporal_basis": "annual_climatology"
+            },
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "depth_cm": null,
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Aucun seuil saisonnier vérifié ; la FAO recommande l'absence de pluies excessives, surtout pendant la maturation.",
+              "temporal_basis": "growing_season"
+            }
+          ],
+          "categorical": []
+        },
+        "terrain": {
+          "numeric": [
+            {
+              "variable": "altitude",
+              "unit": "m",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": {
+                "minimum": 3000.0,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "measurement_method": "Altitude issue du modèle numérique de terrain utilisé par VOLIKO (source à préciser).",
+              "measurement_basis": "Altitude de la parcelle en mètres au-dessus du niveau de la mer.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_ONION_551"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (3000 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 3000 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite sans effet pratique à Madagascar. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
+            },
+            {
+              "variable": "slope_angle",
+              "unit": "degrees",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation géospatiale de la pente",
+              "measurement_basis": "Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle. Ne pas confondre degrés et pourcentage.",
+              "depth_cm": null,
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil de pente vérifié pour l'oignon dans les sources consultées. Aucun seuil retenu."
+            }
+          ],
+          "categorical": []
+        }
+      }
+    }
+  ],
+  "constraints": [
+    "Sensible au déficit hydrique, surtout pendant le grossissement du bulbe ; irrigations légères et fréquentes nécessaires (fiche FAO de l'oignon).",
+    "Sensible à la salinité du sol (fiche FAO).",
+    "La formation du bulbe dépend de la durée du jour : une variété mal adaptée à la latitude ne forme que du feuillage (fiche FAO).",
+    "Aucune référence agronomique malgache vérifiée pour l'oignon : seuils internationaux uniquement."
+  ],
+  "recommendations": [
+    "Choisir la variété selon la durée du jour disponible (fiche FAO).",
+    "Interrompre l'irrigation à l'approche de la maturité pour permettre le dessèchement des feuilles (fiche FAO).",
+    "Préférer des sols de texture moyenne et un pH de 6 à 7 (fiche FAO) ; à valider localement."
+  ],
+  "reference_ids": [
+    "ECOCROP_ONION_551",
+    "FAO_CROP_ONION_001",
+    "CASEF_CLIMATE_HAUTES_TERRES_2020",
+    "ISDA_API_001",
+    "ISDA_FAQ_001",
+    "ISDA_TEXTURE_CLASS_001"
+  ]
+}
