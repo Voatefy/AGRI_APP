@@ -195,3 +195,31 @@ def test_nasa_power_context_manager_closes_http_client():
         pass
 
     assert client.closed is True
+
+@pytest.mark.parametrize(
+    ("malformed_section", "invalid_value"),
+    [
+        ("properties", []),
+        ("parameter", []),
+        ("parameters", []),
+    ],
+)
+def test_nasa_power_rejects_malformed_nested_objects(
+    malformed_section,
+    invalid_value,
+):
+    payload = sample_payload()
+
+    if malformed_section == "properties":
+        payload["properties"] = invalid_value
+    elif malformed_section == "parameter":
+        payload["properties"]["parameter"] = invalid_value
+    else:
+        payload["parameters"] = invalid_value
+
+    service = NasaPowerService()
+    service.client = FakeHttpClient(FakeResponse(payload))
+
+    with pytest.raises(NasaPowerError, match="format inattendu"):
+        service.get_climate_observations(-21.4, 47.0)
+

@@ -112,11 +112,29 @@ class NasaPowerService:
                 "La réponse NASA POWER possède un format inattendu."
             )
 
-        properties = data.get("properties") or {}
-        parameters = properties.get("parameter") or {}
-        metadata = data.get("parameters") or {}
+        properties = data.get("properties")
+        if not isinstance(properties, dict):
+            raise NasaPowerError(
+                "La réponse NASA POWER possède un format inattendu."
+            )
 
-        if not isinstance(parameters, dict) or not parameters:
+        parameters = properties.get("parameter")
+        if parameters is None:
+            parameters = {}
+        elif not isinstance(parameters, dict):
+            raise NasaPowerError(
+                "La réponse NASA POWER possède un format inattendu."
+            )
+
+        metadata = data.get("parameters")
+        if metadata is None:
+            metadata = {}
+        elif not isinstance(metadata, dict):
+            raise NasaPowerError(
+                "La réponse NASA POWER possède un format inattendu."
+            )
+
+        if not parameters:
             raise NasaPowerError(
                 "La réponse NASA POWER ne contient aucune donnée climatique."
             )
