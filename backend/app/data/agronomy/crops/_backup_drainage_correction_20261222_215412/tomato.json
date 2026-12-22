@@ -1,0 +1,496 @@
+{
+  "id": "tomato",
+  "name": "Tomate",
+  "scientific_name": "Solanum lycopersicum",
+  "family": "Solanaceae",
+  "category": "vegetable",
+  "profile_version": "1.0",
+  "status": "draft",
+  "production_systems": [
+    {
+      "id": "tomato_open_field",
+      "name": "Tomate de plein champ",
+      "description": "Tomate cultivée en plein champ (saison des pluies ou contre-saison, avec ou sans irrigation d'appoint). Un seul système est défini : les sources consultées ne documentent pas de seuils différents par saison ou par régime d'eau. À Antananarivo, les calendriers de culture ont été ajustés pour approvisionner le marché toute l'année (N'Dienor et al., 2006). Ce profil ne couvre pas la culture sous abri.",
+      "geographical_validity": [
+        "Madagascar"
+      ],
+      "requirements": {
+        "soil": {
+          "numeric": [
+            {
+              "variable": "soil_ph",
+              "unit": "pH",
+              "preferred": {
+                "minimum": 5.5,
+                "maximum": 6.8,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": [
+                {
+                  "minimum": 5.0,
+                  "maximum": 5.5,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 6.8,
+                  "maximum": 7.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "marginal": {
+                "minimum": 7.0,
+                "maximum": 7.5,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 5.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 7.5,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+              "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ECOCROP_TOMATO_1379",
+                "FAO_CROP_TOMATO_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Deux sources. EcoCrop : pH optimal 5,5-6,8 ; limites absolues 5-7,5. FAO : sol limoneux léger bien drainé de pH 5-7 préféré. Règle R2 : préféré = intersection (5,5-6,8) ; acceptable = 5 à < 5,5 et > 6,8 à 7 ; marginal = > 7 à 7,5 ; inapte < 5 et > 7,5 (la limite basse absolue EcoCrop coïncide avec la borne basse de l'optimum FAO). Construction de l'auteur : la FAO exprime une préférence, non un optimum strict. À valider localement."
+            },
+            {
+              "variable": "effective_soil_depth",
+              "unit": "cm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Observation d'un profil pédologique ou mesure de terrain permettant d'identifier la profondeur réellement exploitable par les racines",
+              "measurement_basis": "Épaisseur de sol pénétrable par les racines avant rencontre d'une limitation physique ou chimique importante. Ne correspond pas automatiquement à la profondeur jusqu'à la roche mère.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_TOMATO_1379",
+                "FAO_CROP_TOMATO_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Sources en tension : EcoCrop classe la profondeur optimale et absolue en 'faible' (20-50 cm), alors que la fiche FAO indique une profondeur racinaire jusqu'à 1,0 m en phase de mi-saison. Faute d'arbitrage possible entre une classe de profondeur du sol et une profondeur d'enracinement, aucun seuil n'est retenu. bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective."
+            },
+            {
+              "variable": "electrical_conductivity_saturation_extract",
+              "unit": "dS/m",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Mesure de la conductivité électrique de l'extrait de pâte saturée du sol (ECe), à 25 °C.",
+              "measurement_basis": "Conductivité électrique de l'extrait de pâte saturée. Ne pas confondre avec la conductivité de l'eau d'irrigation.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_TOMATO_1379",
+                "FAO_CROP_TOMATO_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop (salinité, méthode non précisée) : optimal : faible, < 4 dS/m ; absolu : faible, < 4 dS/m. La fiche FAO donne, pour l'ECe (conductivité de l'extrait de pâte saturée, en mmhos/cm = dS/m), la baisse de rendement suivante : 0 % à 2,5, 10 % à 3,5, 25 % à 5,0, 50 % à 7,6 et 100 % à 12,5. Ces points décrivent une réponse du rendement, pas des classes S1-S2-S3-N : la correspondance entre pertes de rendement et classes d'aptitude n'est définie par aucune source consultée. Aucun seuil n'est retenu ; décision de convention à prendre. iSDAsoil ne fournit pas cette propriété."
+            },
+            {
+              "variable": "organic_carbon",
+              "unit": "g/kg",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation du carbone organique du sol par iSDAsoil. Une analyse de laboratoire peut être utilisée pour obtenir une mesure directe.",
+              "measurement_basis": "Carbone organique du sol (SOC), distinct de la matière organique totale. Conserver la valeur originale en g/kg. Ne pas appliquer automatiquement un facteur de conversion SOC vers matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001",
+                "ECOCROP_TOMATO_1379"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Descriptif. Aucun seuil de carbone organique pour la tomate dans les sources consultées ; EcoCrop indique seulement une fertilité 'élevée' en optimal et 'moyenne' en absolu, sans valeur de sol. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_phosphorus",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du phosphore extractible par extraction Mehlich-3.",
+              "measurement_basis": "Phosphore extractible Mehlich-3 estimé par modélisation à partir de données pédologiques. Cette mesure ne représente pas le phosphore total ni directement toute la quantité disponible pour la culture. La capacité de rétention et de fixation du phosphore doit aussi être considérée.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucune source consultée ne fournit de seuil de phosphore extractible pour la tomate. Aucun seuil retenu."
+            },
+            {
+              "variable": "extractable_potassium",
+              "unit": "ppm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation iSDAsoil du potassium extractible par extraction Mehlich-3.",
+              "measurement_basis": "Potassium extractible par Mehlich-3, estimé par modélisation. Cette mesure ne représente pas le potassium total du sol ni directement toute la quantité disponible pour la plante. Les seuils établis pour le potassium échangeable ou d'autres méthodes d'extraction ne doivent pas être transposés directement aux valeurs Mehlich-3.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucune source consultée ne fournit de seuil de potassium extractible pour la tomate. Aucun seuil retenu."
+            },
+            {
+              "variable": "bulk_density",
+              "unit": "g/cm3",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; mesure directe possible par méthode au cylindre.",
+              "measurement_basis": "Masse sèche du sol rapportée au volume total de l'échantillon. Interprétation selon la texture et la matière organique.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif. Aucun seuil retenu."
+            },
+            {
+              "variable": "stone_content",
+              "unit": "%",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation spatiale iSDAsoil ; observation de terrain ou analyse granulométrique possible.",
+              "measurement_basis": "Proportion d'éléments grossiers dans le sol. À distinguer de la fraction sableuse.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ISDA_API_001",
+                "ISDA_FAQ_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Indicateur descriptif. Aucun seuil retenu."
+            }
+          ],
+          "categorical": [
+            {
+              "variable": "texture_class",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Classification texturale USDA fournie par iSDAsoil",
+              "measurement_basis": "Classe texturale estimée à partir de la distribution granulométrique. iSDAsoil fournit une classe distincte à 0-20 cm et 20-50 cm : chaque profondeur doit être évaluée séparément.",
+              "depth_cm": {
+                "minimum": 0.0,
+                "maximum": 20.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "source_ids": [
+                "ECOCROP_TOMATO_1379",
+                "ISDA_TEXTURE_CLASS_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop : texture optimale 'moyenne' ou organique ; absolue lourde, moyenne ou légère. FAO : sol limoneux léger bien drainé préféré. Aucune table de correspondance vérifiée avec les classes USDA : aucune valeur USDA classée. À valider."
+            },
+            {
+              "variable": "soil_drainage_class",
+              "preferred_values": [
+                "well_drained"
+              ],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [
+                "poorly_drained",
+                "excessively_drained"
+              ],
+              "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+              "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_TOMATO_1379"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop : drainage optimal et absolu 'bon'. La FAO indique que l'engorgement augmente l'incidence de maladies telles que le flétrissement bactérien. Correspondance retenue : well_drained = préféré ; poorly_drained et excessively_drained = inaptes, déduits de leur absence dans EcoCrop (interprétation ; le cas poorly_drained est appuyé par la FAO). Classes intermédiaires non classées. iSDAsoil ne fournit pas cette classe. À valider localement."
+            }
+          ]
+        },
+        "water": {
+          "numeric": [],
+          "categorical": [
+            {
+              "variable": "seasonal_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_TOMATO_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue. La FAO indique des besoins en eau d'environ 400 à 600 mm sur un cycle au champ de 90 à 120 jours après repiquage, selon le climat (besoin de la culture, non un critère de site)."
+            },
+            {
+              "variable": "dry_spell_exposure",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_TOMATO_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue. La culture est très sensible au déficit hydrique pendant et juste après le repiquage, à la floraison (chute de fleurs) et à la formation du rendement (FAO)."
+            },
+            {
+              "variable": "flooding_risk",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "FAO_CROP_TOMATO_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Risque d'engorgement ou d'inondation de la parcelle pendant le cycle : faible, modéré, élevé ou inconnu. L'engorgement favorise le flétrissement bactérien (FAO)."
+            },
+            {
+              "variable": "irrigation_water_availability",
+              "preferred_values": [],
+              "acceptable_values": [],
+              "marginal_values": [],
+              "unsuitable_values": [],
+              "measurement_method": "Déclaration de l'agriculteur ou information contextuelle.",
+              "measurement_basis": "Critère descriptif à renseigner ou à vérifier. Ne détermine pas seul la classe d'aptitude.",
+              "depth_cm": null,
+              "source_ids": [
+                "CASEF_CLIMATE_HAUTES_TERRES_2020"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Disponibilité de l'eau d'irrigation pendant le cycle (par exemple en contre-saison) : suffisante, limitée, insuffisante ou inconnue. CASEF (2020) signale que la baisse des ressources hydriques hivernales affecte les irrigations de contre-saison du maraîchage sur les Hautes Terres."
+            }
+          ]
+        },
+        "climate": {
+          "numeric": [
+            {
+              "variable": "mean_temperature",
+              "unit": "°C",
+              "preferred": {
+                "minimum": 20.0,
+                "maximum": 25.0,
+                "minimum_inclusive": true,
+                "maximum_inclusive": true
+              },
+              "acceptable": [
+                {
+                  "minimum": 18.0,
+                  "maximum": 20.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 25.0,
+                  "maximum": 27.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "marginal": [
+                {
+                  "minimum": 7.0,
+                  "maximum": 18.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 27.0,
+                  "maximum": 35.0,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "unsuitable": [
+                {
+                  "minimum": null,
+                  "maximum": 7.0,
+                  "minimum_inclusive": true,
+                  "maximum_inclusive": false
+                },
+                {
+                  "minimum": 35.0,
+                  "maximum": null,
+                  "minimum_inclusive": false,
+                  "maximum_inclusive": true
+                }
+              ],
+              "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+              "measurement_basis": "Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_TOMATO_1379",
+                "FAO_CROP_TOMATO_001"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "Deux sources. EcoCrop : optimal 20-27 °C ; limites absolues 7-35 °C. FAO : température moyenne journalière optimale 18-25 °C (nuits 10-20 °C) ; au-delà de 25 °C avec humidité élevée et vent fort, le rendement baisse ; très sensible au gel. Règle R2 : préféré = intersection des optima (20-25) ; acceptable = 18 à < 20 et > 25 à 27 ; marginal = 7 à < 18 et > 27 à 35 (limites EcoCrop, la FAO n'en donne pas) ; inapte < 7 et > 35. Construction de l'auteur ; la limite basse absolue de 7 °C est très permissive. EcoCrop signale un écart jour-nuit d'au moins 5-6 °C comme nécessaire, alors que la FAO indique qu'un écart plus grand nuit au rendement. À valider localement.",
+              "temporal_basis": "campaign"
+            },
+            {
+              "variable": "annual_rainfall",
+              "unit": "mm/year",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+              "measurement_basis": "Cumul annuel de précipitations, distinct du cumul sur la campagne agricole. Pour une culture pluviale, la répartition saisonnière compte autant que le cumul annuel.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_TOMATO_1379",
+                "FAO_CROP_TOMATO_001"
+              ],
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop indique une pluviométrie annuelle optimale de 600-1300 mm (absolue 400-1800 mm). Ce cumul annuel ne distingue pas culture pluviale et culture irriguée, et la FAO exprime le besoin de la culture en 400-600 mm sur le cycle : il est probable que le chiffre EcoCrop reflète un besoin en eau plutôt qu'un cumul annuel de site. En culture irriguée, la pluviométrie annuelle n'est pas le critère limitant. Aucun seuil retenu ; à valider.",
+              "temporal_basis": "annual_climatology"
+            },
+            {
+              "variable": "growing_season_rainfall",
+              "unit": "mm",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Données pluviométriques CHIRPS agrégées sur la période de campagne.",
+              "measurement_basis": "Indicateur climatique calculé sur la période de la campagne agricole.",
+              "depth_cm": null,
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Cumul des précipitations pendant la campagne. Aucun seuil saisonnier vérifié ; la FAO indique 400-600 mm de besoin sur 90-120 jours.",
+              "temporal_basis": "growing_season"
+            }
+          ],
+          "categorical": []
+        },
+        "terrain": {
+          "numeric": [
+            {
+              "variable": "altitude",
+              "unit": "m",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": {
+                "minimum": 2400.0,
+                "maximum": null,
+                "minimum_inclusive": false,
+                "maximum_inclusive": true
+              },
+              "measurement_method": "Altitude issue du modèle numérique de terrain utilisé par VOLIKO (source à préciser).",
+              "measurement_basis": "Altitude de la parcelle en mètres au-dessus du niveau de la mer.",
+              "depth_cm": null,
+              "source_ids": [
+                "ECOCROP_TOMATO_1379"
+              ],
+              "evidence_status": "documented",
+              "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (2400 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 2400 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. EcoCrop (notes) : culture possible du niveau de la mer à 2000 m en tropiques, avec des rendements généralement plus élevés au-dessus de 1000 m. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
+            },
+            {
+              "variable": "slope_angle",
+              "unit": "degrees",
+              "preferred": null,
+              "acceptable": null,
+              "marginal": null,
+              "unsuitable": null,
+              "measurement_method": "Estimation géospatiale de la pente",
+              "measurement_basis": "Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle. Ne pas confondre degrés et pourcentage.",
+              "depth_cm": null,
+              "source_ids": [],
+              "evidence_status": "to_validate",
+              "evidence_notes": "Aucun seuil de pente vérifié pour la tomate dans les sources consultées. Aucun seuil retenu."
+            }
+          ],
+          "categorical": []
+        }
+      }
+    }
+  ],
+  "constraints": [
+    "Très sensible au déficit hydrique au repiquage, à la floraison (chute de fleurs) et à la formation du rendement ; l'engorgement favorise le flétrissement bactérien (fiche FAO de la tomate).",
+    "Très sensible au gel ; au-delà de 25 °C avec forte humidité et vent, le rendement baisse (fiche FAO).",
+    "Une humidité élevée est défavorable : en temps humide et couvert, les fruits mûrissent difficilement ; les vents chauds et secs provoquent la chute des fleurs (notes EcoCrop).",
+    "Aucune référence agronomique malgache chiffrée vérifiée pour la tomate : seuils internationaux uniquement."
+  ],
+  "recommendations": [
+    "Privilégier un sol limoneux léger, bien drainé, de pH 5-7 (fiche FAO) ; à valider localement.",
+    "Éviter les parcelles sujettes à l'engorgement (fiche FAO).",
+    "Cibler une température moyenne journalière de 18 à 25 °C (fiche FAO) ; à valider localement."
+  ],
+  "reference_ids": [
+    "ECOCROP_TOMATO_1379",
+    "FAO_CROP_TOMATO_001",
+    "CASEF_CLIMATE_HAUTES_TERRES_2020",
+    "NDIENOR_2006_TOMATO_ANTANANARIVO",
+    "ISDA_API_001",
+    "ISDA_FAQ_001",
+    "ISDA_TEXTURE_CLASS_001"
+  ]
+}

@@ -257,10 +257,7 @@
               ],
               "acceptable_values": [],
               "marginal_values": [],
-              "unsuitable_values": [
-                "poorly_drained",
-                "excessively_drained"
-              ],
+              "unsuitable_values": [],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -268,7 +265,7 @@
                 "ECOCROP_PEPPER_1714"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : drainage optimal well ; absolu well (well = bon, poorly = saturé plus de la moitié de l'année, excessive = excessif). Correspondance : optimal = préféré ; toléré seulement en absolu = marginal ; classe non listée (poorly_drained / excessively_drained) = inapte, par déduction de son absence (interprétation). Classes intermédiaires non classées.  iSDAsoil ne fournit pas cette classe. À valider localement."
+              "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement."
             }
           ]
         },

@@ -334,9 +334,7 @@
               "marginal_values": [
                 "excessively_drained"
               ],
-              "unsuitable_values": [
-                "poorly_drained"
-              ],
+              "unsuitable_values": [],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -344,7 +342,7 @@
                 "ECOCROP_MAIZE_238663"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop (fiche 238663) : drainage optimal 'bon' ; absolu 'bon' ou 'excessif'. Correspondance retenue : well_drained = préféré ; excessively_drained = marginal ; poorly_drained = inapte, déduit de son absence dans les deux colonnes EcoCrop (interprétation). Les classes intermédiaires (imperfectly_drained, moderately_well_drained) ne sont pas classées. Fiche 2175 sans donnée de drainage. iSDAsoil ne fournit pas cette classe : observation de terrain nécessaire. À valider localement."
+              "evidence_notes": "EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : son absence des catégories EcoCrop ne démontre pas une inaptitude. Les classes intermédiaires restent inconnues. Observation de terrain nécessaire. À valider localement."
             }
           ]
         },

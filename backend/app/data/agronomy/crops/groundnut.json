@@ -299,10 +299,7 @@
               ],
               "acceptable_values": [],
               "marginal_values": [],
-              "unsuitable_values": [
-                "poorly_drained",
-                "excessively_drained"
-              ],
+              "unsuitable_values": [],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -310,7 +307,7 @@
                 "ECOCROP_GROUNDNUT_2199"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : drainage optimal 'bon' ; absolu 'bon' uniquement. La FAO signale que l'excès d'eau du sol est nuisible. Correspondance retenue : well_drained = préféré ; poorly_drained et excessively_drained = inaptes, déduits de leur absence dans EcoCrop (interprétation ; le classement de l'excessively_drained est discutable pour des sols sableux couramment cultivés en arachide). Classes intermédiaires non classées. À valider localement."
+              "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les données consultées ne permettent pas de leur attribuer une classe N. La sensibilité à l'excès d'eau ne suffit pas à établir une inaptitude pour la classe de drainage excessive. Les autres classes restent inconnues. À valider localement."
             }
           ]
         },

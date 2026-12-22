@@ -269,9 +269,7 @@
               "marginal_values": [
                 "excessively_drained"
               ],
-              "unsuitable_values": [
-                "poorly_drained"
-              ],
+              "unsuitable_values": [],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -279,7 +277,7 @@
                 "ECOCROP_POTATO_1971"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : drainage optimal 'bon' ; absolu 'bon' ou 'excessif'. FAO : sol bien drainé et bien aéré. Correspondance retenue : well_drained = préféré ; excessively_drained = marginal ; poorly_drained = inapte, déduit de son absence dans EcoCrop (interprétation, convergente avec la FAO). Classes intermédiaires non classées. iSDAsoil ne fournit pas cette classe. À valider localement."
+              "evidence_notes": "EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : les informations disponibles sur le drainage et l'aération ne suffisent pas à établir une classe N. Les autres classes restent inconnues. À valider localement."
             }
           ]
         },

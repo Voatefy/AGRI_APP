@@ -319,9 +319,7 @@
               "marginal_values": [
                 "excessively_drained"
               ],
-              "unsuitable_values": [
-                "poorly_drained"
-              ],
+              "unsuitable_values": [],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -329,7 +327,7 @@
                 "ECOCROP_CASSAVA_1420"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : drainage optimal 'bon' ; absolu 'bon' ou 'excessif'. FAO : le manioc pousse mal sur sols mal drainés. Correspondance retenue : well_drained = préféré ; excessively_drained = marginal ; poorly_drained = inapte (absence dans EcoCrop, convergente avec la FAO). Classes intermédiaires non classées. iSDAsoil ne fournit pas cette classe : observation de terrain nécessaire. À valider localement."
+              "evidence_notes": "EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : l'indication générale de croissance défavorable sur sol mal drainé ne suffit pas à établir une classe N. Les autres classes restent inconnues. Observation de terrain nécessaire. À valider localement."
             }
           ]
         },

@@ -484,7 +484,7 @@
                 "ISDA_TEXTURE_CLASS_001"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "Classes issues de l'exemple FAO international pour le bunded rice. Elles ne constituent pas encore des seuils validés pour toutes les régions et variétés de Madagascar. iSDAsoil fournit également une classe distincte à 20-50 cm : cette seconde profondeur devra être évaluée séparément. La texture seule ne permet pas de conclure sur la perméabilité réelle, l'infiltration ou la capacité de maintenir une lame d'eau."
+              "evidence_notes": "Classification issue de l'exemple FAO international pour le bunded rice (riz aménagé et endigué), tableau 6 de l'évaluation de l'aptitude des terres. Correspondance des classes USDA : S1 = Clay, Silty Clay, Silty Clay Loam et Loam ; S2 = Sandy Clay, Sandy Clay Loam, Silt Loam et Silt ; S3 = Sandy Loam ; N = Sand et Loamy Sand. La classe Clay Loam (CL), bien que présente dans la nomenclature USDA/iSDAsoil, n'est pas explicitement classée dans cet exemple FAO : elle doit donc rester inconnue (UNKNOWN), sans extrapolation à partir des classes voisines. Cette correspondance internationale ne constitue pas encore une validation pour toutes les régions et variétés de Madagascar. iSDAsoil fournit également une classe distincte à 20-50 cm : cette seconde profondeur devra être évaluée séparément. La texture seule ne permet pas de conclure sur la perméabilité réelle, l'infiltration ou la capacité de maintenir une lame d'eau."
             },
             {
               "variable": "soil_drainage_class",
