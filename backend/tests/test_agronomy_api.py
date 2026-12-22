@@ -8,6 +8,7 @@ from app.services.agronomy.isdasoil_service import (
     IsdaSoilAuthenticationError,
     IsdaSoilError,
 )
+from app.services.agronomy.crop_catalog import CropCatalogError
 
 
 class FakeNasaPowerService:
@@ -295,6 +296,27 @@ def test_recommendations_endpoint_handles_engine_value_error(monkeypatch):
 
     assert response.status_code == 422
     assert response.json()["detail"] == "Observations invalides."
+
+
+def test_recommendations_endpoint_handles_crop_catalog_error(monkeypatch):
+    def fake_generate_crop_recommendations(**kwargs):
+        raise CropCatalogError("Invalid catalog")
+
+    monkeypatch.setattr(
+        agronomy,
+        "generate_crop_recommendations",
+        fake_generate_crop_recommendations,
+    )
+
+    response = client.post(
+        "/api/v1/agronomy/recommendations",
+        json={
+            "latitude": -21.456444,
+            "longitude": 47.085149,
+        },
+    )
+
+    assert response.status_code == 503
 
 
 def test_recommendations_endpoint_returns_all_explanation_levels(monkeypatch):

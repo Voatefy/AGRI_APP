@@ -1,3 +1,4 @@
+import math
 from typing import Any, Literal
 
 from pydantic import (
@@ -60,12 +61,33 @@ class CropRecommendationRequest(BaseModel):
         examples=[47.085149],
     )
 
+    @field_validator("latitude", "longitude", mode="before")
+    @classmethod
+    def validate_coordinate_type(cls, value: Any) -> float:
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise ValueError("La coordonnée GPS doit être un nombre.")
+
+        if not math.isfinite(float(value)):
+            raise ValueError("La coordonnée GPS doit être finie.")
+
+        return float(value)
+
     farmer_observations: dict[str, dict[str, Any]] | None = Field(
         default=None,
         description=(
             "Observations complémentaires fournies par l'agriculteur, "
             "organisées par catégorie : soil, water, climate, terrain."
         ),
+    )
+    crop_id: str | None = Field(
+        default=None,
+        description="Identifiant facultatif d'une culture à évaluer.",
+        examples=["rice"],
+    )
+    production_system_id: str | None = Field(
+        default=None,
+        description="Identifiant facultatif d'un système de production.",
+        examples=["irrigated_lowland"],
     )
 
     @field_validator("farmer_observations")

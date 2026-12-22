@@ -1,6 +1,7 @@
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
+import 'dart:convert';
 
 import 'package:agri_app/core/database/app_database.dart';
 import 'package:agri_app/features/parcels/models/parcelle.dart';
@@ -93,6 +94,27 @@ void main() {
         (p) => p.id == parcelleAvecContour.id,
       ),
       true,
+    );
+
+    await AppDatabase.instance.insertAnalysis(
+      parcelleId: parcelleAvecContour.id,
+      request: {
+        'latitude': parcelleAvecContour.latitude,
+        'longitude': parcelleAvecContour.longitude,
+      },
+      result: {
+        'summary': {'total_systems_evaluated': 1},
+      },
+      status: 'completed',
+    );
+
+    final analyses = await AppDatabase.instance.getAnalyses();
+    expect(analyses, isNotEmpty);
+    expect(analyses.first['parcelle_id'], parcelleAvecContour.id);
+    expect(
+      jsonDecode(analyses.first['result_json'] as String)['summary']
+          ['total_systems_evaluated'],
+      1,
     );
 
     final base = await AppDatabase.instance.database;

@@ -31,6 +31,30 @@ def test_crop_ids_are_unique():
     assert len(ids) == len(set(ids))
 
 
+def test_production_system_ids_are_unique_within_each_crop():
+    profiles = list_crop_profiles()
+
+    for profile in profiles:
+        ids = [system.id for system in profile.production_systems]
+        assert len(ids) == len(set(ids)), (
+            f"Identifiants de systèmes dupliqués dans {profile.id}"
+        )
+
+
+def test_active_catalog_counts():
+    profiles = list_crop_profiles()
+    systems = [
+        system
+        for profile in profiles
+        for system in profile.production_systems
+    ]
+
+    assert len(profiles) == 17
+    assert len(systems) == 20
+    assert sum(system.recommendation_eligible for system in systems) == 19
+    assert all(profile.status == "draft" for profile in profiles)
+
+
 @pytest.mark.parametrize(
     "crop_id",
     ["rice", "maize", "cassava", "beans", "groundnut", "sweet_potato"],

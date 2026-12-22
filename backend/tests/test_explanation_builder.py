@@ -548,3 +548,22 @@ def test_system_rejects_non_dictionary_input():
 def test_summary_rejects_non_dictionary_input():
     with pytest.raises(ValueError, match="résumé"):
         build_summary_explanation([])
+
+
+@pytest.mark.parametrize(
+    "status",
+    ["temporal_mismatch", "temporal_basis_missing"],
+)
+def test_factor_explanation_describes_temporal_status(status):
+    factor = {
+        "variable": "mean_temperature",
+        "value": 25,
+        "unit": "C",
+        "class": "UNKNOWN",
+        "status": status,
+        "message": "Statut technique d'origine.",
+    }
+
+    result = build_factor_explanation(factor)
+
+    assert "période" in result["message"].lower()

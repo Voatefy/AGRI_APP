@@ -69,6 +69,16 @@ def load_crop_profiles() -> list[CropProfile]:
             )
 
         known_ids.add(profile.id)
+
+        known_system_ids: set[str] = set()
+        for system in profile.production_systems:
+            if system.id in known_system_ids:
+                raise CropCatalogError(
+                    f"Identifiant de système de production en double "
+                    f"dans la culture {profile.id} : {system.id}"
+                )
+            known_system_ids.add(system.id)
+
         profiles.append(profile)
 
     return profiles

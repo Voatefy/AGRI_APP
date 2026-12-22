@@ -484,6 +484,26 @@ def test_numeric_requirement_still_rejects_incompatible_unit():
     assert result["status"] == "unit_mismatch"
 
 
+@pytest.mark.parametrize("observed_unit", [12, True, [], {}])
+def test_numeric_requirement_rejects_unexpected_observed_unit_type(
+    observed_unit,
+):
+    requirement = NumericRequirement(
+        variable="slope_angle",
+        unit="degrees",
+        preferred=NumericRange(minimum=0, maximum=5),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {"value": 0.8, "unit": observed_unit},
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "unit_mismatch"
+
+
 
 # VOLIKO_TEMPORAL_COMPATIBILITY_TESTS
 

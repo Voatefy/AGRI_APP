@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 from typing import Any
 
 from app.schemas.crop import (
@@ -41,6 +42,9 @@ def _normalize_unit(unit: str | None) -> str | None:
     """Normalise les alias d'unités sans modifier l'observation d'origine."""
     if unit is None:
         return None
+
+    if not isinstance(unit, str):
+        return "__invalid_unit_type__"
 
     normalized = " ".join(unit.strip().casefold().split())
 
@@ -123,7 +127,12 @@ def _parse_observation_depth(depth: Any) -> tuple[float, float] | None:
     except (TypeError, ValueError):
         return None
 
-    if start < 0 or end <= start:
+    if (
+        not math.isfinite(start)
+        or not math.isfinite(end)
+        or start < 0
+        or end <= start
+    ):
         return None
 
     return start, end
@@ -389,7 +398,7 @@ def _evaluate_numeric_requirement(
     observed_unit = metadata.get("unit")
 
     if (
-        observed_unit
+        observed_unit is not None
         and _normalize_unit(observed_unit) != _normalize_unit(requirement.unit)
     ):
         return _unknown_numeric_result(

@@ -8,12 +8,16 @@ from app.services.agronomy.soil_observation_mapper import (
     map_isdasoil_to_observations,
 )
 from app.services.agronomy.suitability_engine import (
+    evaluate_crop,
     evaluate_all_crops,
     rank_production_systems,
 )
 
 from app.services.agronomy.nasa_power_service import (
     NasaPowerError,
+)
+from app.services.agronomy.crop_catalog import (
+    CropCatalogError,
 )
 
 OBSERVATION_CATEGORIES = ("soil", "water", "climate", "terrain")
@@ -265,6 +269,8 @@ def generate_crop_recommendations(
     farmer_observations: dict[str, Any] | None = None,
     soil_service: Any | None = None,
     climate_service: Any | None = None,
+    crop_id: str | None = None,
+    production_system_id: str | None = None,
 ) -> dict[str, Any]:
     """
     Réalise une analyse générale de la parcelle et classe les cultures.
@@ -362,7 +368,39 @@ def generate_crop_recommendations(
                 "L'analyse continue sans ses données climatiques."
             )
 
-    crop_evaluations = evaluate_all_crops(observations)
+    if production_system_id is not None and crop_id is None:
+        raise ValueError(
+            "Le choix d'un système de production nécessite crop_id."
+        )
+
+    if crop_id is not None:
+        try:
+            crop_evaluation = evaluate_crop(
+                crop_id=crop_id,
+                observations=observations,
+            )
+        except CropCatalogError as exc:
+            raise ValueError(str(exc)) from exc
+
+        if production_system_id is not None:
+            systems = [
+                system
+                for system in crop_evaluation["systems"]
+                if system["production_system_id"] == production_system_id
+            ]
+            if not systems:
+                raise ValueError(
+                    f"Le système '{production_system_id}' n'existe pas "
+                    f"pour la culture '{crop_id}'."
+                )
+            crop_evaluation = {
+                **crop_evaluation,
+                "systems": systems,
+            }
+
+        crop_evaluations = [crop_evaluation]
+    else:
+        crop_evaluations = evaluate_all_crops(observations)
 
     recommendations = _build_ranked_recommendations(
         crop_evaluations

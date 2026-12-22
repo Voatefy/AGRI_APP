@@ -92,24 +92,54 @@ def _as_dict(value: Any) -> dict[str, Any]:
     return {}
 
 
+SUPPORTED_DEPTHS = {
+    "0-20",
+    "20-50",
+    "0-50",
+    "0-200",
+    "0",
+}
+
+SUPPORTED_DEPTH_UNITS = {
+    "cm",
+    "centimeter",
+    "centimeters",
+    "centimetre",
+    "centimetres",
+}
+
+
 def _normalize_depth(value: Any) -> str | None:
-    """Normalise les profondeurs sans confondre deux couches."""
+    """Normalise une profondeur sans supposer une couche absente."""
     if value is None:
         return None
 
     text = str(value).strip().lower()
+    text = text.replace("–", "-").replace("—", "-")
     text = text.replace("cm", "").replace(" ", "")
 
     if text in {"0", "0-0", "surface"}:
         return "0"
 
-    return text
+    return text or None
 
 
 def _extract_depth(data_point: dict[str, Any]) -> str | None:
+    """Extrait une profondeur uniquement si son unité est compatible."""
+    if "depth" not in data_point:
+        return None
+
     depth = data_point.get("depth")
 
     if isinstance(depth, Mapping):
+        unit = depth.get("unit")
+
+        if unit is not None:
+            normalized_unit = str(unit).strip().lower()
+
+            if normalized_unit and normalized_unit not in SUPPORTED_DEPTH_UNITS:
+                return None
+
         return _normalize_depth(depth.get("value"))
 
     return _normalize_depth(depth)
@@ -147,9 +177,12 @@ def _extract_data_points(raw_property: Any) -> list[dict[str, Any]]:
 def _get_layers(payload: Any) -> dict[str, dict[str, Any]]:
     """
     Accepte :
-    - une réponse simple : {"depth": "0-20", "properties": {...}}
-    - un profil complet : {"layers": {"0-20": {...}, ...}}
-    - un SoilPropertiesResponse Pydantic.
+    - une réponse avec profondeur externe explicite ;
+    - un profil complet avec des couches identifiées ;
+    - un SoilPropertiesResponse dont les points portent leur profondeur.
+
+    Aucune profondeur n'est supposée lorsque toutes les profondeurs
+    sont absentes.
     """
     data = _as_dict(payload)
 
@@ -162,30 +195,51 @@ def _get_layers(payload: Any) -> dict[str, dict[str, Any]]:
         layers: dict[str, dict[str, Any]] = {}
 
         for depth, layer_data in raw_layers.items():
-            layer = _as_dict(layer_data)
+            normalized_depth = _normalize_depth(depth)
 
-            # Le service actuel stocke directement le dictionnaire
-            # des propriétés dans chaque couche.
+            if normalized_depth not in SUPPORTED_DEPTHS:
+                continue
+
+            layer = _as_dict(layer_data)
             properties = layer.get("properties", layer)
 
             if isinstance(properties, Mapping):
-                layers[_normalize_depth(depth) or str(depth)] = dict(
-                    properties
-                )
+                layers[normalized_depth] = dict(properties)
 
         return layers
 
     properties = data.get("properties")
 
-    if isinstance(properties, Mapping):
-        depth = _normalize_depth(data.get("depth")) or "0-20"
-        return {depth: dict(properties)}
+    if not isinstance(properties, Mapping):
+        return {}
 
-    # Réponse SoilPropertiesResponse sans profondeur externe.
-    if isinstance(data.get("properties"), dict):
-        return {"0-20": data["properties"]}
+    external_depth = _normalize_depth(data.get("depth"))
 
-    return {}
+    if external_depth is not None:
+        if external_depth not in SUPPORTED_DEPTHS:
+            return {}
+
+        return {external_depth: dict(properties)}
+
+    # Sans profondeur externe, seules les profondeurs explicitement
+    # indiquées par les points individuels peuvent être utilisées.
+    layers: dict[str, dict[str, Any]] = {}
+
+    for property_name, raw_property in properties.items():
+        for point in _extract_data_points(raw_property):
+            if "depth" not in point:
+                continue
+
+            point_depth = _extract_depth(point)
+
+            if point_depth not in SUPPORTED_DEPTHS:
+                continue
+
+            layers.setdefault(point_depth, {}).setdefault(
+                property_name, []
+            ).append(point)
+
+    return layers
 
 
 def _find_property_point(
@@ -196,13 +250,16 @@ def _find_property_point(
     raw_property = properties.get(property_name)
 
     for point in _extract_data_points(raw_property):
-        point_depth = _extract_depth(point)
+        # Une profondeur explicitement fournie doit être valide
+        # et correspondre à la couche sélectionnée.
+        if "depth" in point:
+            point_depth = _extract_depth(point)
 
-        # Une profondeur absente dans le point est tolérée :
-        # la couche externe sélectionnée sert alors de référence.
-        if point_depth is not None and point_depth != selected_depth:
-            continue
+            if point_depth is None or point_depth != selected_depth:
+                continue
 
+        # Si le point ne porte pas de profondeur, la couche externe
+        # explicitement identifiée constitue sa référence.
         return point
 
     return None

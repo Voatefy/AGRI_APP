@@ -84,9 +84,12 @@ STATUS_MESSAGES = {
         "L'unité de la donnée ne correspond pas à l'unité attendue. "
         "La classification est suspendue."
     ),
-    "temporal_basis_mismatch": (
+    "temporal_mismatch": (
         "La période représentée par la donnée ne correspond pas "
         "à la période exigée par le critère."
+    ),
+    "temporal_basis_missing": (
+        "La période de référence de l'observation est absente."
     ),
     "depth_mismatch": (
         "La profondeur représentée par la donnée ne correspond pas "
