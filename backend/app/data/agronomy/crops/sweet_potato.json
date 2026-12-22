@@ -417,7 +417,7 @@
                 "ECOCROP_SWEET_POTATO_1265",
                 "FAO_SWEET_POTATO_CUBA_001"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "Deux sources. EcoCrop : optimal 18-28 °C ; limites absolues 10-38 °C. FAO (Paneque Ramirez, Cuba) : 15-33 °C requis pendant le cycle végétatif, optimum 20-25 °C ; formation des tubercules entre 20 et 30 °C, arrêt généralisé sous 10 °C. Règle R2 : préféré = intersection des optima (20-25) ; acceptable = 18 à < 20 et > 25 à 28 ; marginal = 15 à < 18 et > 28 à 33 (limites FAO plus restrictives que EcoCrop) ; inapte < 15 et > 33. Construction de l'auteur à partir d'une source cubaine ; à valider localement. EcoCrop signale des dégâts possibles sous 10 °C et une forte sensibilité sous 1 °C.",
               "temporal_basis": "campaign"
             },
