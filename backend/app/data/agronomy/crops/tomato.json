@@ -447,7 +447,7 @@
               "source_ids": [
                 "ECOCROP_TOMATO_1379"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (2400 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 2400 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. EcoCrop (notes) : culture possible du niveau de la mer à 2000 m en tropiques, avec des rendements généralement plus élevés au-dessus de 1000 m. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

@@ -97,7 +97,7 @@
               "source_ids": [
                 "ECOCROP_ROBUSTA_750"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop : profondeur optimale 'moyenne' (50-150 cm) ; absolue 'faible' (20-50 cm). Classes : préféré >= 50 cm (borne haute ouverte, interprétation) ; marginal 20 à < 50 cm ; inapte < 20 cm (déduit de l'absence de classe). EcoCrop (notes) : l'espèce peut être cultivée sur sols peu profonds dans les zones de forte pluviométrie. bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -451,7 +451,7 @@
               "source_ids": [
                 "ECOCROP_ROBUSTA_750"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (1300 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 1300 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. EcoCrop (notes) : environ 1100-1300 m près de l'équateur, jusqu'au niveau de la mer vers 11°N et 13°S. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

@@ -98,7 +98,7 @@
               "source_ids": [
                 "ECOCROP_SUGARCANE_1884"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop : profondeur optimale 'grande' (> 150 cm) ; absolue 'moyenne' (50-150 cm). Classes retenues : préféré > 150 cm ; marginal 50 à 150 cm ; inapte < 50 cm. Interprétations de l'auteur : la borne de 150 cm appartient à la classe 'moyenne' (marginal) et le seuil < 50 cm est déduit de l'absence de classe 'faible' (20-50 cm) dans EcoCrop. Les notes EcoCrop indiquent que les racines épaisses peuvent atteindre 4 m. bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -466,7 +466,7 @@
               "source_ids": [
                 "ECOCROP_SUGARCANE_1884"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (1600 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 1600 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite pertinente pour une partie des Hautes Terres. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

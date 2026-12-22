@@ -92,7 +92,7 @@
               "source_ids": [
                 "ECOCROP_VANILLA_2131"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop : profondeur optimale et absolue 'faible' (20-50 cm). Classes : préféré >= 20 cm (borne haute ouverte : les sols plus profonds ne sont pas cités par EcoCrop mais jugés non limitants, interprétation) ; inapte < 20 cm (déduit de l'absence de classe). La vanille est une liane épiphyte à enracinement superficiel : un sol de faible profondeur peut être suffisant, mais un paillis et une matière organique sont nécessaires (non documentés chiffrés ici). bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -444,7 +444,7 @@
               "source_ids": [
                 "ECOCROP_VANILLA_2131"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (600 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 600 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. EcoCrop (notes) : à l'état sauvage, la vanille grimpe sur les arbres des forêts basses chaudes et humides du niveau de la mer à 600 m. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

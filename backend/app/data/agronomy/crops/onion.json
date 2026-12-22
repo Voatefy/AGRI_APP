@@ -98,7 +98,7 @@
               "source_ids": [
                 "ECOCROP_ONION_551"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm (EcoCrop : profondeur optimale 'moyenne', 50-150 cm) ; marginal 20 à < 50 cm (EcoCrop : profondeur absolue 'faible', 20-50 cm) ; inapte < 20 cm (non listé par EcoCrop). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. La fiche FAO indique un système racinaire superficiel concentré dans les 0,3 premiers mètres, avec 100 % de l'absorption d'eau dans les 0,3-0,5 premiers mètres, ce qui est cohérent avec une exigence modérée de profondeur. La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -459,7 +459,7 @@
               "source_ids": [
                 "ECOCROP_ONION_551"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (3000 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 3000 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite sans effet pratique à Madagascar. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {
