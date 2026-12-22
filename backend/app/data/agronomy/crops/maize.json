@@ -441,7 +441,7 @@
                 "ECOCROP_MAIZE_238663",
                 "ECOCROP_MAIZE_2175"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop : optimal 18-33 °C ; limites absolues 10-47 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les limites absolues (jusqu'à 47 °C) sont très permissives. La fiche FAO du maïs indique que, vers 10-15 °C de température moyenne, le maïs est surtout cultivé comme fourrage (problèmes de fécondation et de maturité) : la classe marginale basse est donc à interpréter avec prudence. À valider localement.",
               "temporal_basis": "campaign"
             },

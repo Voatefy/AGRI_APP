@@ -407,7 +407,7 @@
                 "ECOCROP_POTATO_1971",
                 "FAO_CROP_POTATO_001"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "Deux sources. EcoCrop : optimal 15-25 °C ; limites absolues 7-30 °C (aucun tubercule au-delà de 32 °C, notes EcoCrop). FAO : température moyenne journalière optimale 18-20 °C ; croissance des tubercules fortement inhibée sous 10 °C et au-dessus de 30 °C ; nuits sous 15 °C nécessaires à la tubérisation. Règle R2 : préféré = intersection des optima (18-20) ; acceptable = 15 à < 18 et > 20 à 25 ; marginal = 10 à < 15 et > 25 à 30 (limites FAO, plus restrictives que EcoCrop à la borne basse) ; inapte < 10 et > 30. Construction de l'auteur à valider localement. Repère malgache non utilisé comme seuil : dans le Vakinankaratra, la saison chaude et humide présente des températures de 14 à 26 °C (moyenne de 20 °C) (Ravalisoa et al., 2025).",
               "temporal_basis": "campaign"
             },

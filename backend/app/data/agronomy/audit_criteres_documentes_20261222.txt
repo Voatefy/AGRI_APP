@@ -1,0 +1,3322 @@
+========== AUDIT DES CRITÈRES DOCUMENTÉS ==========
+
+[1] arabica_coffee
+Système : arabica_plantation
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_ARABICA_749"
+]
+Note de preuve :
+EcoCrop : pH optimal 5,5-7 ; limites absolues 4,3-8,4. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.5,
+    "maximum": 7.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.3,
+      "maximum": 5.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.0,
+      "maximum": 8.4,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.3,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.4,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_ARABICA_749"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5,5-7 ; limites absolues 4,3-8,4. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement."
+}
+
+[2] arabica_coffee
+Système : arabica_plantation
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_ARABICA_749"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type well. La classe well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_ARABICA_749"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type well. La classe well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement."
+}
+
+[3] arabica_coffee
+Système : arabica_plantation
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_ARABICA_749",
+  "ICRAF_AGROFORESTDB_COFFEA_ARABICA"
+]
+Note de preuve :
+Deux sources. EcoCrop : optimal 14-28 °C ; limites absolues 10-34 °C. Agroforestry Database (ICRAF) : température moyenne annuelle de 15 à 25 °C. Règle R2 : préféré = intersection (15-25) ; acceptable = 14 à < 15 et > 25 à 28 ; marginal = 10 à < 14 et > 28 à 34 (limites EcoCrop, ICRAF n'en donne pas) ; inapte < 10 et > 34. Construction de l'auteur ; la plage ICRAF est traitée comme un optimum (elle est présentée comme condition écologique de la culture). À valider localement.
+Méthode de mesure :
+Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).
+Base de mesure :
+Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 15.0,
+    "maximum": 25.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": [
+    {
+      "minimum": 14.0,
+      "maximum": 15.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 25.0,
+      "maximum": 28.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "marginal": [
+    {
+      "minimum": 10.0,
+      "maximum": 14.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 28.0,
+      "maximum": 34.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 10.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 34.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).",
+  "measurement_basis": "Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_ARABICA_749",
+    "ICRAF_AGROFORESTDB_COFFEA_ARABICA"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Deux sources. EcoCrop : optimal 14-28 °C ; limites absolues 10-34 °C. Agroforestry Database (ICRAF) : température moyenne annuelle de 15 à 25 °C. Règle R2 : préféré = intersection (15-25) ; acceptable = 14 à < 15 et > 25 à 28 ; marginal = 10 à < 14 et > 28 à 34 (limites EcoCrop, ICRAF n'en donne pas) ; inapte < 10 et > 34. Construction de l'auteur ; la plage ICRAF est traitée comme un optimum (elle est présentée comme condition écologique de la culture). À valider localement.",
+  "temporal_basis": "annual_climatology"
+}
+
+[4] arabica_coffee
+Système : arabica_plantation
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_ARABICA_749",
+  "ICRAF_AGROFORESTDB_COFFEA_ARABICA"
+]
+Note de preuve :
+Deux sources. EcoCrop : optimal 1400-2300 mm ; limites absolues 750-4200 mm. ICRAF : pluviométrie annuelle moyenne de 1500 à 2000 mm. Règle R2 : préféré = 1500-2000 ; acceptable = 1400 à < 1500 et > 2000 à 2300 ; marginal = 750 à < 1400 et > 2300 à 4200 ; inapte < 750 et > 4200. Construction de l'auteur à valider localement. La limite absolue haute de 4200 mm est très permissive. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 1500.0,
+    "maximum": 2000.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": [
+    {
+      "minimum": 1400.0,
+      "maximum": 1500.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 2000.0,
+      "maximum": 2300.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "marginal": [
+    {
+      "minimum": 750.0,
+      "maximum": 1400.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 2300.0,
+      "maximum": 4200.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 750.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 4200.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_ARABICA_749",
+    "ICRAF_AGROFORESTDB_COFFEA_ARABICA"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Deux sources. EcoCrop : optimal 1400-2300 mm ; limites absolues 750-4200 mm. ICRAF : pluviométrie annuelle moyenne de 1500 à 2000 mm. Règle R2 : préféré = 1500-2000 ; acceptable = 1400 à < 1500 et > 2000 à 2300 ; marginal = 750 à < 1400 et > 2300 à 4200 ; inapte < 750 et > 4200. Construction de l'auteur à valider localement. La limite absolue haute de 4200 mm est très permissive. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[5] beans
+Système : common_bean_rainfed
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_COMMON_BEAN_1668",
+  "FAO_CROP_BEAN_001"
+]
+Note de preuve :
+EcoCrop : pH optimal 5,5-7,5 ; limites absolues 4-9. FAO (fiche haricot) : sols friables et profonds de pH 5,5-6,0 préférés, sans exigence pédologique stricte. Règle R2 : préféré = intersection (5,5-6,0) ; acceptable = > 6,0 à 7,5 (optimum EcoCrop seul) ; marginal = 4 à < 5,5 et > 7,5 à 9 ; inapte < 4 et > 9. Construction de l'auteur : la FAO parle d'une préférence, non d'un optimum chiffré. À valider localement. La limite absolue basse EcoCrop (4) est très permissive pour des sols acides malgaches où le phosphore et l'aluminium limitent (Razafintsalama et al., 2022 ; Raboin et al., 2016).
+Méthode de mesure :
+Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.
+Base de mesure :
+pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.5,
+    "maximum": 6.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": {
+    "minimum": 6.0,
+    "maximum": 7.5,
+    "minimum_inclusive": false,
+    "maximum_inclusive": true
+  },
+  "marginal": [
+    {
+      "minimum": 4.0,
+      "maximum": 5.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.5,
+      "maximum": 9.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 9.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.",
+  "measurement_basis": "pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_COMMON_BEAN_1668",
+    "FAO_CROP_BEAN_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5,5-7,5 ; limites absolues 4-9. FAO (fiche haricot) : sols friables et profonds de pH 5,5-6,0 préférés, sans exigence pédologique stricte. Règle R2 : préféré = intersection (5,5-6,0) ; acceptable = > 6,0 à 7,5 (optimum EcoCrop seul) ; marginal = 4 à < 5,5 et > 7,5 à 9 ; inapte < 4 et > 9. Construction de l'auteur : la FAO parle d'une préférence, non d'un optimum chiffré. À valider localement. La limite absolue basse EcoCrop (4) est très permissive pour des sols acides malgaches où le phosphore et l'aluminium limitent (Razafintsalama et al., 2022 ; Raboin et al., 2016)."
+}
+
+[6] beans
+Système : common_bean_rainfed
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_COMMON_BEAN_1668"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type good. La classe well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. Observation de terrain nécessaire. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_COMMON_BEAN_1668"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type good. La classe well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. Observation de terrain nécessaire. À valider localement."
+}
+
+[7] cassava
+Système : cassava_rainfed
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_CASSAVA_1420",
+  "FAO_CASSAVA_ENV_001"
+]
+Note de preuve :
+Deux sources divergent. EcoCrop : pH optimal 5,5-8 ; limites absolues 4-9. FAO (évaluation environnementale du manioc) : pH optimal 4,5-6,5 ; croissance possible jusqu'à pH 4,0-4,2 et saturation en Al jusqu'à 85 %. Règle R2 (fusion prudente de deux sources) : préféré = intersection des optima (5,5-6,5) ; acceptable = reste de l'union des optima (4,5 à < 5,5 et > 6,5 à 8) ; marginal = 4,0 à < 4,5 et > 8 à 9 ; inapte < 4,0 et > 9. La borne basse marginale est alignée sur la limite absolue EcoCrop (4,0), tandis que la source FAO rapporte une croissance possible jusqu'à 4,0-4,2. Cette fusion est une construction de l'auteur du profil, à valider localement. Importance pratique : un pH 4,5-5,5, fréquent sur les sols ferrallitiques acides, serait classé marginal par EcoCrop seul alors que la FAO le place dans l'optimum.
+Méthode de mesure :
+Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.
+Base de mesure :
+pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.5,
+    "maximum": 6.5,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": [
+    {
+      "minimum": 4.5,
+      "maximum": 5.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.5,
+      "maximum": 8.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "marginal": [
+    {
+      "minimum": 4.0,
+      "maximum": 4.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.0,
+      "maximum": 9.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 9.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.",
+  "measurement_basis": "pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_CASSAVA_1420",
+    "FAO_CASSAVA_ENV_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Deux sources divergent. EcoCrop : pH optimal 5,5-8 ; limites absolues 4-9. FAO (évaluation environnementale du manioc) : pH optimal 4,5-6,5 ; croissance possible jusqu'à pH 4,0-4,2 et saturation en Al jusqu'à 85 %. Règle R2 (fusion prudente de deux sources) : préféré = intersection des optima (5,5-6,5) ; acceptable = reste de l'union des optima (4,5 à < 5,5 et > 6,5 à 8) ; marginal = 4,0 à < 4,5 et > 8 à 9 ; inapte < 4,0 et > 9. La borne basse marginale est alignée sur la limite absolue EcoCrop (4,0), tandis que la source FAO rapporte une croissance possible jusqu'à 4,0-4,2. Cette fusion est une construction de l'auteur du profil, à valider localement. Importance pratique : un pH 4,5-5,5, fréquent sur les sols ferrallitiques acides, serait classé marginal par EcoCrop seul alors que la FAO le place dans l'optimum."
+}
+
+[8] cassava
+Système : cassava_rainfed
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_CASSAVA_1420"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : l'indication générale de croissance défavorable sur sol mal drainé ne suffit pas à établir une classe N. Les autres classes restent inconnues. Observation de terrain nécessaire. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [
+    "excessively_drained"
+  ],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_CASSAVA_1420"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : l'indication générale de croissance défavorable sur sol mal drainé ne suffit pas à établir une classe N. Les autres classes restent inconnues. Observation de terrain nécessaire. À valider localement."
+}
+
+[9] cassava
+Système : cassava_rainfed
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_CASSAVA_1420",
+  "FAO_CASSAVA_ENV_001"
+]
+Note de preuve :
+Deux sources. EcoCrop : optimal 20-29 °C ; limites absolues 10-35 °C. FAO : croissance optimale à 25-29 °C ; arrêt de croissance sous 10 °C. Règle R2 : préféré = intersection des optima (25-29) ; acceptable = 20 à < 25 ; marginal = 10 à < 20 et > 29 à 35 ; inapte < 10 et > 35 (la FAO ne donne pas de limite haute). Construction de l'auteur à valider localement. Le gel peut détruire la partie aérienne dans les zones subtropicales d'altitude (FAO, qui signale du manioc dans les hautes terres subtropicales de Madagascar).
+Méthode de mesure :
+Données de température ERA5-Land agrégées sur la période de campagne.
+Base de mesure :
+Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 25.0,
+    "maximum": 29.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": {
+    "minimum": 20.0,
+    "maximum": 25.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": false
+  },
+  "marginal": [
+    {
+      "minimum": 10.0,
+      "maximum": 20.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 29.0,
+      "maximum": 35.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 10.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 35.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+  "measurement_basis": "Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_CASSAVA_1420",
+    "FAO_CASSAVA_ENV_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Deux sources. EcoCrop : optimal 20-29 °C ; limites absolues 10-35 °C. FAO : croissance optimale à 25-29 °C ; arrêt de croissance sous 10 °C. Règle R2 : préféré = intersection des optima (25-29) ; acceptable = 20 à < 25 ; marginal = 10 à < 20 et > 29 à 35 ; inapte < 10 et > 35 (la FAO ne donne pas de limite haute). Construction de l'auteur à valider localement. Le gel peut détruire la partie aérienne dans les zones subtropicales d'altitude (FAO, qui signale du manioc dans les hautes terres subtropicales de Madagascar).",
+  "temporal_basis": "campaign"
+}
+
+[10] cassava
+Système : cassava_rainfed
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_CASSAVA_1420",
+  "FAO_CASSAVA_ENV_001"
+]
+Note de preuve :
+EcoCrop : optimal 1000-1500 mm ; limites absolues 500-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La FAO confirme 1000-1500 mm bien répartis comme optimum et une tolérance jusqu'à environ 500 mm. La limite absolue haute de 5000 mm est très permissive et à interpréter avec prudence. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Indicateur climatique de long terme. Il ne représente pas le cumul des précipitations pendant une campagne agricole particulière et ne renseigne pas sur leur répartition saisonnière.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 1000.0,
+    "maximum": 1500.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 500.0,
+      "maximum": 1000.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 1500.0,
+      "maximum": 5000.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 500.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 5000.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Indicateur climatique de long terme. Il ne représente pas le cumul des précipitations pendant une campagne agricole particulière et ne renseigne pas sur leur répartition saisonnière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_CASSAVA_1420",
+    "FAO_CASSAVA_ENV_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 1000-1500 mm ; limites absolues 500-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La FAO confirme 1000-1500 mm bien répartis comme optimum et une tolérance jusqu'à environ 500 mm. La limite absolue haute de 5000 mm est très permissive et à interpréter avec prudence. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[11] clove
+Système : clove_agroforestry
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_CLOVE_2462"
+]
+Note de preuve :
+EcoCrop (fiche Eugenia aromatica, synonyme de Syzygium aromaticum) : pH optimal 5-6 ; limites absolues 4,5-7. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.0,
+    "maximum": 6.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.5,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.0,
+      "maximum": 7.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_CLOVE_2462"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop (fiche Eugenia aromatica, synonyme de Syzygium aromaticum) : pH optimal 5-6 ; limites absolues 4,5-7. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement."
+}
+
+[12] clove
+Système : clove_agroforestry
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_CLOVE_2462"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_CLOVE_2462"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement."
+}
+
+[13] clove
+Système : clove_agroforestry
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_CLOVE_2462"
+]
+Note de preuve :
+EcoCrop : optimal 1500-3600 mm ; limites absolues 1200-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop : 1500-3600 mm optimal. Le girofle ne produit pas chaque année (Andriatsitohaina et al., 2024). À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 1500.0,
+    "maximum": 3600.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 1200.0,
+      "maximum": 1500.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 3600.0,
+      "maximum": 4000.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 1200.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 4000.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_CLOVE_2462"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 1500-3600 mm ; limites absolues 1200-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop : 1500-3600 mm optimal. Le girofle ne produit pas chaque année (Andriatsitohaina et al., 2024). À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[14] cocoa
+Système : cocoa_agroforestry
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_COCOA_2074"
+]
+Note de preuve :
+EcoCrop : pH optimal 5-6,5 ; limites absolues 4-8. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.0,
+    "maximum": 6.5,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.0,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.5,
+      "maximum": 8.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_COCOA_2074"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5-6,5 ; limites absolues 4-8. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement."
+}
+
+[15] cocoa
+Système : cocoa_agroforestry
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_COCOA_2074"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_COCOA_2074"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement."
+}
+
+[16] cocoa
+Système : cocoa_agroforestry
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_COCOA_2074"
+]
+Note de preuve :
+EcoCrop : optimal 21-32 °C ; limites absolues 10-38 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop : températures létales de 5 °C au repos et 0 °C en début de croissance ; des températures fréquemment inférieures à 18,8 °C ou supérieures à 32,2 °C sont jugées défavorables (notes EcoCrop), valeurs voisines de l'optimum 21-32 °C et non utilisées comme seuil. À valider localement.
+Méthode de mesure :
+Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).
+Base de mesure :
+Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 21.0,
+    "maximum": 32.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 10.0,
+      "maximum": 21.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 32.0,
+      "maximum": 38.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 10.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 38.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).",
+  "measurement_basis": "Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_COCOA_2074"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 21-32 °C ; limites absolues 10-38 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop : températures létales de 5 °C au repos et 0 °C en début de croissance ; des températures fréquemment inférieures à 18,8 °C ou supérieures à 32,2 °C sont jugées défavorables (notes EcoCrop), valeurs voisines de l'optimum 21-32 °C et non utilisées comme seuil. À valider localement.",
+  "temporal_basis": "annual_climatology"
+}
+
+[17] cocoa
+Système : cocoa_agroforestry
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_COCOA_2074"
+]
+Note de preuve :
+EcoCrop : optimal 1200-3000 mm ; limites absolues 900-7600 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite absolue haute de 7600 mm est très permissive. À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 1200.0,
+    "maximum": 3000.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 900.0,
+      "maximum": 1200.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 3000.0,
+      "maximum": 7600.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 900.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7600.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_COCOA_2074"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 1200-3000 mm ; limites absolues 900-7600 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite absolue haute de 7600 mm est très permissive. À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[18] groundnut
+Système : groundnut_rainfed
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_GROUNDNUT_2199",
+  "FAO_CROP_GROUNDNUT_001"
+]
+Note de preuve :
+EcoCrop : pH optimal 5,5-6,5 ; limites absolues 4,5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique qu'à pH inférieur à 6 un chaulage peut être nécessaire pour éviter les toxicités aluminique et manganique. Référence internationale ; aucune donnée malgache vérifiée. À valider localement.
+Méthode de mesure :
+Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.
+Base de mesure :
+pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.5,
+    "maximum": 6.5,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.5,
+      "maximum": 5.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.5,
+      "maximum": 8.5,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.5,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.",
+  "measurement_basis": "pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_GROUNDNUT_2199",
+    "FAO_CROP_GROUNDNUT_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5,5-6,5 ; limites absolues 4,5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique qu'à pH inférieur à 6 un chaulage peut être nécessaire pour éviter les toxicités aluminique et manganique. Référence internationale ; aucune donnée malgache vérifiée. À valider localement."
+}
+
+[19] groundnut
+Système : groundnut_rainfed
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_GROUNDNUT_2199"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les données consultées ne permettent pas de leur attribuer une classe N. La sensibilité à l'excès d'eau ne suffit pas à établir une inaptitude pour la classe de drainage excessive. Les autres classes restent inconnues. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_GROUNDNUT_2199"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les données consultées ne permettent pas de leur attribuer une classe N. La sensibilité à l'excès d'eau ne suffit pas à établir une inaptitude pour la classe de drainage excessive. Les autres classes restent inconnues. À valider localement."
+}
+
+[20] groundnut
+Système : groundnut_rainfed
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_GROUNDNUT_2199"
+]
+Note de preuve :
+EcoCrop : optimal 22-32 °C ; limites absolues 10-45 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les limites absolues (jusqu'à 45 °C) sont très permissives. Aucune donnée de température de la fiche FAO n'a été lue : pas de croisement possible. À valider localement.
+Méthode de mesure :
+Données de température ERA5-Land agrégées sur la période de campagne.
+Base de mesure :
+Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 22.0,
+    "maximum": 32.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 10.0,
+      "maximum": 22.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 32.0,
+      "maximum": 45.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 10.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 45.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+  "measurement_basis": "Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_GROUNDNUT_2199"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 22-32 °C ; limites absolues 10-45 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les limites absolues (jusqu'à 45 °C) sont très permissives. Aucune donnée de température de la fiche FAO n'a été lue : pas de croisement possible. À valider localement.",
+  "temporal_basis": "campaign"
+}
+
+[21] groundnut
+Système : groundnut_rainfed
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_GROUNDNUT_2199",
+  "FAO_CROP_GROUNDNUT_001"
+]
+Note de preuve :
+EcoCrop : optimal 600-1500 mm ; limites absolues 400-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique environ 500-700 mm de pluie fiable sur le cycle en culture pluviale, cohérent avec la borne basse optimale EcoCrop. La limite absolue haute de 4000 mm est très permissive et à interpréter avec prudence. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Indicateur climatique de long terme. Il ne représente pas le cumul des précipitations pendant une campagne agricole particulière et ne renseigne pas sur leur répartition saisonnière.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 600.0,
+    "maximum": 1500.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 400.0,
+      "maximum": 600.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 1500.0,
+      "maximum": 4000.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 400.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 4000.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Indicateur climatique de long terme. Il ne représente pas le cumul des précipitations pendant une campagne agricole particulière et ne renseigne pas sur leur répartition saisonnière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_GROUNDNUT_2199",
+    "FAO_CROP_GROUNDNUT_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 600-1500 mm ; limites absolues 400-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique environ 500-700 mm de pluie fiable sur le cycle en culture pluviale, cohérent avec la borne basse optimale EcoCrop. La limite absolue haute de 4000 mm est très permissive et à interpréter avec prudence. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[22] litchi
+Système : litchi_orchard
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_LITCHI_1357"
+]
+Note de preuve :
+EcoCrop : pH optimal 5,5-6,5 ; limites absolues 5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.5,
+    "maximum": 6.5,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 5.0,
+      "maximum": 5.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.5,
+      "maximum": 8.5,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.5,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_LITCHI_1357"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5,5-6,5 ; limites absolues 5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement."
+}
+
+[23] litchi
+Système : litchi_orchard
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_LITCHI_1357"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal well et une tolérance absolue well, poorly et excessive. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained sont retenues comme marginales, car elles figurent dans la plage de tolérance absolue sans appartenir à la plage optimale. Les classes intermédiaires restent inconnues. iSDAsoil ne fournit pas directement cette classe de drainage. Cette interprétation internationale reste à valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [
+    "poorly_drained",
+    "excessively_drained"
+  ],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_LITCHI_1357"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal well et une tolérance absolue well, poorly et excessive. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained sont retenues comme marginales, car elles figurent dans la plage de tolérance absolue sans appartenir à la plage optimale. Les classes intermédiaires restent inconnues. iSDAsoil ne fournit pas directement cette classe de drainage. Cette interprétation internationale reste à valider localement."
+}
+
+[24] litchi
+Système : litchi_orchard
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_LITCHI_1357"
+]
+Note de preuve :
+EcoCrop : optimal 20-35 °C ; limites absolues 15-40 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop : températures létales de -5 °C au repos et -1 °C en début de croissance ; sensibilité au vent. La température hivernale favorable à la floraison n'est pas documentée par les sources lues. À valider localement.
+Méthode de mesure :
+Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).
+Base de mesure :
+Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 20.0,
+    "maximum": 35.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 15.0,
+      "maximum": 20.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 35.0,
+      "maximum": 40.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 15.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 40.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).",
+  "measurement_basis": "Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_LITCHI_1357"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 20-35 °C ; limites absolues 15-40 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop : températures létales de -5 °C au repos et -1 °C en début de croissance ; sensibilité au vent. La température hivernale favorable à la floraison n'est pas documentée par les sources lues. À valider localement.",
+  "temporal_basis": "annual_climatology"
+}
+
+[25] litchi
+Système : litchi_orchard
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_LITCHI_1357"
+]
+Note de preuve :
+EcoCrop : optimal 1000-1700 mm ; limites absolues 700-2800 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop (notes) : rendements de 10 à 80 kg/arbre à 10 ans, soit 0,7-11,2 t/ha, 2 t/ha en moyenne. À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 1000.0,
+    "maximum": 1700.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 700.0,
+      "maximum": 1000.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 1700.0,
+      "maximum": 2800.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 700.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 2800.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_LITCHI_1357"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 1000-1700 mm ; limites absolues 700-2800 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop (notes) : rendements de 10 à 80 kg/arbre à 10 ans, soit 0,7-11,2 t/ha, 2 t/ha en moyenne. À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[26] maize
+Système : maize_rainfed
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_MAIZE_238663",
+  "ECOCROP_MAIZE_2175",
+  "RABOIN_2016_LIMING_BIOCHAR_MG",
+  "PALCHETTI_2019_MAIZE_SOUTH_MG"
+]
+Note de preuve :
+EcoCrop : pH optimal 5-7 ; limites absolues 4,5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Contexte malgache : Raboin et al. (2016) décrivent l'acidité des sols des Hautes Terres (toxicité aluminique, faible CEC, faible P disponible) comme une contrainte majeure ; l'apport de dolomie a augmenté le pH et amélioré les rendements de maïs. Palchetti et al. (2019) rapportent un rendement moyen de 1,2 t/ha (pH 4,8) contre 3,6 t/ha (pH 5,8) sur deux sites de l'Horombe, sans en tirer de seuil. Ne pas déduire de seuil de ces essais. À valider localement.
+Méthode de mesure :
+Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.
+Base de mesure :
+pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.0,
+    "maximum": 7.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.5,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.0,
+      "maximum": 8.5,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.5,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.",
+  "measurement_basis": "pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_MAIZE_238663",
+    "ECOCROP_MAIZE_2175",
+    "RABOIN_2016_LIMING_BIOCHAR_MG",
+    "PALCHETTI_2019_MAIZE_SOUTH_MG"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5-7 ; limites absolues 4,5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Contexte malgache : Raboin et al. (2016) décrivent l'acidité des sols des Hautes Terres (toxicité aluminique, faible CEC, faible P disponible) comme une contrainte majeure ; l'apport de dolomie a augmenté le pH et amélioré les rendements de maïs. Palchetti et al. (2019) rapportent un rendement moyen de 1,2 t/ha (pH 4,8) contre 3,6 t/ha (pH 5,8) sur deux sites de l'Horombe, sans en tirer de seuil. Ne pas déduire de seuil de ces essais. À valider localement."
+}
+
+[27] maize
+Système : maize_rainfed
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_MAIZE_238663"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : son absence des catégories EcoCrop ne démontre pas une inaptitude. Les classes intermédiaires restent inconnues. Observation de terrain nécessaire. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [
+    "excessively_drained"
+  ],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_MAIZE_238663"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : son absence des catégories EcoCrop ne démontre pas une inaptitude. Les classes intermédiaires restent inconnues. Observation de terrain nécessaire. À valider localement."
+}
+
+[28] maize
+Système : maize_rainfed
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_MAIZE_238663",
+  "ECOCROP_MAIZE_2175"
+]
+Note de preuve :
+EcoCrop : optimal 600-1200 mm ; limites absolues 400-1800 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Cumul annuel EcoCrop ; la répartition saisonnière n'est pas prise en compte. Palchetti et al. (2019) cultivent du maïs pluvial avec environ 800-860 mm de pluie de saison humide (valeur dans l'intervalle préféré) ; les rendements dépendent fortement du sol. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Indicateur climatique de long terme. Il ne représente pas le cumul des précipitations pendant une campagne agricole particulière et ne renseigne pas sur leur répartition saisonnière.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 600.0,
+    "maximum": 1200.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 400.0,
+      "maximum": 600.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 1200.0,
+      "maximum": 1800.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 400.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 1800.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Indicateur climatique de long terme. Il ne représente pas le cumul des précipitations pendant une campagne agricole particulière et ne renseigne pas sur leur répartition saisonnière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_MAIZE_238663",
+    "ECOCROP_MAIZE_2175"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 600-1200 mm ; limites absolues 400-1800 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Cumul annuel EcoCrop ; la répartition saisonnière n'est pas prise en compte. Palchetti et al. (2019) cultivent du maïs pluvial avec environ 800-860 mm de pluie de saison humide (valeur dans l'intervalle préféré) ; les rendements dépendent fortement du sol. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[29] onion
+Système : onion_open_field
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_ONION_551",
+  "FAO_CROP_ONION_001"
+]
+Note de preuve :
+EcoCrop : pH optimal 6-7 ; limites absolues 4,3-8,3. La fiche FAO indique le même optimum (6-7). Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite basse absolue de 4,3 est très permissive. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 6.0,
+    "maximum": 7.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.3,
+      "maximum": 6.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.0,
+      "maximum": 8.3,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.3,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.3,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_ONION_551",
+    "FAO_CROP_ONION_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 6-7 ; limites absolues 4,3-8,3. La fiche FAO indique le même optimum (6-7). Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite basse absolue de 4,3 est très permissive. À valider localement."
+}
+
+[30] onion
+Système : onion_open_field
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_ONION_551"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les informations disponibles sur les effets de la sur-irrigation ne suffisent pas à établir une classe N pour ces catégories de drainage. Les autres classes restent inconnues. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_ONION_551"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les informations disponibles sur les effets de la sur-irrigation ne suffisent pas à établir une classe N pour ces catégories de drainage. Les autres classes restent inconnues. À valider localement."
+}
+
+[31] onion
+Système : onion_open_field
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_ONION_551",
+  "FAO_CROP_ONION_001"
+]
+Note de preuve :
+Deux sources. EcoCrop : optimal 12-25 °C ; limites absolues 4-30 °C. FAO : température moyenne journalière optimale 15-20 °C ; temps frais à l'implantation puis chaud et sec à la maturation ; la floraison est déclenchée sous 14-16 °C. Règle R2 : préféré = intersection des optima (15-20) ; acceptable = 12 à < 15 et > 20 à 25 ; marginal = 4 à < 12 et > 25 à 30 ; inapte < 4 et > 30. Construction de l'auteur à valider localement. La température seule ne suffit pas : la formation du bulbe dépend de la durée du jour (seuil critique de 11 à 16 h selon la variété), et une variété de jours longs sous tropiques ne forme pas de bulbe (FAO).
+Méthode de mesure :
+Données de température ERA5-Land agrégées sur la période de campagne.
+Base de mesure :
+Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 15.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": [
+    {
+      "minimum": 12.0,
+      "maximum": 15.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 20.0,
+      "maximum": 25.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "marginal": [
+    {
+      "minimum": 4.0,
+      "maximum": 12.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 25.0,
+      "maximum": 30.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 30.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Données de température ERA5-Land agrégées sur la période de campagne.",
+  "measurement_basis": "Température moyenne de l'air sur la période de campagne agricole. EcoCrop ne précise pas la période d'agrégation de ses seuils ; l'interprétation retenue (moyenne sur le cycle cultural) reste à valider.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_ONION_551",
+    "FAO_CROP_ONION_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Deux sources. EcoCrop : optimal 12-25 °C ; limites absolues 4-30 °C. FAO : température moyenne journalière optimale 15-20 °C ; temps frais à l'implantation puis chaud et sec à la maturation ; la floraison est déclenchée sous 14-16 °C. Règle R2 : préféré = intersection des optima (15-20) ; acceptable = 12 à < 15 et > 20 à 25 ; marginal = 4 à < 12 et > 25 à 30 ; inapte < 4 et > 30. Construction de l'auteur à valider localement. La température seule ne suffit pas : la formation du bulbe dépend de la durée du jour (seuil critique de 11 à 16 h selon la variété), et une variété de jours longs sous tropiques ne forme pas de bulbe (FAO).",
+  "temporal_basis": "campaign"
+}
+
+[32] pepper
+Système : pepper_agroforestry
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_PEPPER_1714"
+]
+Note de preuve :
+EcoCrop : pH optimal 6-7 ; limites absolues 5-7,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 6.0,
+    "maximum": 7.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 5.0,
+      "maximum": 6.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.0,
+      "maximum": 7.5,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.5,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_PEPPER_1714"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 6-7 ; limites absolues 5-7,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement."
+}
+
+[33] pepper
+Système : pepper_agroforestry
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_PEPPER_1714"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_PEPPER_1714"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement."
+}
+
+[34] pepper
+Système : pepper_agroforestry
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_PEPPER_1714"
+]
+Note de preuve :
+EcoCrop : optimal 22-35 °C ; limites absolues 10-40 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Aucune température létale renseignée par EcoCrop. À valider localement.
+Méthode de mesure :
+Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).
+Base de mesure :
+Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 22.0,
+    "maximum": 35.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 10.0,
+      "maximum": 22.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 35.0,
+      "maximum": 40.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 10.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 40.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).",
+  "measurement_basis": "Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_PEPPER_1714"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 22-35 °C ; limites absolues 10-40 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Aucune température létale renseignée par EcoCrop. À valider localement.",
+  "temporal_basis": "annual_climatology"
+}
+
+[35] pepper
+Système : pepper_agroforestry
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_PEPPER_1714"
+]
+Note de preuve :
+EcoCrop : optimal 2500-4000 mm ; limites absolues 2000-5500 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. L'optimum de 2500-4000 mm est supérieur à la pluviométrie de la plupart des régions malgaches : le classement pourra y être majoritairement marginal ou inapte, ce qui n'est pas un seuil validé localement. À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 2500.0,
+    "maximum": 4000.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 2000.0,
+      "maximum": 2500.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 4000.0,
+      "maximum": 5500.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 2000.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 5500.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_PEPPER_1714"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 2500-4000 mm ; limites absolues 2000-5500 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. L'optimum de 2500-4000 mm est supérieur à la pluviométrie de la plupart des régions malgaches : le classement pourra y être majoritairement marginal ou inapte, ce qui n'est pas un seuil validé localement. À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[36] potato
+Système : potato_open_field
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_POTATO_1971",
+  "FAO_CROP_POTATO_001"
+]
+Note de preuve :
+Deux sources. EcoCrop : pH optimal 5-6,2 ; limites absolues 4,2-8,5. FAO : sol bien drainé, aéré et poreux de pH 5-6. Règle R2 : préféré = intersection (5-6) ; acceptable = > 6 à 6,2 ; marginal = 4,2 à < 5 et > 6,2 à 8,5 ; inapte < 4,2 et > 8,5. Construction de l'auteur ; la FAO exprime une préférence. La limite haute absolue de 8,5 est très permissive. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.0,
+    "maximum": 6.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": {
+    "minimum": 6.0,
+    "maximum": 6.2,
+    "minimum_inclusive": false,
+    "maximum_inclusive": true
+  },
+  "marginal": [
+    {
+      "minimum": 4.2,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.2,
+      "maximum": 8.5,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.2,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.5,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_POTATO_1971",
+    "FAO_CROP_POTATO_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Deux sources. EcoCrop : pH optimal 5-6,2 ; limites absolues 4,2-8,5. FAO : sol bien drainé, aéré et poreux de pH 5-6. Règle R2 : préféré = intersection (5-6) ; acceptable = > 6 à 6,2 ; marginal = 4,2 à < 5 et > 6,2 à 8,5 ; inapte < 4,2 et > 8,5. Construction de l'auteur ; la FAO exprime une préférence. La limite haute absolue de 8,5 est très permissive. À valider localement."
+}
+
+[37] potato
+Système : potato_open_field
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_POTATO_1971"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : les informations disponibles sur le drainage et l'aération ne suffisent pas à établir une classe N. Les autres classes restent inconnues. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [
+    "excessively_drained"
+  ],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_POTATO_1971"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : les informations disponibles sur le drainage et l'aération ne suffisent pas à établir une classe N. Les autres classes restent inconnues. À valider localement."
+}
+
+[38] rice
+Système : rice_irrigated_lowland
+Catégorie : soil
+Type : numeric
+Variable : effective_soil_depth
+Source IDs :
+[
+  "FAO_LAND_EVAL_STEP5",
+  "FAO_SOIL_EFFECTIVE_DEPTH_001"
+]
+Note de preuve :
+Classes issues du tableau 6 de la FAO pour le bunded rice : S1 >80 cm ; S2 60-80 cm ; S3 40-60 cm ; N <40 cm. Convention de limites retenue pour éviter les chevauchements : 60 et 80 cm appartiennent à S2. Seuils internationaux à adapter et valider pour Madagascar. La profondeur bedrock_depth d'iSDAsoil peut fournir un indice complémentaire, mais ne mesure pas directement la profondeur effective.
+Méthode de mesure :
+Observation d'un profil pédologique ou mesure de terrain permettant d'identifier la profondeur réellement exploitable par les racines
+Base de mesure :
+Épaisseur de sol pénétrable par les racines avant rencontre d'une limitation physique ou chimique importante. Ne correspond pas automatiquement à la profondeur jusqu'à la roche mère.
+Données complètes :
+{
+  "variable": "effective_soil_depth",
+  "unit": "cm",
+  "preferred": {
+    "minimum": 80.0,
+    "maximum": null,
+    "minimum_inclusive": false,
+    "maximum_inclusive": true
+  },
+  "acceptable": {
+    "minimum": 60.0,
+    "maximum": 80.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "marginal": {
+    "minimum": 40.0,
+    "maximum": 60.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": false
+  },
+  "unsuitable": {
+    "minimum": 0.0,
+    "maximum": 40.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": false
+  },
+  "measurement_method": "Observation d'un profil pédologique ou mesure de terrain permettant d'identifier la profondeur réellement exploitable par les racines",
+  "measurement_basis": "Épaisseur de sol pénétrable par les racines avant rencontre d'une limitation physique ou chimique importante. Ne correspond pas automatiquement à la profondeur jusqu'à la roche mère.",
+  "depth_cm": null,
+  "source_ids": [
+    "FAO_LAND_EVAL_STEP5",
+    "FAO_SOIL_EFFECTIVE_DEPTH_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Classes issues du tableau 6 de la FAO pour le bunded rice : S1 >80 cm ; S2 60-80 cm ; S3 40-60 cm ; N <40 cm. Convention de limites retenue pour éviter les chevauchements : 60 et 80 cm appartiennent à S2. Seuils internationaux à adapter et valider pour Madagascar. La profondeur bedrock_depth d'iSDAsoil peut fournir un indice complémentaire, mais ne mesure pas directement la profondeur effective."
+}
+
+[39] rice
+Système : rice_irrigated_lowland
+Catégorie : soil
+Type : numeric
+Variable : electrical_conductivity_saturation_extract
+Source IDs :
+[
+  "FAO_LAND_EVAL_STEP5"
+]
+Note de preuve :
+Seuils issus de l'exemple FAO de classification des terres pour le riz irrigué en parcelle aménagée. Référence internationale indicative à valider dans les conditions malgaches. iSDAsoil ne fournit pas directement cette mesure dans les propriétés actuellement exploitées par VOLIKO.
+Méthode de mesure :
+Mesure de la conductivité électrique de l'extrait de pâte saturée du sol (ECe), à 25 °C.
+Base de mesure :
+Conductivité électrique de l'extrait de pâte saturée. Ne pas confondre avec la conductivité de l'eau d'irrigation ou celle de l'eau de submersion.
+Données complètes :
+{
+  "variable": "electrical_conductivity_saturation_extract",
+  "unit": "dS/m",
+  "preferred": {
+    "minimum": 0.0,
+    "maximum": 3.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": false
+  },
+  "acceptable": {
+    "minimum": 3.0,
+    "maximum": 5.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "marginal": {
+    "minimum": 5.0,
+    "maximum": 7.0,
+    "minimum_inclusive": false,
+    "maximum_inclusive": true
+  },
+  "unsuitable": {
+    "minimum": 7.0,
+    "maximum": null,
+    "minimum_inclusive": false,
+    "maximum_inclusive": true
+  },
+  "measurement_method": "Mesure de la conductivité électrique de l'extrait de pâte saturée du sol (ECe), à 25 °C.",
+  "measurement_basis": "Conductivité électrique de l'extrait de pâte saturée. Ne pas confondre avec la conductivité de l'eau d'irrigation ou celle de l'eau de submersion.",
+  "depth_cm": null,
+  "source_ids": [
+    "FAO_LAND_EVAL_STEP5"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Seuils issus de l'exemple FAO de classification des terres pour le riz irrigué en parcelle aménagée. Référence internationale indicative à valider dans les conditions malgaches. iSDAsoil ne fournit pas directement cette mesure dans les propriétés actuellement exploitées par VOLIKO."
+}
+
+[40] rice
+Système : rice_irrigated_lowland
+Catégorie : soil
+Type : numeric
+Variable : flooded_soil_ph
+Source IDs :
+[
+  "FAO_LAND_EVAL_STEP5",
+  "FAO_PADDY_SOIL_SURVEY_001"
+]
+Note de preuve :
+Classes issues du tableau FAO d'exemple pour le riz irrigué en parcelle aménagée. Les limites sont réparties sans chevauchement pour permettre une classification informatique déterministe. Ces seuils sont indicatifs et doivent être validés dans les conditions malgaches. Le pH iSDAsoil ne doit jamais être utilisé comme substitut direct au pH mesuré sous submersion.
+Méthode de mesure :
+Mesure directe du pH du sol en conditions de submersion, avec un pH-mètre étalonné et un protocole documenté.
+Base de mesure :
+pH du sol inondé. Cette mesure est distincte du pH du sol séché ou du pH estimé par iSDAsoil. La durée de submersion et les conditions de mesure doivent être consignées.
+Données complètes :
+{
+  "variable": "flooded_soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 6.0,
+    "maximum": 7.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": [
+    {
+      "minimum": 5.0,
+      "maximum": 6.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.0,
+      "maximum": 8.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "marginal": [
+    {
+      "minimum": 4.5,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.0,
+      "maximum": 8.5,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.5,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure directe du pH du sol en conditions de submersion, avec un pH-mètre étalonné et un protocole documenté.",
+  "measurement_basis": "pH du sol inondé. Cette mesure est distincte du pH du sol séché ou du pH estimé par iSDAsoil. La durée de submersion et les conditions de mesure doivent être consignées.",
+  "depth_cm": null,
+  "source_ids": [
+    "FAO_LAND_EVAL_STEP5",
+    "FAO_PADDY_SOIL_SURVEY_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Classes issues du tableau FAO d'exemple pour le riz irrigué en parcelle aménagée. Les limites sont réparties sans chevauchement pour permettre une classification informatique déterministe. Ces seuils sont indicatifs et doivent être validés dans les conditions malgaches. Le pH iSDAsoil ne doit jamais être utilisé comme substitut direct au pH mesuré sous submersion."
+}
+
+[41] rice
+Système : rice_irrigated_lowland
+Catégorie : soil
+Type : categorical
+Variable : texture_class
+Source IDs :
+[
+  "FAO_LAND_EVAL_STEP5",
+  "ISDA_TEXTURE_CLASS_001"
+]
+Note de preuve :
+Classification issue de l'exemple FAO international pour le bunded rice (riz aménagé et endigué), tableau 6 de l'évaluation de l'aptitude des terres. Correspondance des classes USDA : S1 = Clay, Silty Clay, Silty Clay Loam et Loam ; S2 = Sandy Clay, Sandy Clay Loam, Silt Loam et Silt ; S3 = Sandy Loam ; N = Sand et Loamy Sand. La classe Clay Loam (CL), bien que présente dans la nomenclature USDA/iSDAsoil, n'est pas explicitement classée dans cet exemple FAO : elle doit donc rester inconnue (UNKNOWN), sans extrapolation à partir des classes voisines. Cette correspondance internationale ne constitue pas encore une validation pour toutes les régions et variétés de Madagascar. iSDAsoil fournit également une classe distincte à 20-50 cm : cette seconde profondeur devra être évaluée séparément. La texture seule ne permet pas de conclure sur la perméabilité réelle, l'infiltration ou la capacité de maintenir une lame d'eau.
+Méthode de mesure :
+Classification texturale USDA fournie par iSDAsoil
+Base de mesure :
+Classe texturale estimée à partir de la distribution granulométrique. Correspondance des classes USDA avec les classes FAO du tableau 6 relatif au riz aménagé.
+Données complètes :
+{
+  "variable": "texture_class",
+  "preferred_values": [
+    "Clay",
+    "Silty Clay",
+    "Silty Clay Loam",
+    "Loam"
+  ],
+  "acceptable_values": [
+    "Sandy Clay",
+    "Sandy Clay Loam",
+    "Silt Loam",
+    "Silt"
+  ],
+  "marginal_values": [
+    "Sandy Loam"
+  ],
+  "unsuitable_values": [
+    "Sand",
+    "Loamy Sand"
+  ],
+  "measurement_method": "Classification texturale USDA fournie par iSDAsoil",
+  "measurement_basis": "Classe texturale estimée à partir de la distribution granulométrique. Correspondance des classes USDA avec les classes FAO du tableau 6 relatif au riz aménagé.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "FAO_LAND_EVAL_STEP5",
+    "ISDA_TEXTURE_CLASS_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Classification issue de l'exemple FAO international pour le bunded rice (riz aménagé et endigué), tableau 6 de l'évaluation de l'aptitude des terres. Correspondance des classes USDA : S1 = Clay, Silty Clay, Silty Clay Loam et Loam ; S2 = Sandy Clay, Sandy Clay Loam, Silt Loam et Silt ; S3 = Sandy Loam ; N = Sand et Loamy Sand. La classe Clay Loam (CL), bien que présente dans la nomenclature USDA/iSDAsoil, n'est pas explicitement classée dans cet exemple FAO : elle doit donc rester inconnue (UNKNOWN), sans extrapolation à partir des classes voisines. Cette correspondance internationale ne constitue pas encore une validation pour toutes les régions et variétés de Madagascar. iSDAsoil fournit également une classe distincte à 20-50 cm : cette seconde profondeur devra être évaluée séparément. La texture seule ne permet pas de conclure sur la perméabilité réelle, l'infiltration ou la capacité de maintenir une lame d'eau."
+}
+
+[42] rice
+Système : rice_irrigated_lowland
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "FAO_LAND_EVAL_STEP5",
+  "FAO_DRAINAGE_CLASSES_001"
+]
+Note de preuve :
+Classement indicatif issu de l'exemple FAO pour le riz en parcelle aménagée et inondée : mal drainé = S1 ; imparfaitement drainé = S2 ; modérément bien drainé = S3 ; excessivement drainé = N. Ce classement ne doit pas être généralisé aux autres systèmes rizicoles ni aux autres cultures. Les sols très mal drainés nécessitent une évaluation spécifique : ils ne sont pas automatiquement assimilés à la classe mal drainée de ce tableau. iSDAsoil ne fournit pas directement cette classe ; une observation de terrain est nécessaire.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "poorly_drained"
+  ],
+  "acceptable_values": [
+    "imperfectly_drained"
+  ],
+  "marginal_values": [
+    "moderately_well_drained"
+  ],
+  "unsuitable_values": [
+    "excessively_drained"
+  ],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "FAO_LAND_EVAL_STEP5",
+    "FAO_DRAINAGE_CLASSES_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Classement indicatif issu de l'exemple FAO pour le riz en parcelle aménagée et inondée : mal drainé = S1 ; imparfaitement drainé = S2 ; modérément bien drainé = S3 ; excessivement drainé = N. Ce classement ne doit pas être généralisé aux autres systèmes rizicoles ni aux autres cultures. Les sols très mal drainés nécessitent une évaluation spécifique : ils ne sont pas automatiquement assimilés à la classe mal drainée de ce tableau. iSDAsoil ne fournit pas directement cette classe ; une observation de terrain est nécessaire."
+}
+
+[43] rice
+Système : rice_irrigated_lowland
+Catégorie : terrain
+Type : numeric
+Variable : slope_angle
+Source IDs :
+[
+  "FAO_LAND_EVAL_STEP5"
+]
+Note de preuve :
+Seuils issus de l'exemple FAO de classification des terres pour le riz aménagé (bunded rice). Référence internationale à adapter et valider pour les conditions de Madagascar. Ne pas confondre degrés et pourcentage. L'évaluation d'une parcelle doit tenir compte de la variabilité spatiale si son polygone est disponible.
+Méthode de mesure :
+Estimation géospatiale de la pente
+Base de mesure :
+Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle.
+Données complètes :
+{
+  "variable": "slope_angle",
+  "unit": "degrees",
+  "preferred": {
+    "minimum": 0.0,
+    "maximum": 1.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": false
+  },
+  "acceptable": {
+    "minimum": 1.0,
+    "maximum": 2.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": false
+  },
+  "marginal": {
+    "minimum": 2.0,
+    "maximum": 6.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "unsuitable": {
+    "minimum": 6.0,
+    "maximum": null,
+    "minimum_inclusive": false,
+    "maximum_inclusive": true
+  },
+  "measurement_method": "Estimation géospatiale de la pente",
+  "measurement_basis": "Pente du terrain exprimée en degrés. Une valeur ponctuelle ne représente pas nécessairement toute la parcelle.",
+  "depth_cm": null,
+  "source_ids": [
+    "FAO_LAND_EVAL_STEP5"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Seuils issus de l'exemple FAO de classification des terres pour le riz aménagé (bunded rice). Référence internationale à adapter et valider pour les conditions de Madagascar. Ne pas confondre degrés et pourcentage. L'évaluation d'une parcelle doit tenir compte de la variabilité spatiale si son polygone est disponible."
+}
+
+[44] robusta_coffee
+Système : robusta_plantation
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_ROBUSTA_750"
+]
+Note de preuve :
+EcoCrop : pH optimal 5-6,3 ; limites absolues 4-8. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.0,
+    "maximum": 6.3,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.0,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.3,
+      "maximum": 8.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_ROBUSTA_750"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5-6,3 ; limites absolues 4-8. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement."
+}
+
+[45] robusta_coffee
+Système : robusta_plantation
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_ROBUSTA_750"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal well et une tolérance absolue well ou poorly. Well_drained est préférée et poorly_drained reste marginale. Excessively_drained n'est pas classée : son absence des catégories EcoCrop ne démontre pas une inaptitude. La tolérance à une submersion temporaire appuie le classement marginal de poorly_drained. Les autres classes restent inconnues. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [
+    "poorly_drained"
+  ],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_ROBUSTA_750"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal well et une tolérance absolue well ou poorly. Well_drained est préférée et poorly_drained reste marginale. Excessively_drained n'est pas classée : son absence des catégories EcoCrop ne démontre pas une inaptitude. La tolérance à une submersion temporaire appuie le classement marginal de poorly_drained. Les autres classes restent inconnues. À valider localement."
+}
+
+[46] robusta_coffee
+Système : robusta_plantation
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_ROBUSTA_750"
+]
+Note de preuve :
+EcoCrop : optimal 20-30 °C ; limites absolues 12-36 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop (notes) : 5-7 °C sont les températures les plus basses tolérées longtemps ; plus sensible au froid que l'arabica et détruit par le gel. Floraison seulement avec des jours de 13 heures ou moins. À valider localement.
+Méthode de mesure :
+Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).
+Base de mesure :
+Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 20.0,
+    "maximum": 30.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 12.0,
+      "maximum": 20.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 30.0,
+      "maximum": 36.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 12.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 36.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).",
+  "measurement_basis": "Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_ROBUSTA_750"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 20-30 °C ; limites absolues 12-36 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop (notes) : 5-7 °C sont les températures les plus basses tolérées longtemps ; plus sensible au froid que l'arabica et détruit par le gel. Floraison seulement avec des jours de 13 heures ou moins. À valider localement.",
+  "temporal_basis": "annual_climatology"
+}
+
+[47] robusta_coffee
+Système : robusta_plantation
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_ROBUSTA_750"
+]
+Note de preuve :
+EcoCrop : optimal 1700-3000 mm ; limites absolues 900-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les vents forts, secs, chauds ou froids, la grêle et les fortes pluies endommagent la culture (EcoCrop, notes). À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 1700.0,
+    "maximum": 3000.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 900.0,
+      "maximum": 1700.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 3000.0,
+      "maximum": 4000.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 900.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 4000.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_ROBUSTA_750"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 1700-3000 mm ; limites absolues 900-4000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les vents forts, secs, chauds ou froids, la grêle et les fortes pluies endommagent la culture (EcoCrop, notes). À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+[48] sugarcane
+Système : sugarcane_plantation
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_SUGARCANE_1884",
+  "FAO_CROP_SUGARCANE_001"
+]
+Note de preuve :
+EcoCrop : pH optimal 5-8 ; limites absolues 4,5-9. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique que la canne n'exige pas de type de sol particulier. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.0,
+    "maximum": 8.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.5,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.0,
+      "maximum": 9.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 9.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_SUGARCANE_1884",
+    "FAO_CROP_SUGARCANE_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5-8 ; limites absolues 4,5-9. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique que la canne n'exige pas de type de sol particulier. À valider localement."
+}
+
+[49] sweet_potato
+Système : sweet_potato_rainfed
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_SWEET_POTATO_1265",
+  "FAO_SWEET_POTATO_CUBA_001"
+]
+Note de preuve :
+Deux sources. EcoCrop : pH optimal 5-7 ; limites absolues 4-8,7. FAO (Paneque Ramirez, contexte cubain) : optimum 5,5-6,5. Règle R2 : préféré = intersection (5,5-6,5) ; acceptable = 5 à < 5,5 et > 6,5 à 7 ; marginal = 4 à < 5 et > 7 à 8,7 ; inapte < 4 et > 8,7. Construction de l'auteur ; la source FAO provient de Cuba. À valider localement. La même source indique que les propriétés chimiques du sol sont moins limitantes que les propriétés structurales.
+Méthode de mesure :
+Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.
+Base de mesure :
+pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.5,
+    "maximum": 6.5,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": [
+    {
+      "minimum": 5.0,
+      "maximum": 5.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.5,
+      "maximum": 7.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "marginal": [
+    {
+      "minimum": 4.0,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.0,
+      "maximum": 8.7,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.7,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Pour la donnée iSDAsoil : estimation modélisée du pH du sol, fondée sur des mesures de référence réalisées en suspension sol:eau au rapport 1:1. Pour une analyse de laboratoire locale, consigner la méthode effectivement utilisée ; ne pas assimiler automatiquement des résultats issus de méthodes différentes.",
+  "measurement_basis": "pH du sol non submergé. La référence analytique iSDAsoil utilise une suspension sol:eau au rapport 1:1 ; la valeur fournie par l'API reste une estimation modélisée et non une mesure directe de l'échantillon. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_SWEET_POTATO_1265",
+    "FAO_SWEET_POTATO_CUBA_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Deux sources. EcoCrop : pH optimal 5-7 ; limites absolues 4-8,7. FAO (Paneque Ramirez, contexte cubain) : optimum 5,5-6,5. Règle R2 : préféré = intersection (5,5-6,5) ; acceptable = 5 à < 5,5 et > 6,5 à 7 ; marginal = 4 à < 5 et > 7 à 8,7 ; inapte < 4 et > 8,7. Construction de l'auteur ; la source FAO provient de Cuba. À valider localement. La même source indique que les propriétés chimiques du sol sont moins limitantes que les propriétés structurales."
+}
+
+[50] sweet_potato
+Système : sweet_potato_rainfed
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "FAO_SWEET_POTATO_CUBA_001"
+]
+Note de preuve :
+La fiche EcoCrop (1265) ne renseigne pas le drainage. La source FAO (Cuba) indique un bon drainage superficiel et interne comme idéal. Seule la classe préférée est renseignée ; aucune information de tolérance n'est disponible, donc aucune classe marginale ni inapte. Classes non listées = inconnues, non favorables. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "FAO_SWEET_POTATO_CUBA_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "La fiche EcoCrop (1265) ne renseigne pas le drainage. La source FAO (Cuba) indique un bon drainage superficiel et interne comme idéal. Seule la classe préférée est renseignée ; aucune information de tolérance n'est disponible, donc aucune classe marginale ni inapte. Classes non listées = inconnues, non favorables. À valider localement."
+}
+
+[51] tomato
+Système : tomato_open_field
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_TOMATO_1379",
+  "FAO_CROP_TOMATO_001"
+]
+Note de preuve :
+Deux sources. EcoCrop : pH optimal 5,5-6,8 ; limites absolues 5-7,5. FAO : sol limoneux léger bien drainé de pH 5-7 préféré. Règle R2 : préféré = intersection (5,5-6,8) ; acceptable = 5 à < 5,5 et > 6,8 à 7 ; marginal = > 7 à 7,5 ; inapte < 5 et > 7,5 (la limite basse absolue EcoCrop coïncide avec la borne basse de l'optimum FAO). Construction de l'auteur : la FAO exprime une préférence, non un optimum strict. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.5,
+    "maximum": 6.8,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": [
+    {
+      "minimum": 5.0,
+      "maximum": 5.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 6.8,
+      "maximum": 7.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "marginal": {
+    "minimum": 7.0,
+    "maximum": 7.5,
+    "minimum_inclusive": false,
+    "maximum_inclusive": true
+  },
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 5.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.5,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_TOMATO_1379",
+    "FAO_CROP_TOMATO_001"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "Deux sources. EcoCrop : pH optimal 5,5-6,8 ; limites absolues 5-7,5. FAO : sol limoneux léger bien drainé de pH 5-7 préféré. Règle R2 : préféré = intersection (5,5-6,8) ; acceptable = 5 à < 5,5 et > 6,8 à 7 ; marginal = > 7 à 7,5 ; inapte < 5 et > 7,5 (la limite basse absolue EcoCrop coïncide avec la borne basse de l'optimum FAO). Construction de l'auteur : la FAO exprime une préférence, non un optimum strict. À valider localement."
+}
+
+[52] tomato
+Système : tomato_open_field
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_TOMATO_1379"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les informations sur les risques associés à l'engorgement ne suffisent pas à établir une classe N pour ces catégories de drainage. Les autres classes restent inconnues. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_TOMATO_1379"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les informations sur les risques associés à l'engorgement ne suffisent pas à établir une classe N pour ces catégories de drainage. Les autres classes restent inconnues. À valider localement."
+}
+
+[53] vanilla
+Système : vanilla_agroforestry
+Catégorie : soil
+Type : numeric
+Variable : soil_ph
+Source IDs :
+[
+  "ECOCROP_VANILLA_2131"
+]
+Note de preuve :
+EcoCrop : pH optimal 5,5-7 ; limites absolues 4,3-8. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement.
+Méthode de mesure :
+Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.
+Base de mesure :
+pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.
+Données complètes :
+{
+  "variable": "soil_ph",
+  "unit": "pH",
+  "preferred": {
+    "minimum": 5.5,
+    "maximum": 7.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 4.3,
+      "maximum": 5.5,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 7.0,
+      "maximum": 8.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 4.3,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 8.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Mesure de laboratoire du pH du sol non submergé, ou estimation iSDAsoil du pH. La méthode d'extraction du pH iSDAsoil doit être vérifiée dans la documentation iSDAsoil avant toute comparaison avec ces seuils.",
+  "measurement_basis": "pH du sol non submergé. À ne pas confondre avec le pH du sol inondé (variable flooded_soil_ph du riz irrigué). EcoCrop ne précise pas la méthode de mesure du pH.",
+  "depth_cm": {
+    "minimum": 0.0,
+    "maximum": 20.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "source_ids": [
+    "ECOCROP_VANILLA_2131"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : pH optimal 5,5-7 ; limites absolues 4,3-8. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. À valider localement."
+}
+
+[54] vanilla
+Système : vanilla_agroforestry
+Catégorie : soil
+Type : categorical
+Variable : soil_drainage_class
+Source IDs :
+[
+  "ECOCROP_VANILLA_2131"
+]
+Note de preuve :
+EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement.
+Méthode de mesure :
+Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.
+Base de mesure :
+Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.
+Données complètes :
+{
+  "variable": "soil_drainage_class",
+  "preferred_values": [
+    "well_drained"
+  ],
+  "acceptable_values": [],
+  "marginal_values": [],
+  "unsuitable_values": [],
+  "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
+  "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_VANILLA_2131"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement."
+}
+
+[55] vanilla
+Système : vanilla_agroforestry
+Catégorie : climate
+Type : numeric
+Variable : mean_temperature
+Source IDs :
+[
+  "ECOCROP_VANILLA_2131"
+]
+Note de preuve :
+EcoCrop : optimal 21-30 °C ; limites absolues 10-33 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop précise une photopériode de jours courts et une lumière optimale 'ombre légère'. Le cycle des fruits est de 180 à 300 jours. À valider localement.
+Méthode de mesure :
+Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).
+Base de mesure :
+Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.
+Données complètes :
+{
+  "variable": "mean_temperature",
+  "unit": "°C",
+  "preferred": {
+    "minimum": 21.0,
+    "maximum": 30.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 10.0,
+      "maximum": 21.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 30.0,
+      "maximum": 33.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 10.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 33.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Normale climatologique annuelle de la température moyenne de l'air fournie par NASA POWER (paramètre T2M, période 2001-2025).",
+  "measurement_basis": "Moyenne climatologique annuelle de la température de l'air. Elle décrit une condition climatique de long terme et non la température observée pendant une campagne particulière.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_VANILLA_2131"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 21-30 °C ; limites absolues 10-33 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop précise une photopériode de jours courts et une lumière optimale 'ombre légère'. Le cycle des fruits est de 180 à 300 jours. À valider localement.",
+  "temporal_basis": "annual_climatology"
+}
+
+[56] vanilla
+Système : vanilla_agroforestry
+Catégorie : climate
+Type : numeric
+Variable : annual_rainfall
+Source IDs :
+[
+  "ECOCROP_VANILLA_2131"
+]
+Note de preuve :
+EcoCrop : optimal 2000-2500 mm ; limites absolues 1500-3000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Cumul annuel EcoCrop ; la répartition saisonnière n'est pas prise en compte. Le cyclone constitue un risque distinct, non modélisé ici. À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.
+Méthode de mesure :
+Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.
+Base de mesure :
+Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.
+Données complètes :
+{
+  "variable": "annual_rainfall",
+  "unit": "mm/year",
+  "preferred": {
+    "minimum": 2000.0,
+    "maximum": 2500.0,
+    "minimum_inclusive": true,
+    "maximum_inclusive": true
+  },
+  "acceptable": null,
+  "marginal": [
+    {
+      "minimum": 1500.0,
+      "maximum": 2000.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 2500.0,
+      "maximum": 3000.0,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "unsuitable": [
+    {
+      "minimum": null,
+      "maximum": 1500.0,
+      "minimum_inclusive": true,
+      "maximum_inclusive": false
+    },
+    {
+      "minimum": 3000.0,
+      "maximum": null,
+      "minimum_inclusive": false,
+      "maximum_inclusive": true
+    }
+  ],
+  "measurement_method": "Cumul annuel des précipitations exprimé en mm/an, comparé à une normale climatologique annuelle.",
+  "measurement_basis": "Normale climatologique du cumul annuel des précipitations. Elle ne représente pas le cumul d'une année particulière ni celui d'une campagne agricole.",
+  "depth_cm": null,
+  "source_ids": [
+    "ECOCROP_VANILLA_2131"
+  ],
+  "evidence_status": "documented",
+  "evidence_notes": "EcoCrop : optimal 2000-2500 mm ; limites absolues 1500-3000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Cumul annuel EcoCrop ; la répartition saisonnière n'est pas prise en compte. Le cyclone constitue un risque distinct, non modélisé ici. À valider localement. Les seuils annuels EcoCrop sont interprétés comme des exigences à comparer à une normale climatologique annuelle. Ils ne doivent pas être comparés directement à un cumul CHIRPS sur une année civile ou sur une campagne. Référence climatique VOLIKO : NASA POWER, 2001-2025. Cette interprétation reste à valider pour Madagascar. Source de la normale utilisée par VOLIKO : NASA POWER, paramètre PRECTOTCORR, période 2001-2025.",
+  "temporal_basis": "annual_climatology"
+}
+
+========== BILAN ==========
+Total documenté : 56
+Extraction terminée.

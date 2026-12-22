@@ -387,7 +387,7 @@
                 "ECOCROP_TOMATO_1379",
                 "FAO_CROP_TOMATO_001"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "Deux sources. EcoCrop : optimal 20-27 °C ; limites absolues 7-35 °C. FAO : température moyenne journalière optimale 18-25 °C (nuits 10-20 °C) ; au-delà de 25 °C avec humidité élevée et vent fort, le rendement baisse ; très sensible au gel. Règle R2 : préféré = intersection des optima (20-25) ; acceptable = 18 à < 20 et > 25 à 27 ; marginal = 7 à < 18 et > 27 à 35 (limites EcoCrop, la FAO n'en donne pas) ; inapte < 7 et > 35. Construction de l'auteur ; la limite basse absolue de 7 °C est très permissive. EcoCrop signale un écart jour-nuit d'au moins 5-6 °C comme nécessaire, alors que la FAO indique qu'un écart plus grand nuit au rendement. À valider localement.",
               "temporal_basis": "campaign"
             },
