@@ -52,8 +52,16 @@ def _enrich_category(category: dict[str, Any]) -> None:
     category["explanation"] = build_category_explanation(category)
 
 
-def _enrich_system(system: dict[str, Any]) -> None:
+def _enrich_system(
+    system: dict[str, Any],
+    farmer_observations: dict[str, Any] | None = None,
+) -> None:
     _validate_mapping(system, "Le système de production")
+
+    _enrich_irrigation_operational_feasibility(
+        system,
+        farmer_observations,
+    )
 
     for factor in _optional_list(system, "limiting_factors"):
         _enrich_factor(factor)
@@ -67,8 +75,117 @@ def _enrich_system(system: dict[str, Any]) -> None:
     )
 
 
+def _observation_value(observations: dict[str, Any], variable: str) -> Any:
+    """Extrait une valeur simple ou la valeur d'une observation structurée."""
+    value = observations.get(variable)
+
+    if isinstance(value, dict):
+        return value.get("value")
+
+    return value
+
+
+def _enrich_irrigation_operational_feasibility(
+    system: dict[str, Any],
+    farmer_observations: dict[str, Any] | None,
+) -> None:
+    """Décrit la disponibilité déclarée de l'eau pour le riz irrigué.
+
+    Cette évaluation est indépendante du classement agronomique.
+    Elle ne constitue pas une validation de la faisabilité globale.
+    """
+    if (
+        system.get("crop_id") != "rice"
+        or system.get("production_system_id") != "rice_irrigated_lowland"
+    ):
+        return
+
+    observations = farmer_observations or {}
+    water = observations.get("water", {})
+
+    if not isinstance(water, dict):
+        water = {}
+
+    raw_availability = _observation_value(
+        water,
+        "irrigation_water_availability",
+    )
+
+    normalized = (
+        raw_availability.strip().lower()
+        if isinstance(raw_availability, str)
+        else ""
+    )
+
+    aliases = {
+        "available_full_season": "available_full_season",
+        "available_all_season": "available_full_season",
+        "disponible toute la saison": "available_full_season",
+
+        "available_part_of_season": "available_part_of_season",
+        "partially_available": "available_part_of_season",
+        "disponible une partie de la saison": "available_part_of_season",
+
+        "unavailable": "unavailable",
+        "not_available": "unavailable",
+        "indisponible": "unavailable",
+
+        "unknown": "undetermined",
+        "inconnu": "undetermined",
+        "inconnue": "undetermined",
+    }
+
+    availability_status = aliases.get(normalized, "undetermined")
+
+    messages = {
+        "available_full_season": (
+            "L'eau est déclarée disponible toute la saison. "
+            "Cela ne confirme pas à lui seul la faisabilité globale "
+            "du système irrigué : la source et la maîtrise de l'eau "
+            "doivent également être examinées."
+        ),
+        "available_part_of_season": (
+            "L'eau est déclarée disponible seulement une partie "
+            "de la saison. La continuité de l'approvisionnement "
+            "doit être vérifiée avant de considérer le système "
+            "irrigué comme opérationnel."
+        ),
+        "unavailable": (
+            "L'eau est déclarée indisponible. Dans les conditions "
+            "rapportées, le système irrigué ne dispose pas de "
+            "l'approvisionnement en eau nécessaire à son fonctionnement."
+        ),
+        "undetermined": (
+            "La disponibilité de l'eau n'est pas suffisamment "
+            "renseignée pour apprécier cette dimension opérationnelle."
+        ),
+    }
+
+    source = _observation_value(water, "irrigation_water_source")
+    control = _observation_value(water, "irrigation_water_control")
+
+    missing_information = []
+
+    if source is None or source == "":
+        missing_information.append("irrigation_water_source")
+
+    if control is None or control == "":
+        missing_information.append("irrigation_water_control")
+
+    system["operational_feasibility"] = {
+        "assessment_scope": "water_availability_only",
+        "status": availability_status,
+        "water_availability": raw_availability,
+        "water_source": source,
+        "water_control": control,
+        "missing_information": missing_information,
+        "message": messages[availability_status],
+    }
+
+
 def enrich_recommendation_result(
     result: dict[str, Any],
+    farmer_observations: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Retourne une copie enrichie sans modifier le résultat du moteur."""
 
@@ -85,12 +202,12 @@ def enrich_recommendation_result(
         summary["explanation"] = build_summary_explanation(summary)
 
     for system in _optional_list(enriched, "recommendations"):
-        _enrich_system(system)
+        _enrich_system(system, farmer_observations)
 
     for crop in _optional_list(enriched, "crop_evaluations"):
         _validate_mapping(crop, "L'évaluation de culture")
 
         for system in _optional_list(crop, "systems"):
-            _enrich_system(system)
+            _enrich_system(system, farmer_observations)
 
     return enriched

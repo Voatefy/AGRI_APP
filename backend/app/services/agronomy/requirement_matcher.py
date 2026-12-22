@@ -76,7 +76,7 @@ def classify_numeric_value(
 
     try:
         numeric_value = float(value)
-    except (TypeError, ValueError):
+    except (OverflowError, TypeError, ValueError):
         return {
             "variable": requirement.variable,
             "value": value,

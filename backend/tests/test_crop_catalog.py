@@ -102,6 +102,33 @@ def test_all_references_are_valid_and_unique():
     assert len(ids) == len(set(ids))
 
 
+def test_numeric_catalog_units_are_declared_consistently():
+    pH_requirement_count = 0
+
+    for profile in list_crop_profiles():
+        for system in profile.production_systems:
+            requirements = system.requirements
+
+            for category in (
+                requirements.soil,
+                requirements.water,
+                requirements.climate,
+                requirements.terrain,
+            ):
+                for requirement in category.numeric:
+                    assert isinstance(requirement.unit, str)
+                    assert requirement.unit.strip()
+
+                    if requirement.variable in {
+                        "soil_ph",
+                        "flooded_soil_ph",
+                    }:
+                        pH_requirement_count += 1
+                        assert requirement.unit.casefold() == "ph"
+
+    assert pH_requirement_count == 17
+
+
 def test_all_crop_reference_ids_exist():
     with REFERENCES_PATH.open(encoding="utf-8") as file:
         data = json.load(file)

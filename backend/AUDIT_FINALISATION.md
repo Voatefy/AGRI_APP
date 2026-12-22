@@ -24,6 +24,7 @@
 
 - Suite backend maintenue : 259 tests réussis.
 - Suite backend maintenue après extension : 299 tests réussis.
+- Suite vérifiée après ajout des routes catalogue : 329 tests réussis.
 - Compilation Python : réussie.
 - Tests agronomie, catalogue, moteur, iSDAsoil et NASA POWER : 122 tests réussis.
 - Routes principales importées avec succès.

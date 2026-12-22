@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 from app.main import app
 from app.api import agronomy
+from app.services.agronomy import recommendation_engine as recommendation_engine_module
 from app.services.agronomy.isdasoil_service import (
     IsdaSoilAuthenticationError,
     IsdaSoilError,
@@ -45,6 +46,58 @@ def fake_nasa_power_service(monkeypatch):
 
 
 client = TestClient(app)
+
+
+class ContractFakeSoilService:
+    def __init__(self, surface_error=None, shallow_error=None, include_ph=True):
+        self.surface_error = surface_error
+        self.shallow_error = shallow_error
+        self.include_ph = include_ph
+        self.calls = []
+
+    def get_soil_properties(self, latitude, longitude, depth="0-20"):
+        self.calls.append(depth)
+
+        if depth == "0-20" and self.shallow_error is not None:
+            raise self.shallow_error
+
+        if depth == "0" and self.surface_error is not None:
+            raise self.surface_error
+
+        if depth == "0-20":
+            properties = {}
+            if self.include_ph:
+                properties["ph"] = [{
+                    "depth": {"value": "0-20", "unit": "cm"},
+                    "value": {"value": 6.2, "unit": None},
+                    "uncertainty": None,
+                }]
+            properties["texture_class"] = [{
+                "depth": {"value": "0-20", "unit": "cm"},
+                "value": {"value": "Sandy Clay Loam", "unit": None},
+                "uncertainty": None,
+            }]
+            return {"depth": "0-20", "properties": properties}
+
+        return {"depth": "0", "properties": {}}
+
+    def close(self):
+        pass
+
+
+def collect_factor_results(value):
+    factors = []
+
+    if isinstance(value, dict):
+        if "variable" in value and "status" in value:
+            factors.append(value)
+        for nested in value.values():
+            factors.extend(collect_factor_results(nested))
+    elif isinstance(value, list):
+        for nested in value:
+            factors.extend(collect_factor_results(nested))
+
+    return factors
 
 
 def valid_engine_result():
@@ -108,6 +161,41 @@ def valid_engine_result():
             "Les propriétés iSDAsoil sont des estimations modélisées."
         ],
     }
+
+
+def test_catalog_endpoint_lists_17_crops_and_20_systems():
+    response = client.get("/api/v1/agronomy/crops")
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert len(data["crops"]) == 17
+    assert sum(
+        len(crop["production_systems"])
+        for crop in data["crops"]
+    ) == 20
+
+
+def test_catalog_endpoint_returns_crop_and_production_system():
+    crop_response = client.get("/api/v1/agronomy/crops/rice")
+    system_response = client.get(
+        "/api/v1/agronomy/crops/rice/systems/rice_irrigated_lowland"
+    )
+
+    assert crop_response.status_code == 200
+    assert crop_response.json()["id"] == "rice"
+    assert system_response.status_code == 200
+    assert system_response.json()["id"] == "rice_irrigated_lowland"
+
+
+def test_catalog_endpoint_returns_404_for_unknown_items():
+    crop_response = client.get("/api/v1/agronomy/crops/unknown")
+    system_response = client.get(
+        "/api/v1/agronomy/crops/rice/systems/unknown"
+    )
+
+    assert crop_response.status_code == 404
+    assert system_response.status_code == 404
 
 
 def test_recommendations_endpoint_returns_typed_response(monkeypatch):
@@ -274,6 +362,166 @@ def test_recommendations_endpoint_handles_isda_service_error(monkeypatch):
 
     assert response.status_code == 502
     assert "iSDAsoil" in response.json()["detail"]
+
+
+def test_api_preserves_shallow_soil_when_surface_layer_is_unavailable(monkeypatch):
+    service = ContractFakeSoilService(
+        surface_error=IsdaSoilError("surface unavailable")
+    )
+
+    monkeypatch.setattr(
+        recommendation_engine_module,
+        "IsdaSoilService",
+        lambda: service,
+    )
+
+    response = client.post(
+        "/api/v1/agronomy/recommendations",
+        json={"latitude": -21.456444, "longitude": 47.085149},
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+
+    assert data["observations"]["soil"]["soil_ph"]["value"] == 6.2
+    assert "terrain" not in data["observations"]
+    assert any(
+        "surface 0 cm" in warning and "restent inconnus" in warning
+        for warning in data["warnings"]
+    )
+
+    factors = collect_factor_results(data["crop_evaluations"])
+    terrain_factors = [
+        factor for factor in factors
+        if factor.get("category") == "terrain"
+    ]
+    assert terrain_factors
+    assert all(factor["class"] == "UNKNOWN" for factor in terrain_factors)
+
+
+def test_api_shallow_isda_error_remains_http_502(monkeypatch):
+    service = ContractFakeSoilService(
+        shallow_error=IsdaSoilError("shallow unavailable")
+    )
+
+    monkeypatch.setattr(
+        recommendation_engine_module,
+        "IsdaSoilService",
+        lambda: service,
+    )
+
+    response = client.post(
+        "/api/v1/agronomy/recommendations",
+        json={"latitude": -21.456444, "longitude": 47.085149},
+    )
+
+    assert response.status_code == 502
+    assert "iSDAsoil" in response.json()["detail"]
+    assert service.calls == ["0-20"]
+
+
+def test_api_rejects_missing_unit_for_ordinary_numeric_requirement(monkeypatch):
+    service = ContractFakeSoilService(include_ph=False)
+
+    monkeypatch.setattr(
+        recommendation_engine_module,
+        "IsdaSoilService",
+        lambda: service,
+    )
+
+    response = client.post(
+        "/api/v1/agronomy/recommendations",
+        json={
+            "latitude": -21.456444,
+            "longitude": 47.085149,
+            "farmer_observations": {
+                "terrain": {"slope_angle": {"value": 3.0}},
+            },
+        },
+    )
+
+    assert response.status_code == 200
+    factors = collect_factor_results(response.json()["crop_evaluations"])
+    slope_factors = [
+        factor for factor in factors
+        if factor["variable"] == "slope_angle"
+        and factor["evidence_status"] == "documented"
+    ]
+
+    assert slope_factors
+    assert all(factor["status"] == "unit_missing" for factor in slope_factors)
+    assert all(factor["class"] == "UNKNOWN" for factor in slope_factors)
+
+
+def test_api_accepts_ph_observation_without_explicit_unit(monkeypatch):
+    service = ContractFakeSoilService(include_ph=False)
+
+    monkeypatch.setattr(
+        recommendation_engine_module,
+        "IsdaSoilService",
+        lambda: service,
+    )
+
+    response = client.post(
+        "/api/v1/agronomy/recommendations",
+        json={
+            "latitude": -21.456444,
+            "longitude": 47.085149,
+            "farmer_observations": {
+                "soil": {
+                    "soil_ph": {"value": 6.0, "depth": "0-20"}
+                },
+            },
+        },
+    )
+
+    assert response.status_code == 200
+    factors = collect_factor_results(response.json()["crop_evaluations"])
+    ph_factors = [
+        factor for factor in factors
+        if factor["variable"] in {"soil_ph", "flooded_soil_ph"}
+        and factor["status"] == "classified"
+    ]
+
+    assert ph_factors
+
+
+def test_api_excessive_numeric_value_is_unknown_not_http_error(monkeypatch):
+    service = ContractFakeSoilService(include_ph=False)
+
+    monkeypatch.setattr(
+        recommendation_engine_module,
+        "IsdaSoilService",
+        lambda: service,
+    )
+
+    response = client.post(
+        "/api/v1/agronomy/recommendations",
+        json={
+            "latitude": -21.456444,
+            "longitude": 47.085149,
+            "farmer_observations": {
+                "soil": {
+                    "soil_ph": {
+                        "value": 10**400,
+                        "depth": "0-20",
+                    }
+                },
+            },
+        },
+    )
+
+    assert response.status_code == 200
+    factors = collect_factor_results(response.json()["crop_evaluations"])
+    ph_factors = [
+        factor for factor in factors
+        if factor["variable"] == "soil_ph"
+        and factor["evidence_status"] == "documented"
+    ]
+
+    assert ph_factors
+    assert all(factor["class"] == "UNKNOWN" for factor in ph_factors)
+    assert all(factor["status"] == "invalid_data" for factor in ph_factors)
 
 
 def test_recommendations_endpoint_handles_engine_value_error(monkeypatch):

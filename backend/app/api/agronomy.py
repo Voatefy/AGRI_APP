@@ -1,5 +1,10 @@
 from fastapi import APIRouter, HTTPException, status
 
+from app.schemas.crop import (
+    CropCatalogResponse,
+    CropProfile,
+    ProductionSystemProfile,
+)
 from app.schemas.recommendation import (
     CropRecommendationRequest,
     CropRecommendationResponse,
@@ -8,7 +13,14 @@ from app.services.agronomy.isdasoil_service import (
     IsdaSoilAuthenticationError,
     IsdaSoilError,
 )
-from app.services.agronomy.crop_catalog import CropCatalogError
+from app.services.agronomy.crop_catalog import (
+    CropCatalogError,
+    CropNotFoundError,
+    ProductionSystemNotFoundError,
+    get_crop_profile,
+    get_production_system,
+    list_crop_profiles,
+)
 from app.services.agronomy.nasa_power_service import NasaPowerService
 from app.services.agronomy.recommendation_engine import (
     generate_crop_recommendations,
@@ -22,6 +34,79 @@ router = APIRouter(
     prefix="/agronomy",
     tags=["Agronomie"],
 )
+
+
+@router.get(
+    "/crops",
+    response_model=CropCatalogResponse,
+    responses={
+        503: {"description": "Catalogue agronomique indisponible."},
+    },
+    summary="Lister les cultures disponibles",
+    description="Retourne les profils agronomiques chargés du catalogue actif.",
+)
+def list_crops():
+    """Expose le catalogue de cultures sans effectuer d'analyse externe."""
+
+    try:
+        return {"crops": list_crop_profiles()}
+    except CropCatalogError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Le catalogue agronomique est indisponible.",
+        ) from exc
+
+
+@router.get(
+    "/crops/{crop_id}",
+    response_model=CropProfile,
+    responses={
+        404: {"description": "Culture inconnue."},
+        503: {"description": "Catalogue agronomique indisponible."},
+    },
+    summary="Consulter une culture",
+)
+def get_crop(crop_id: str):
+    """Retourne un profil de culture et ses systèmes de production."""
+
+    try:
+        return get_crop_profile(crop_id)
+    except CropNotFoundError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(exc),
+        ) from exc
+    except CropCatalogError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Le catalogue agronomique est indisponible.",
+        ) from exc
+
+
+@router.get(
+    "/crops/{crop_id}/systems/{production_system_id}",
+    response_model=ProductionSystemProfile,
+    responses={
+        404: {"description": "Culture ou système de production inconnu."},
+        503: {"description": "Catalogue agronomique indisponible."},
+    },
+    summary="Consulter un système de production",
+)
+def get_crop_production_system(crop_id: str, production_system_id: str):
+    """Retourne un système uniquement lorsqu'il appartient à la culture."""
+
+    try:
+        return get_production_system(crop_id, production_system_id)
+    except (CropNotFoundError, ProductionSystemNotFoundError) as exc:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=str(exc),
+        ) from exc
+    except CropCatalogError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Le catalogue agronomique est indisponible.",
+        ) from exc
 
 
 @router.post(
@@ -70,7 +155,10 @@ def get_crop_recommendations(
                 **selection,
             )
 
-        enriched_result = enrich_recommendation_result(result)
+        enriched_result = enrich_recommendation_result(
+            result,
+            farmer_observations=request.farmer_observations,
+        )
         return CropRecommendationResponse.model_validate(enriched_result)
 
     except IsdaSoilAuthenticationError:

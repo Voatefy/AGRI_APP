@@ -162,6 +162,12 @@ class CropProfile(BaseModel):
     reference_ids: List[str] = Field(default_factory=list)
 
 
+class CropCatalogResponse(BaseModel):
+    """Liste des profils disponibles dans le catalogue actif."""
+
+    crops: List[CropProfile]
+
+
 class AgronomicReference(BaseModel):
     id: str
     title: str

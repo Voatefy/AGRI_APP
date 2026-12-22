@@ -460,6 +460,72 @@ class FakeClimateService:
         self.closed = True
 
 
+class PartiallyAvailableSoilService(FakeSoilService):
+    def __init__(self, shallow_error=None, surface_error=None):
+        super().__init__()
+        self.shallow_error = shallow_error
+        self.surface_error = surface_error
+
+    def get_soil_properties(self, latitude, longitude, depth="0-20"):
+        self.calls.append({
+            "latitude": latitude,
+            "longitude": longitude,
+            "depth": depth,
+        })
+
+        if depth == "0-20" and self.shallow_error is not None:
+            raise self.shallow_error
+        if depth == "0" and self.surface_error is not None:
+            raise self.surface_error
+
+        return super().get_soil_properties(latitude, longitude, depth)
+
+
+def test_isda_surface_failure_preserves_shallow_data_and_warns():
+    from app.services.agronomy.isdasoil_service import IsdaSoilError
+
+    service = PartiallyAvailableSoilService(
+        surface_error=IsdaSoilError("Surface unavailable")
+    )
+
+    result = generate_crop_recommendations(
+        latitude=-17.405166,
+        longitude=48.499681,
+        soil_service=service,
+    )
+
+    assert result["observations"]["soil"]["soil_ph"]["value"] == 6.2
+    assert "terrain" not in result["observations"]
+    assert any(
+        "surface 0 cm" in warning and "restent inconnus" in warning
+        for warning in result["warnings"]
+    )
+
+    for crop_evaluation in result["crop_evaluations"]:
+        for system in crop_evaluation["systems"]:
+            for category in system["categories"]:
+                if category["category"] == "terrain":
+                    for factor in category["factors"]:
+                        assert factor["class"] == "UNKNOWN"
+
+
+def test_isda_shallow_failure_remains_an_error():
+    from app.services.agronomy.isdasoil_service import IsdaSoilError
+
+    service = PartiallyAvailableSoilService(
+        shallow_error=IsdaSoilError("Shallow unavailable")
+    )
+
+    with pytest.raises(IsdaSoilError, match="Shallow unavailable"):
+        generate_crop_recommendations(
+            latitude=-17.405166,
+            longitude=48.499681,
+            soil_service=service,
+        )
+
+    assert [call["depth"] for call in service.calls] == ["0-20"]
+
+
 def test_nasa_power_observations_are_integrated_without_closing_injected_service():
     soil_service = FakeSoilService()
     climate_service = FakeClimateService()

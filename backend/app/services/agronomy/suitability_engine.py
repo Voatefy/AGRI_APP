@@ -396,10 +396,35 @@ def _evaluate_numeric_requirement(
         )
 
     observed_unit = metadata.get("unit")
+    normalized_required_unit = _normalize_unit(requirement.unit)
+    unitless_requirement = normalized_required_unit in {
+        "",
+        "pH",
+        "ph",
+        "none",
+        "unitless",
+    }
+
+    if observed_unit is None and not unitless_requirement:
+        return _unknown_numeric_result(
+            requirement=requirement,
+            value=value,
+            unit=None,
+            status="unit_missing",
+            message=(
+                f"Unité obligatoire absente : unité attendue "
+                f"'{requirement.unit}'."
+            ),
+            observation_metadata=metadata,
+        )
 
     if (
         observed_unit is not None
-        and _normalize_unit(observed_unit) != _normalize_unit(requirement.unit)
+        and _normalize_unit(observed_unit) != normalized_required_unit
+        and not (
+            unitless_requirement
+            and _normalize_unit(observed_unit) in {"", "none", "unitless"}
+        )
     ):
         return _unknown_numeric_result(
             requirement=requirement,

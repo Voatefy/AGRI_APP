@@ -3,7 +3,10 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.services.agronomy.isdasoil_service import IsdaSoilService
+from app.services.agronomy.isdasoil_service import (
+    IsdaSoilError,
+    IsdaSoilService,
+)
 from app.services.agronomy.soil_observation_mapper import (
     map_isdasoil_to_observations,
 )
@@ -18,6 +21,8 @@ from app.services.agronomy.nasa_power_service import (
 )
 from app.services.agronomy.crop_catalog import (
     CropCatalogError,
+    get_crop_profile,
+    get_production_system,
 )
 
 OBSERVATION_CATEGORIES = ("soil", "water", "climate", "terrain")
@@ -300,8 +305,26 @@ def generate_crop_recommendations(
         farmer_observations
     )
 
+    # Valider la sélection avant tout appel aux services externes.
+    if production_system_id is not None and crop_id is None:
+        raise ValueError(
+            "Le choix d'un système de production nécessite crop_id."
+        )
+
+    if crop_id is not None:
+        try:
+            get_crop_profile(crop_id)
+
+            if production_system_id is not None:
+                get_production_system(crop_id, production_system_id)
+
+        except CropCatalogError as exc:
+            raise ValueError(str(exc)) from exc
+
     owns_soil_service = soil_service is None
     service = soil_service or IsdaSoilService()
+
+    surface_warning: str | None = None
 
     try:
         shallow_layer = service.get_soil_properties(
@@ -310,11 +333,19 @@ def generate_crop_recommendations(
             depth="0-20",
         )
 
-        surface_layer = service.get_soil_properties(
-            latitude=latitude,
-            longitude=longitude,
-            depth="0",
-        )
+        surface_layer = None
+        try:
+            surface_layer = service.get_soil_properties(
+                latitude=latitude,
+                longitude=longitude,
+                depth="0",
+            )
+        except IsdaSoilError:
+            surface_warning = (
+                "Les données iSDAsoil de surface 0 cm ne sont pas "
+                "disponibles. Les critères dépendant de cette couche "
+                "restent inconnus."
+            )
     finally:
         if owns_soil_service:
             service.close()
@@ -325,7 +356,11 @@ def generate_crop_recommendations(
         "longitude": longitude,
         "layers": {
             "0-20": shallow_layer.get("properties", {}),
-            "0": surface_layer.get("properties", {}),
+            "0": (
+                surface_layer.get("properties", {})
+                if surface_layer is not None
+                else {}
+            ),
         },
     }
 
@@ -435,6 +470,9 @@ def generate_crop_recommendations(
     ]
 
     warnings.extend(climate_warnings)
+
+    if surface_warning is not None:
+        warnings.append(surface_warning)
 
     if not additional_observations:
         warnings.append(

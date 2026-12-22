@@ -310,3 +310,171 @@ def test_enrichment_does_not_mutate_source_when_validation_fails():
         raise AssertionError("Une structure invalide aurait dû être rejetée.")
 
     assert original == snapshot
+
+
+# TESTS DE FAISABILITE OPERATIONNELLE DU RIZ IRRIGUE
+
+
+def make_irrigated_rice_system():
+    system = make_system()
+    system["crop_id"] = "rice"
+    system["production_system_id"] = "rice_irrigated_lowland"
+    return system
+
+
+@pytest.mark.parametrize(
+    ("availability", "expected_status"),
+    [
+        ("disponible toute la saison", "available_full_season"),
+        ("disponible une partie de la saison", "available_part_of_season"),
+        ("indisponible", "unavailable"),
+        ("inconnue", "undetermined"),
+        ("valeur_non_reconnue", "undetermined"),
+    ],
+)
+def test_irrigated_rice_operational_assessment(availability, expected_status):
+    system = make_irrigated_rice_system()
+
+    observations = {
+        "water": {
+            "irrigation_water_availability": availability,
+            "irrigation_water_source": "canal",
+            "irrigation_water_control": "maîtrisée",
+        }
+    }
+
+    result = enrich_recommendation_result(
+        {"recommendations": [system]},
+        farmer_observations=observations,
+    )
+
+    assessment = result["recommendations"][0]["operational_feasibility"]
+
+    assert assessment["status"] == expected_status
+    assert assessment["water_availability"] == availability
+    assert assessment["water_source"] == "canal"
+    assert assessment["water_control"] == "maîtrisée"
+    assert assessment["missing_information"] == []
+
+
+def test_irrigated_rice_missing_water_availability_is_undetermined():
+    system = make_irrigated_rice_system()
+
+    result = enrich_recommendation_result(
+        {"recommendations": [system]},
+        farmer_observations=None,
+    )
+
+    assessment = result["recommendations"][0]["operational_feasibility"]
+
+    assert assessment["status"] == "undetermined"
+    assert assessment["water_availability"] is None
+    assert "irrigation_water_source" in assessment["missing_information"]
+    assert "irrigation_water_control" in assessment["missing_information"]
+
+
+def test_irrigated_rice_accepts_structured_observations():
+    system = make_irrigated_rice_system()
+
+    observations = {
+        "water": {
+            "irrigation_water_availability": {
+                "value": "available_full_season",
+            },
+            "irrigation_water_source": {"value": "river"},
+            "irrigation_water_control": {"value": "controlled"},
+        }
+    }
+
+    result = enrich_recommendation_result(
+        {"recommendations": [system]},
+        farmer_observations=observations,
+    )
+
+    assessment = result["recommendations"][0]["operational_feasibility"]
+
+    assert assessment["status"] == "available_full_season"
+    assert assessment["water_source"] == "river"
+    assert assessment["water_control"] == "controlled"
+
+
+def test_operational_assessment_does_not_change_agronomic_classification():
+    system = make_irrigated_rice_system()
+    original_class = system["suitability_class"]
+    original_status = system["recommendation_status"]
+    original_rank = system["rank"]
+
+    result = enrich_recommendation_result(
+        {"recommendations": [system]},
+        farmer_observations={
+            "water": {
+                "irrigation_water_availability": "indisponible",
+            }
+        },
+    )
+
+    enriched = result["recommendations"][0]
+
+    assert enriched["suitability_class"] == original_class
+    assert enriched["recommendation_status"] == original_status
+    assert enriched["rank"] == original_rank
+    assert enriched["operational_feasibility"]["status"] == "unavailable"
+
+
+def test_operational_assessment_is_added_to_both_result_locations():
+    system = make_irrigated_rice_system()
+    observations = {
+        "water": {
+            "irrigation_water_availability": "disponible toute la saison",
+        }
+    }
+
+    result = enrich_recommendation_result(
+        {
+            "recommendations": [deepcopy(system)],
+            "crop_evaluations": [
+                {
+                    "crop_id": "rice",
+                    "crop_name": "Riz",
+                    "systems": [deepcopy(system)],
+                }
+            ],
+        },
+        farmer_observations=observations,
+    )
+
+    recommendation = result["recommendations"][0]
+    crop_system = result["crop_evaluations"][0]["systems"][0]
+
+    assert recommendation["operational_feasibility"] == (
+        crop_system["operational_feasibility"]
+    )
+
+
+@pytest.mark.parametrize(
+    ("crop_id", "system_id"),
+    [
+        ("rice", "rice_rainfed_lowland"),
+        ("rice", "rice_rainfed_upland"),
+        ("tomato", "tomato_irrigated"),
+        ("onion", "onion_irrigated"),
+    ],
+)
+def test_operational_assessment_is_limited_to_irrigated_rice(
+    crop_id,
+    system_id,
+):
+    system = make_system()
+    system["crop_id"] = crop_id
+    system["production_system_id"] = system_id
+
+    result = enrich_recommendation_result(
+        {"recommendations": [system]},
+        farmer_observations={
+            "water": {
+                "irrigation_water_availability": "indisponible",
+            }
+        },
+    )
+
+    assert "operational_feasibility" not in result["recommendations"][0]

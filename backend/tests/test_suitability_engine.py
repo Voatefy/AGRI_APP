@@ -464,6 +464,57 @@ def test_numeric_requirement_accepts_equivalent_degree_unit():
     assert result["observation_metadata"]["unit"] == "°"
 
 
+def test_numeric_ph_requirement_accepts_missing_observation_unit():
+    requirement = NumericRequirement(
+        variable="soil_ph",
+        unit="pH",
+        preferred=NumericRange(minimum=5.5, maximum=6.5),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {"value": 6.0, "unit": None, "depth": "0-20"},
+    )
+
+    assert result["class"] == "S1"
+    assert result["status"] == "classified"
+
+
+def test_numeric_requirement_without_unit_accepts_missing_observation_unit():
+    requirement = NumericRequirement(
+        variable="unitless_indicator",
+        unit="",
+        preferred=NumericRange(minimum=1, maximum=2),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {"value": 1.5, "unit": None},
+    )
+
+    assert result["class"] == "S1"
+    assert result["status"] == "classified"
+
+
+def test_numeric_requirement_with_unit_rejects_missing_observation_unit():
+    requirement = NumericRequirement(
+        variable="slope_angle",
+        unit="degrees",
+        preferred=NumericRange(minimum=0, maximum=5),
+        evidence_status="documented",
+    )
+
+    result = _evaluate_numeric_requirement(
+        requirement,
+        {"value": 0.8, "unit": None},
+    )
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "unit_missing"
+
+
 def test_numeric_requirement_still_rejects_incompatible_unit():
     requirement = NumericRequirement(
         variable="slope_angle",
