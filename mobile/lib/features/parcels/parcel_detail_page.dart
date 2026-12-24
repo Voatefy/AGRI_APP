@@ -5,6 +5,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 
 import '../../core/theme/app_theme.dart';
+import '../diagnosis/diagnosis_page.dart';
 import 'models/parcelle.dart';
 
 enum ParcelDetailMapMode { plan, satellite, hybride }
@@ -184,11 +185,20 @@ class _ParcelDetailPageState extends State<ParcelDetailPage> {
             _buildSectionTitle('Analyses agricoles'),
             const SizedBox(height: 12),
 
-            _buildComingSoonCard(
-              Icons.layers_rounded,
-              'Analyse du sol',
-              'Les caractéristiques du sol seront affichées ici '
-                  'lorsque l’analyse sera disponible.',
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                icon: const Icon(Icons.analytics_rounded),
+                label: const Text('Analyser cette parcelle'),
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          DiagnosisPage(initialParcelle: widget.parcelle),
+                    ),
+                  );
+                },
+              ),
             ),
 
             const SizedBox(height: 12),

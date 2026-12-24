@@ -24,16 +24,67 @@ class AgronomyApiService {
     this.timeout = const Duration(seconds: 30),
   }) : _client = client ?? http.Client();
 
+  Future<Map<String, dynamic>> createCollection({
+    required double latitude,
+    required double longitude,
+  }) async {
+    try {
+      final response = await _client
+          .post(
+            ApiConfig.collectionsUri(),
+            headers: const {'Content-Type': 'application/json'},
+            body: jsonEncode({'latitude': latitude, 'longitude': longitude}),
+          )
+          .timeout(const Duration(seconds: 150));
+
+      Map<String, dynamic>? payload;
+      try {
+        final decoded = jsonDecode(utf8.decode(response.bodyBytes));
+        if (decoded is Map<String, dynamic>) payload = decoded;
+      } on FormatException {
+        payload = null;
+      }
+
+      if (response.statusCode < 200 || response.statusCode >= 300) {
+        final detail = payload?['detail'];
+        throw AgronomyApiException(
+          detail is String
+              ? detail
+              : 'Échec de la collecte (${response.statusCode}).',
+          statusCode: response.statusCode,
+        );
+      }
+
+      final id = payload?['collection_id'];
+      if (payload == null || id is! String || id.isEmpty) {
+        throw const AgronomyApiException(
+          'Le serveur n’a pas retourné de collecte valide.',
+        );
+      }
+      return payload;
+    } on TimeoutException {
+      throw const AgronomyApiException(
+        'La collecte dépasse le délai d’attente.',
+      );
+    } on http.ClientException {
+      throw const AgronomyApiException(
+        'Impossible de joindre le serveur VOLIKO.',
+      );
+    }
+  }
+
   Future<Map<String, dynamic>> getRecommendations({
     required double latitude,
     required double longitude,
     Map<String, Map<String, dynamic>>? farmerObservations,
+    String? collectionId,
     String? cropId,
     String? productionSystemId,
   }) async {
     final body = <String, dynamic>{
       'latitude': latitude,
       'longitude': longitude,
+      if (collectionId != null) 'collection_id': collectionId,
       if (farmerObservations != null && farmerObservations.isNotEmpty)
         'farmer_observations': farmerObservations,
       if (cropId case final String id) 'crop_id': id,

@@ -2,6 +2,7 @@
 import pytest
 
 from app.services.agronomy.recommendation_engine import (
+    _merge_observations,
     generate_crop_recommendations,
 )
 
@@ -126,24 +127,139 @@ def test_farmer_observations_complete_soil_observations():
     assert result["data_sources"]["additional_observations"] == "farmer"
 
 
-def test_duplicate_observations_are_rejected():
-    service = FakeSoilService()
-
-    with pytest.raises(ValueError, match="Conflit d'observations"):
-        generate_crop_recommendations(
-            latitude=-17.405166,
-            longitude=48.499681,
-            farmer_observations={
-                "soil": {
-                    "soil_ph": {
-                        "value": 6.5,
-                        "unit": None,
-                        "depth": "0-20",
-                    },
+def test_external_observation_is_kept_over_compatible_farmer_value():
+    merged, warnings = _merge_observations(
+        {
+            "soil": {
+                "soil_ph": {
+                    "value": 6.2,
+                    "unit": None,
+                    "depth": "0-20",
+                    "source": "iSDAsoil",
                 },
             },
-            soil_service=service,
-        )
+        },
+        {
+            "soil": {
+                "soil_ph": {
+                    "value": 6.5,
+                    "unit": "pH",
+                    "depth": "0-20",
+                    "source": "farmer",
+                },
+            },
+        },
+    )
+
+    assert merged["soil"]["soil_ph"]["value"] == 6.2
+    assert merged["soil"]["soil_ph"]["source"] == "iSDAsoil"
+    assert any("conservée en priorité" in warning for warning in warnings)
+
+
+def test_farmer_observation_is_fallback_when_external_is_absent():
+    merged, warnings = _merge_observations(
+        {"soil": {}},
+        {
+            "soil": {
+                "soil_ph": {
+                    "value": 6.5,
+                    "unit": "pH",
+                    "depth": "0-20",
+                    "source": "farmer",
+                },
+            },
+        },
+    )
+
+    assert merged["soil"]["soil_ph"]["source"] == "farmer"
+    assert warnings == []
+
+
+def test_farmer_temporal_conflict_is_ignored_in_favor_of_external():
+    merged, warnings = _merge_observations(
+        {
+            "climate": {
+                "mean_temperature": {
+                    "value": 18.13,
+                    "unit": "C",
+                    "temporal_basis": "annual_climatology",
+                    "source": "NASA POWER",
+                },
+            },
+        },
+        {
+            "climate": {
+                "mean_temperature": {
+                    "value": 25.0,
+                    "unit": "C",
+                    "temporal_basis": "campaign",
+                    "source": "farmer",
+                },
+            },
+        },
+    )
+
+    assert merged["climate"]["mean_temperature"]["source"] == "NASA POWER"
+    assert merged["climate"]["mean_temperature"]["temporal_basis"] == "annual_climatology"
+    assert any("base temporelle" in warning for warning in warnings)
+
+
+def test_farmer_unit_conflict_is_ignored_in_favor_of_external():
+    merged, warnings = _merge_observations(
+        {
+            "terrain": {
+                "slope_angle": {
+                    "value": 3.0,
+                    "unit": "degrees",
+                    "depth": "0",
+                    "source": "iSDAsoil",
+                },
+            },
+        },
+        {
+            "terrain": {
+                "slope_angle": {
+                    "value": 3.0,
+                    "unit": "percent",
+                    "depth": "0",
+                    "source": "farmer",
+                },
+            },
+        },
+    )
+
+    assert merged["terrain"]["slope_angle"]["unit"] == "degrees"
+    assert merged["terrain"]["slope_angle"]["source"] == "iSDAsoil"
+    assert any("unité" in warning for warning in warnings)
+
+
+def test_farmer_depth_conflict_is_ignored_in_favor_of_external():
+    merged, warnings = _merge_observations(
+        {
+            "soil": {
+                "soil_ph": {
+                    "value": 6.2,
+                    "unit": "pH",
+                    "depth": "0-20",
+                    "source": "iSDAsoil",
+                },
+            },
+        },
+        {
+            "soil": {
+                "soil_ph": {
+                    "value": 5.8,
+                    "unit": "pH",
+                    "depth": "20-50",
+                    "source": "farmer",
+                },
+            },
+        },
+    )
+
+    assert merged["soil"]["soil_ph"]["depth"] == "0-20"
+    assert merged["soil"]["soil_ph"]["source"] == "iSDAsoil"
+    assert any("profondeur" in warning for warning in warnings)
 
 
 def test_invalid_coordinates_are_rejected():

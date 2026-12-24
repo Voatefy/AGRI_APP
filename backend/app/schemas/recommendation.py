@@ -72,6 +72,13 @@ class CropRecommendationRequest(BaseModel):
 
         return float(value)
 
+    collection_id: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=64,
+        description="Identifiant facultatif d'une collecte existante.",
+    )
+
     farmer_observations: dict[str, dict[str, Any]] | None = Field(
         default=None,
         description=(

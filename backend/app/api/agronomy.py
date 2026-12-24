@@ -1,4 +1,9 @@
 from fastapi import APIRouter, HTTPException, status
+from app.services.agronomy.collection_store import (
+    get_collection,
+    CollectionNotFoundError,
+    CollectionLocationError,
+)
 
 from app.schemas.crop import (
     CropCatalogResponse,
@@ -138,6 +143,25 @@ def get_crop_recommendations(
         # Le routeur possède le service et garantit sa fermeture.
         # Le moteur absorbe NasaPowerError pour poursuivre l'analyse
         # si NASA POWER est indisponible.
+        collected_data = None
+        if request.collection_id is not None:
+            try:
+                collected_data = get_collection(
+                    request.collection_id,
+                    request.latitude,
+                    request.longitude,
+                )
+            except CollectionNotFoundError:
+                raise HTTPException(
+                    status_code=404,
+                    detail="Collecte absente ou expirée. Relancez la collecte.",
+                ) from None
+            except CollectionLocationError:
+                raise HTTPException(
+                    status_code=409,
+                    detail="La collecte ne correspond pas aux coordonnées.",
+                ) from None
+
         with NasaPowerService() as climate_service:
             selection = {}
             if request.crop_id is not None:
@@ -152,6 +176,7 @@ def get_crop_recommendations(
                 longitude=request.longitude,
                 farmer_observations=request.farmer_observations,
                 climate_service=climate_service,
+                **({"collected_data": collected_data} if collected_data is not None else {}),
                 **selection,
             )
 

@@ -6,6 +6,567 @@ import '../../core/api/agronomy_api_service.dart';
 import '../../core/database/app_database.dart';
 import '../../core/theme/app_theme.dart';
 import '../parcels/models/parcelle.dart';
+import 'technical_property_labels.dart';
+
+class AgronomicWarningsSection extends StatelessWidget {
+  final List<String> warnings;
+
+  const AgronomicWarningsSection({super.key, required this.warnings});
+
+  @override
+  Widget build(BuildContext context) {
+    if (warnings.isEmpty) return const SizedBox.shrink();
+
+    return Container(
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFF8E8),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFE0C983)),
+      ),
+      child: Material(
+        color: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        clipBehavior: Clip.antiAlias,
+        child: Theme(
+          data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+          child: ExpansionTile(
+            tilePadding: const EdgeInsets.symmetric(horizontal: 4),
+            childrenPadding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+            leading: const Icon(
+              Icons.info_outline_rounded,
+              color: Color(0xFF8A6D00),
+            ),
+            title: const Text(
+              'Avertissements et limites',
+              style: TextStyle(fontWeight: FontWeight.bold),
+            ),
+            children: warnings
+                .map(
+                  (warning) => Padding(
+                    padding: const EdgeInsets.only(bottom: 5),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text('• $warning'),
+                    ),
+                  ),
+                )
+                .toList(),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class AgronomicAnalysisResults extends StatelessWidget {
+  final Map<String, dynamic> result;
+
+  const AgronomicAnalysisResults({super.key, required this.result});
+
+  @override
+  Widget build(BuildContext context) {
+    final summary = _stringMap(result['summary']) ?? const {};
+    final recommendations = _mapList(result['recommendations']);
+    final rawExplanation = _stringMap(summary['explanation']);
+    final explanation = rawExplanation?['message']?.toString();
+
+    return Container(
+      margin: const EdgeInsets.only(top: 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            'Résultat',
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: AppTheme.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 10),
+          if (explanation != null && explanation.isNotEmpty)
+            Text(
+              explanation,
+              style: const TextStyle(color: AppTheme.textSecondary),
+            ),
+          AgronomicAnalysisSummary(summary: summary),
+          AgronomicWarningsSection(
+            warnings: result['warnings'] is List
+                ? (result['warnings'] as List).whereType<String>().toList()
+                : const [],
+          ),
+          const SizedBox(height: 12),
+          if (recommendations.isEmpty &&
+              (summary['total_ranked_recommendations'] is num) &&
+              (summary['total_ranked_recommendations'] as num) == 0)
+            const _NoRecommendationNotice(),
+          ...recommendations.map(AgronomicRecommendationCard.new),
+        ],
+      ),
+    );
+  }
+}
+
+class _NoRecommendationNotice extends StatelessWidget {
+  const _NoRecommendationNotice();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF1F5F9),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: const Color(0xFFCBD5E1)),
+      ),
+      child: const Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Aucune recommandation suffisamment fiable pour le moment',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          SizedBox(height: 5),
+          Text(
+            'Les données actuellement disponibles ne permettent pas de '
+            'classer un système de production parmi les recommandations. '
+            'Cela ne signifie pas que toutes les cultures sont inadaptées '
+            'à cette parcelle : certaines évaluations peuvent manquer de données.',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class AgronomicAnalysisSummary extends StatelessWidget {
+  final Map<String, dynamic> summary;
+
+  const AgronomicAnalysisSummary({super.key, required this.summary});
+
+  static const _countLabels = <String, (String, String)>{
+    'total_systems_evaluated': ('Système évalué', 'Systèmes évalués'),
+    'total_ranked_recommendations': ('Recommandation', 'Recommandations'),
+    'total_provisional_proposals': (
+      'Proposition provisoire',
+      'Propositions provisoires',
+    ),
+    'unsuitable_systems': ('Système défavorable', 'Systèmes défavorables'),
+    'insufficient_data_systems': (
+      'Système avec données insuffisantes',
+      'Systèmes avec données insuffisantes',
+    ),
+    'excluded_from_recommendations': ('Système exclu', 'Systèmes exclus'),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final counts = _countLabels.entries
+        .where((entry) => summary[entry.key] is num)
+        .map(
+          (entry) => Chip(
+            label: Text(
+              '${summary[entry.key]} '
+              '${summary[entry.key] == 1 ? entry.value.$1 : entry.value.$2}',
+              style: const TextStyle(fontSize: 12),
+            ),
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+          ),
+        )
+        .toList();
+
+    if (counts.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Wrap(spacing: 6, runSpacing: 0, children: counts),
+    );
+  }
+}
+
+String _recommendationStatusLabel(String status) {
+  switch (status.toLowerCase()) {
+    case 'recommended':
+    case 'ranked':
+    case 'ranked_recommendation':
+      return 'Recommandé';
+    case 'provisional':
+    case 'provisional_proposal':
+    case 'provisional_recommendation':
+      return 'Proposition provisoire';
+    case 'unsuitable':
+    case 'unfavorable':
+      return 'Défavorable';
+    case 'excluded':
+    case 'excluded_from_recommendations':
+      return 'Exclu';
+    case 'insufficient_data':
+    case 'insufficient':
+      return 'Données insuffisantes';
+    default:
+      return status.replaceAll('_', ' ');
+  }
+}
+
+String _suitabilityLabel(String classification) {
+  switch (classification.toUpperCase()) {
+    case 'SUITABLE':
+    case 'HIGHLY_SUITABLE':
+      return 'Favorable';
+    case 'MODERATELY_SUITABLE':
+      return 'Modérément favorable';
+    case 'MARGINALLY_SUITABLE':
+      return 'Marginalement favorable';
+    case 'NOT_SUITABLE':
+    case 'UNSUITABLE':
+      return 'Non favorable';
+    case 'UNKNOWN':
+      return 'Indéterminée';
+    default:
+      return classification.replaceAll('_', ' ');
+  }
+}
+
+String _technicalStatusLabel(String status) {
+  switch (status.toLowerCase()) {
+    case 'classified':
+      return 'Évalué';
+    case 'pending_validation':
+      return 'En attente de validation';
+    case 'missing_data':
+      return 'Donnée manquante';
+    case 'unknown':
+      return 'Inconnu';
+    case 'excluded':
+      return 'Exclu';
+    case 'not_applicable':
+      return 'Non applicable';
+    default:
+      return status.replaceAll('_', ' ');
+  }
+}
+
+class _StatusChip extends StatelessWidget {
+  final String label;
+
+  const _StatusChip({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF1F5F9),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(label, style: const TextStyle(fontSize: 12)),
+    );
+  }
+}
+
+class AgronomicRecommendationCard extends StatelessWidget {
+  final Map<String, dynamic> system;
+
+  const AgronomicRecommendationCard(this.system, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final status =
+        system['recommendation_status']?.toString() ?? 'insufficient_data';
+    final classification = system['suitability_class']?.toString() ?? 'UNKNOWN';
+    final explanation = _stringMap(system['recommendation_explanation']);
+    final limitingFactors = _mapList(system['limiting_factors']);
+    final categories = _mapList(system['categories']);
+    final criteria = categories
+        .expand((category) => _mapList(category['factors']))
+        .toList();
+    final factorsForSummary = criteria.isEmpty ? limitingFactors : criteria;
+    final missingCount = factorsForSummary
+        .where((factor) => factor['status'] == 'missing_data')
+        .length;
+    final pendingCount = factorsForSummary
+        .where((factor) => factor['status'] == 'pending_validation')
+        .length;
+    final unknownCount = factorsForSummary
+        .where(
+          (factor) =>
+              factor['class'] == 'UNKNOWN' ||
+              factor['classification'] == 'UNKNOWN',
+        )
+        .length;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(15),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(14, 14, 14, 0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  system['production_system_name']?.toString() ??
+                      'Système de production',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    _StatusChip(label: _recommendationStatusLabel(status)),
+                    _StatusChip(
+                      label: 'Classe : ${_suitabilityLabel(classification)}',
+                    ),
+                  ],
+                ),
+                if (explanation?['message']?.toString().isNotEmpty == true) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    explanation!['message'].toString(),
+                    style: const TextStyle(height: 1.4),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          Theme(
+            data: Theme.of(context).copyWith(
+              dividerColor: Colors.transparent,
+              splashColor: Colors.transparent,
+            ),
+            child: Material(
+              color: Colors.transparent,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(15),
+              ),
+              clipBehavior: Clip.antiAlias,
+              child: ExpansionTile(
+                tilePadding: const EdgeInsets.symmetric(horizontal: 14),
+                childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
+                title: const Text(
+                  'Voir les détails agronomiques',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+                children: [
+                  _DetailLine(
+                    label: 'Statut de recommandation',
+                    value: _recommendationStatusLabel(status),
+                  ),
+                  _DetailLine(
+                    label: 'Classe d’aptitude',
+                    value: _suitabilityLabel(classification),
+                  ),
+                  if (missingCount + pendingCount + unknownCount > 0) ...[
+                    const _DetailHeading('Qualité des informations'),
+                    if (missingCount > 0)
+                      _DetailLine(
+                        label: 'Données manquantes',
+                        value: '$missingCount',
+                      ),
+                    if (pendingCount > 0)
+                      _DetailLine(
+                        label: 'En attente de validation',
+                        value: '$pendingCount',
+                      ),
+                    if (unknownCount > 0)
+                      _DetailLine(
+                        label: 'Classifications inconnues',
+                        value: '$unknownCount',
+                      ),
+                  ],
+                  if (system['evaluation_status'] != null)
+                    _DetailLine(
+                      label: 'Statut d’évaluation',
+                      value: _technicalStatusLabel(
+                        system['evaluation_status'].toString(),
+                      ),
+                    ),
+                  if (categories.isNotEmpty) ...[
+                    const _DetailHeading('Critères évalués'),
+                    ...categories.expand((category) {
+                      final categoryName =
+                          category['category']?.toString() ?? 'Catégorie';
+                      final factors = _mapList(category['factors']);
+                      return <Widget>[
+                        Padding(
+                          padding: const EdgeInsets.only(top: 8, bottom: 4),
+                          child: Text(
+                            technicalPropertyLabel(categoryName),
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                        if (category['evaluation_status'] != null)
+                          _DetailLine(
+                            label: 'Statut de catégorie',
+                            value: _technicalStatusLabel(
+                              category['evaluation_status'].toString(),
+                            ),
+                          ),
+                        ...factors.map(_buildFactorDetail),
+                      ];
+                    }),
+                  ] else if (limitingFactors.isNotEmpty) ...[
+                    const _DetailHeading('Critères évalués'),
+                    ...limitingFactors.map(_buildFactorDetail),
+                  ],
+                  if (limitingFactors.isNotEmpty) ...[
+                    const _DetailHeading('Facteurs limitants'),
+                    ...limitingFactors.map(_buildFactorDetail),
+                  ],
+                  if (criteria.isNotEmpty) ...[
+                    const _DetailHeading('Critères incomplets ou inconnus'),
+                    ...criteria
+                        .where(
+                          (factor) =>
+                              factor['status'] != 'classified' ||
+                              factor['class'] == 'UNKNOWN' ||
+                              factor['classification'] == 'UNKNOWN',
+                        )
+                        .map(_buildFactorDetail),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildFactorDetail(Map<String, dynamic> factor) {
+    final variable = technicalPropertyLabel(
+      factor['variable']?.toString() ?? 'Critère',
+    );
+    final value = factor.containsKey('value')
+        ? _displayValue(factor['value'])
+        : null;
+    final unit = factor['unit']?.toString();
+    final classValue = factor['class'] ?? factor['classification'];
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(variable, style: const TextStyle(fontWeight: FontWeight.w500)),
+          if (value != null)
+            _DetailLine(
+              label: 'Valeur',
+              value: '$value${unit == null || unit.isEmpty ? '' : ' $unit'}',
+            ),
+          if (classValue != null)
+            _DetailLine(label: 'Classe', value: classValue.toString()),
+          if (factor['status'] != null)
+            _DetailLine(
+              label: 'Statut technique',
+              value: _technicalStatusLabel(factor['status'].toString()),
+            ),
+          if (factor['evidence_status'] != null)
+            _DetailLine(
+              label: 'Statut des données',
+              value: _technicalStatusLabel(
+                factor['evidence_status'].toString(),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DetailHeading extends StatelessWidget {
+  final String label;
+
+  const _DetailHeading(this.label);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 12, bottom: 4),
+      child: Align(
+        alignment: Alignment.centerLeft,
+        child: Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
+      ),
+    );
+  }
+}
+
+class _DetailLine extends StatelessWidget {
+  final String label;
+  final String value;
+
+  const _DetailLine({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Text('$label : $value');
+  }
+}
+
+Map<String, dynamic>? _stringMap(dynamic value) {
+  if (value is Map<String, dynamic>) return value;
+  if (value is Map) {
+    return value.map((key, value) => MapEntry(key.toString(), value));
+  }
+  return null;
+}
+
+List<Map<String, dynamic>> _mapList(dynamic value) {
+  if (value is! List) return const [];
+  return value.map(_stringMap).whereType<Map<String, dynamic>>().toList();
+}
+
+String _displayValue(dynamic value) {
+  if (value == null) return '—';
+  if (value is Map || value is List) return jsonEncode(value);
+  return value.toString();
+}
+
+class SavedAnalysisTile extends StatelessWidget {
+  final Map<String, dynamic> saved;
+  final VoidCallback onTap;
+
+  const SavedAnalysisTile({
+    super.key,
+    required this.saved,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final createdAt = saved['created_at']?.toString() ?? '';
+    final isError = saved['status'] == 'error';
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: ListTile(
+        leading: Icon(
+          isError ? Icons.error_outline_rounded : Icons.save_rounded,
+          color: isError ? Colors.red : null,
+        ),
+        title: Text(isError ? 'Analyse en erreur' : 'Diagnostic enregistré'),
+        subtitle: Text(
+          isError ? '$createdAt • Relancer l’analyse possible' : createdAt,
+        ),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: onTap,
+      ),
+    );
+  }
+}
 
 class _CropOption {
   final String id;
@@ -86,7 +647,9 @@ const _cropOptions = <_CropOption>[
 ];
 
 class DiagnosisPage extends StatefulWidget {
-  const DiagnosisPage({super.key});
+  final Parcelle? initialParcelle;
+
+  const DiagnosisPage({super.key, this.initialParcelle});
 
   @override
   State<DiagnosisPage> createState() => _DiagnosisPageState();
@@ -112,6 +675,9 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
   List<Map<String, dynamic>> _savedAnalyses = [];
   bool _loading = true;
   bool _running = false;
+  bool _collecting = false;
+  int _step = 0;
+  Map<String, dynamic>? _collection;
   String? _error;
 
   @override
@@ -142,7 +708,16 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
       if (!mounted) return;
       setState(() {
         _parcelles = parcelles;
-        _selectedParcelle = parcelles.isEmpty ? null : parcelles.first;
+        final previousId = _selectedParcelle?.id ?? widget.initialParcelle?.id;
+        _selectedParcelle = parcelles.isEmpty
+            ? null
+            : parcelles.firstWhere(
+                (p) => p.id == previousId,
+                orElse: () => parcelles.first,
+              );
+        if (_selectedParcelle?.id != previousId) {
+          _collection = null;
+        }
         _savedAnalyses = saved;
         _loading = false;
       });
@@ -153,6 +728,189 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
         _error = 'Impossible de charger les données locales.';
       });
     }
+  }
+
+  Future<void> _collectData() async {
+    final parcelle = _selectedParcelle;
+    if (parcelle == null || _collecting || _running) return;
+    setState(() {
+      _collecting = true;
+      _error = null;
+      _collection = null;
+      _result = null;
+    });
+    try {
+      final data = await _api.createCollection(
+        latitude: parcelle.latitude,
+        longitude: parcelle.longitude,
+      );
+      if (!mounted) return;
+      setState(() {
+        _collection = data;
+        _collecting = false;
+      });
+    } on AgronomyApiException catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = e.message;
+        _collecting = false;
+      });
+    } catch (_) {
+      if (!mounted) return;
+      setState(() {
+        _error = 'Impossible de collecter les données.';
+        _collecting = false;
+      });
+    }
+  }
+
+  Map<String, dynamic> _asMap(dynamic value) {
+    return value is Map
+        ? Map<String, dynamic>.from(value)
+        : <String, dynamic>{};
+  }
+
+  Map<String, dynamic> _observationsFor(String source, String group) {
+    final data = _asMap(_collection?[source]);
+    return _asMap(_asMap(data['observations'])[group]);
+  }
+
+  String _displayValue(
+    Map<String, dynamic> observations,
+    String key, {
+    String? unit,
+  }) {
+    final item = _asMap(observations[key]);
+    final value = item['value'];
+    if (value == null) return 'Non disponible';
+    final formatted = value is num
+        ? value
+              .toString()
+              .replaceFirst(RegExp(r'\.0$'), '')
+              .replaceAll('.', ',')
+        : value.toString();
+    final suffix = unit ?? item['unit']?.toString() ?? '';
+    return suffix.isEmpty ? formatted : '$formatted $suffix';
+  }
+
+  Widget _metric(String label, String value, IconData icon) {
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(14),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, color: AppTheme.textSecondary),
+          const SizedBox(height: 6),
+          Text(label, style: const TextStyle(fontSize: 12)),
+          const SizedBox(height: 4),
+          Text(
+            value,
+            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildCollection() {
+    final soil = _observationsFor('soil', 'soil');
+    final terrain = _observationsFor('soil', 'terrain');
+    final climate = _observationsFor('climate', 'climate');
+    final warnings = _collection?['warnings'];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (_collection == null) ...[
+          const Text(
+            'VOLIKO récupère les estimations du sol et du climat '
+            'à partir du point GPS de la parcelle.',
+          ),
+          const SizedBox(height: 12),
+        ],
+        if (_collection != null) ...[
+          const Text(
+            'Résumé du sol et du climat',
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+          ),
+          const SizedBox(height: 12),
+          GridView.count(
+            crossAxisCount: 2,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+            childAspectRatio: 1.35,
+            children: [
+              _metric(
+                'pH du sol',
+                _displayValue(soil, 'soil_ph', unit: ''),
+                Icons.science_outlined,
+              ),
+              _metric(
+                'Pente',
+                _displayValue(terrain, 'slope_angle'),
+                Icons.terrain,
+              ),
+              _metric(
+                'Température annuelle',
+                _displayValue(climate, 'mean_temperature', unit: '°C'),
+                Icons.thermostat,
+              ),
+              _metric(
+                'Pluie annuelle',
+                _displayValue(climate, 'annual_rainfall', unit: 'mm/an'),
+                Icons.water_drop_outlined,
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text('Texture : ${_displayValue(soil, 'texture_class', unit: '')}'),
+          const SizedBox(height: 8),
+          const Text(
+            'Estimations au point GPS, non mesures de laboratoire. '
+            'Le climat correspond à des normales pluriannuelles, '
+            'pas aux prévisions de la campagne.',
+            style: TextStyle(fontSize: 12, color: AppTheme.textSecondary),
+          ),
+          if (warnings is List && warnings.isNotEmpty)
+            ExpansionTile(
+              title: const Text('Sources et avertissements'),
+              children: [
+                for (final warning in warnings.whereType<String>())
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: Text(warning),
+                  ),
+              ],
+            ),
+          const SizedBox(height: 10),
+        ],
+        OutlinedButton.icon(
+          onPressed: _selectedParcelle == null || _collecting || _running
+              ? null
+              : _collectData,
+          icon: _collecting
+              ? const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Icon(Icons.cloud_download_outlined),
+          label: Text(
+            _collecting
+                ? 'Collecte du sol et du climat...'
+                : _collection == null
+                ? 'Collecter les données'
+                : 'Actualiser les données',
+          ),
+        ),
+      ],
+    );
   }
 
   Map<String, Map<String, dynamic>>? _buildObservations() {
@@ -252,10 +1010,19 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
       _result = null;
     });
 
+    final collectionId = _collection?['collection_id'] as String?;
+    if (collectionId == null) {
+      setState(() {
+        _running = false;
+        _error = 'Collectez les données de la parcelle avant le diagnostic.';
+      });
+      return;
+    }
     final observations = _buildObservations();
     final request = <String, dynamic>{
       'latitude': parcelle.latitude,
       'longitude': parcelle.longitude,
+      'collection_id': collectionId,
       ...observations == null
           ? const <String, dynamic>{}
           : <String, dynamic>{'farmer_observations': observations},
@@ -267,6 +1034,7 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
       final result = await _api.getRecommendations(
         latitude: parcelle.latitude,
         longitude: parcelle.longitude,
+        collectionId: collectionId,
         farmerObservations: observations,
         cropId: _selectedCropId,
         productionSystemId: _selectedSystemId,
@@ -313,9 +1081,44 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
   }
 
   void _openSavedAnalysis(Map<String, dynamic> saved) {
-    final decoded = jsonDecode(saved['result_json'] as String);
+    late final dynamic decoded;
+    try {
+      decoded = jsonDecode(saved['result_json'] as String);
+    } on FormatException {
+      setState(() {
+        _result = null;
+        _error = 'La réponse enregistrée est illisible. Relancez l’analyse.';
+      });
+      return;
+    } catch (_) {
+      setState(() {
+        _result = null;
+        _error = 'La réponse enregistrée est illisible. Relancez l’analyse.';
+      });
+      return;
+    }
+
     if (decoded is Map<String, dynamic>) {
-      setState(() => _result = decoded);
+      if (saved['status'] == 'error') {
+        final message =
+            decoded['error']?.toString() ??
+            'Cette analyse a échoué lors de son enregistrement.';
+        setState(() {
+          _result = null;
+          _error = message;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Analyse en erreur ouverte hors connexion.'),
+          ),
+        );
+        return;
+      }
+
+      setState(() {
+        _result = decoded;
+        _error = null;
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text('Analyse enregistrée ouverte hors connexion.'),
@@ -361,151 +1164,7 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
                   ),
                 )
               else ...[
-                _buildParcelSelector(),
-                const SizedBox(height: 14),
-                _buildCropSelector(),
-                if (_selectedCropId != null) ...[
-                  const SizedBox(height: 12),
-                  _buildSystemSelector(),
-                ],
-                const SizedBox(height: 14),
-                _buildNumericField(
-                  controller: _soilPhController,
-                  label: 'pH du sol (0-20 cm)',
-                  unit: 'pH',
-                ),
-                const SizedBox(height: 12),
-                _buildNumericField(
-                  controller: _slopeController,
-                  label: 'Pente du terrain',
-                  unit: 'degrés',
-                ),
-                const SizedBox(height: 12),
-                _buildObservationSelector(
-                  title: 'Texture du sol',
-                  value: _soilTexture,
-                  values: const [
-                    'Clay',
-                    'Silty Clay',
-                    'Silty Clay Loam',
-                    'Loam',
-                    'Sandy Clay',
-                    'Sandy Clay Loam',
-                    'Silt Loam',
-                    'Silt',
-                    'Sandy Loam',
-                    'Sand',
-                    'Loamy Sand',
-                  ],
-                  onChanged: (value) => setState(() {
-                    _soilTexture = value;
-                  }),
-                ),
-                const SizedBox(height: 12),
-                _buildObservationSelector(
-                  title: 'Drainage du sol',
-                  value: _soilDrainage,
-                  values: const [
-                    'poorly_drained',
-                    'imperfectly_drained',
-                    'moderately_well_drained',
-                    'well_drained',
-                    'excessively_drained',
-                    'unknown',
-                  ],
-                  onChanged: (value) => setState(() {
-                    _soilDrainage = value;
-                  }),
-                ),
-                const SizedBox(height: 12),
-                _buildNumericField(
-                  controller: _temperatureController,
-                  label: 'Température moyenne de campagne',
-                  unit: '°C',
-                ),
-                const SizedBox(height: 12),
-                _buildNumericField(
-                  controller: _rainfallController,
-                  label: 'Précipitations annuelles déclarées',
-                  unit: 'mm/an',
-                ),
-                const SizedBox(height: 14),
-                _buildObservationSelector(
-                  title: 'Disponibilité de l’eau',
-                  value: _waterAvailability,
-                  values: const [
-                    'Disponible toute la saison',
-                    'Disponible une partie de la saison',
-                    'Indisponible',
-                    'Inconnue',
-                  ],
-                  onChanged: (value) => setState(() {
-                    _waterAvailability = value;
-                  }),
-                ),
-                const SizedBox(height: 12),
-                _buildObservationSelector(
-                  title: 'Source d’irrigation',
-                  value: _waterSource,
-                  values: const [
-                    'Canal',
-                    'Barrage',
-                    'Rivière',
-                    'Source',
-                    'Réservoir',
-                    'Eau souterraine',
-                    'Autre',
-                    'Inconnue',
-                  ],
-                  onChanged: (value) => setState(() {
-                    _waterSource = value;
-                  }),
-                ),
-                const SizedBox(height: 12),
-                _buildObservationSelector(
-                  title: 'Maîtrise de l’eau',
-                  value: _waterControl,
-                  values: const [
-                    'Maîtrisée',
-                    'Partiellement maîtrisée',
-                    'Non maîtrisée',
-                    'Inconnue',
-                  ],
-                  onChanged: (value) => setState(() {
-                    _waterControl = value;
-                  }),
-                ),
-                const SizedBox(height: 18),
-                SizedBox(
-                  width: double.infinity,
-                  height: 54,
-                  child: ElevatedButton.icon(
-                    onPressed: _selectedParcelle == null || _running
-                        ? null
-                        : _runAnalysis,
-                    icon: _running
-                        ? const SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : const Icon(Icons.analytics_rounded),
-                    label: Text(
-                      _running ? 'Analyse en cours...' : 'Lancer l’analyse',
-                    ),
-                  ),
-                ),
-                if (_selectedParcelle == null)
-                  const Padding(
-                    padding: EdgeInsets.only(top: 10),
-                    child: Text(
-                      'Ajoutez une parcelle avant de lancer une analyse.',
-                      style: TextStyle(color: AppTheme.textSecondary),
-                    ),
-                  ),
+                _buildGuidedStep(),
                 if (_error != null) _buildError(),
                 if (_result != null) _buildResult(),
                 if (_savedAnalyses.isNotEmpty) ...[
@@ -526,6 +1185,165 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildGuidedStep() {
+    final titles = [
+      'Parcelle et collecte',
+      'Conditions de culture',
+      'Objectif du diagnostic',
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          'Étape ${_step + 1} sur 3',
+          style: const TextStyle(color: AppTheme.textSecondary),
+        ),
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            for (int i = 0; i < 3; i++)
+              Expanded(
+                child: Container(
+                  height: 5,
+                  margin: const EdgeInsets.only(right: 4),
+                  decoration: BoxDecoration(
+                    color: i <= _step ? Colors.green : Colors.grey.shade300,
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 14),
+        Text(
+          titles[_step],
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+            color: AppTheme.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 14),
+        if (_step == 0) ...[
+          _buildParcelSelector(),
+          const SizedBox(height: 14),
+          if (_selectedParcelle == null)
+            const Text('Ajoutez une parcelle avant de commencer.')
+          else
+            _buildCollection(),
+        ],
+        if (_step == 1) ...[
+          _buildCollection(),
+          const SizedBox(height: 16),
+          const Text(
+            'Informations connues sur le terrain',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Complétez les informations que vous connaissez. '
+            'Les autres peuvent rester non renseignées.',
+          ),
+          const SizedBox(height: 12),
+          _buildObservationSelector(
+            title: 'Disponibilité de l’eau',
+            value: _waterAvailability,
+            values: const [
+              'Disponible toute la saison',
+              'Disponible une partie de la saison',
+              'Indisponible',
+              'Inconnue',
+            ],
+            onChanged: (v) => setState(() => _waterAvailability = v),
+          ),
+          const SizedBox(height: 10),
+          _buildObservationSelector(
+            title: 'Source d’irrigation',
+            value: _waterSource,
+            values: const [
+              'Canal',
+              'Barrage',
+              'Rivière',
+              'Source',
+              'Réservoir',
+              'Eau souterraine',
+              'Autre',
+              'Inconnue',
+            ],
+            onChanged: (v) => setState(() => _waterSource = v),
+          ),
+          const SizedBox(height: 10),
+          _buildObservationSelector(
+            title: 'Maîtrise de l’eau',
+            value: _waterControl,
+            values: const [
+              'Maîtrisée',
+              'Partiellement maîtrisée',
+              'Non maîtrisée',
+              'Inconnue',
+            ],
+            onChanged: (v) => setState(() => _waterControl = v),
+          ),
+          const SizedBox(height: 10),
+          _buildObservationSelector(
+            title: 'Drainage du sol',
+            value: _soilDrainage,
+            values: const [
+              'poorly_drained',
+              'imperfectly_drained',
+              'moderately_well_drained',
+              'well_drained',
+              'excessively_drained',
+              'unknown',
+            ],
+            onChanged: (v) => setState(() => _soilDrainage = v),
+          ),
+        ],
+        if (_step == 2) ...[
+          const Text('Choisissez une analyse générale ou une culture précise.'),
+          const SizedBox(height: 12),
+          _buildCropSelector(),
+          if (_selectedCropId != null) ...[
+            const SizedBox(height: 12),
+            _buildSystemSelector(),
+          ],
+        ],
+        const SizedBox(height: 18),
+        if (_step < 2)
+          ElevatedButton.icon(
+            onPressed: _collection == null || _collecting || _running
+                ? null
+                : () => setState(() => _step++),
+            icon: const Icon(Icons.arrow_forward),
+            label: const Text('Continuer'),
+          )
+        else
+          ElevatedButton.icon(
+            onPressed: _running || _collecting || _collection == null
+                ? null
+                : _runAnalysis,
+            icon: _running
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.analytics_outlined),
+            label: Text(
+              _running ? 'Analyse en cours...' : 'Lancer le diagnostic',
+            ),
+          ),
+        if (_step > 0)
+          TextButton(
+            onPressed: _running || _collecting
+                ? null
+                : () => setState(() => _step--),
+            child: const Text('Retour'),
+          ),
+      ],
     );
   }
 
@@ -552,7 +1370,20 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
                 ),
               )
               .toList(),
-          onChanged: (value) => setState(() => _selectedParcelle = value),
+          onChanged: _collecting || _running
+              ? null
+              : (value) => setState(() {
+                  _selectedParcelle = value;
+                  _step = 0;
+                  _waterAvailability = null;
+                  _waterSource = null;
+                  _waterControl = null;
+                  _soilDrainage = null;
+                  _soilTexture = null;
+                  _collection = null;
+                  _result = null;
+                  _error = null;
+                }),
         ),
       ),
     );
@@ -697,126 +1528,13 @@ class _DiagnosisPageState extends State<DiagnosisPage> {
   }
 
   Widget _buildResult() {
-    final result = _result!;
-    final summary = result['summary'] as Map<String, dynamic>? ?? {};
-    final recommendations = (result['recommendations'] as List<dynamic>? ?? [])
-        .whereType<Map<String, dynamic>>();
-
-    return Container(
-      margin: const EdgeInsets.only(top: 18),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'Résultat',
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: AppTheme.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 10),
-          Text(
-            summary['explanation'] is Map
-                ? (summary['explanation'] as Map)['message'] as String? ?? ''
-                : '${summary['total_systems_evaluated'] ?? 0} système(s) évalué(s)',
-            style: const TextStyle(color: AppTheme.textSecondary),
-          ),
-          const SizedBox(height: 12),
-          ...recommendations.map(_buildRecommendationCard),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildRecommendationCard(Map<String, dynamic> system) {
-    final status =
-        system['recommendation_status']?.toString() ?? 'insufficient_data';
-    final classification = system['suitability_class']?.toString() ?? 'UNKNOWN';
-    final explanation =
-        system['recommendation_explanation'] as Map<String, dynamic>?;
-    final limitingFactors = (system['limiting_factors'] as List<dynamic>? ?? [])
-        .whereType<Map>();
-    final categories = (system['categories'] as List<dynamic>? ?? [])
-        .whereType<Map>();
-
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            system['production_system_name']?.toString() ??
-                'Système de production',
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              color: AppTheme.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 5),
-          Text(
-            'Classe $classification • Statut $status',
-            style: const TextStyle(color: AppTheme.textSecondary),
-          ),
-          if (explanation != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              explanation['message']?.toString() ?? '',
-              style: const TextStyle(height: 1.4),
-            ),
-          ],
-          if (limitingFactors.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            const Text(
-              'Facteurs limitants',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            ...limitingFactors.map(
-              (factor) => Text(
-                '• ${factor['variable'] ?? 'Critère'} : '
-                '${factor['status'] ?? 'unknown'}',
-              ),
-            ),
-          ],
-          if (categories.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            const Text(
-              'Critères incomplets ou inconnus',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
-            ...categories.expand((category) {
-              final factors = (category['factors'] as List<dynamic>? ?? [])
-                  .whereType<Map>()
-                  .where((factor) => factor['status'] != 'classified');
-              return factors.map(
-                (factor) => Text(
-                  '• ${factor['variable'] ?? 'Critère'} : '
-                  '${factor['status'] ?? 'inconnu'}',
-                ),
-              );
-            }),
-          ],
-        ],
-      ),
-    );
+    return AgronomicAnalysisResults(result: _result!);
   }
 
   Widget _buildSavedCard(Map<String, dynamic> saved) {
-    final createdAt = saved['created_at']?.toString() ?? '';
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: ListTile(
-        leading: const Icon(Icons.save_rounded),
-        title: const Text('Diagnostic enregistré'),
-        subtitle: Text(createdAt),
-        trailing: const Icon(Icons.chevron_right),
-        onTap: () => _openSavedAnalysis(saved),
-      ),
+    return SavedAnalysisTile(
+      saved: saved,
+      onTap: () => _openSavedAnalysis(saved),
     );
   }
 }

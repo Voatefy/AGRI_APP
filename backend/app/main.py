@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.api.agronomy import router as agronomy_router
+from app.api.field_data import router as field_data_router
 
 
 app = FastAPI(
@@ -43,3 +44,7 @@ app.include_router(
     agronomy_router,
     prefix="/api/v1",
 )
+app.include_router(field_data_router, prefix="/api/v1")
+
+from app.api.collections import router as collections_router
+app.include_router(collections_router, prefix="/api/v1")

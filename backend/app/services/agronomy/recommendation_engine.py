@@ -60,39 +60,107 @@ def _validate_farmer_observations(
     return validated
 
 
-def _merge_observations(
-    soil_observations: dict[str, dict[str, Any]],
-    farmer_observations: dict[str, dict[str, Any]],
-) -> dict[str, dict[str, Any]]:
-    """
-    Fusionne les observations sans écraser silencieusement une donnée.
+def _observation_metadata(value: Any) -> dict[str, Any]:
+    if isinstance(value, dict):
+        return value
+    return {}
 
-    Si une variable est présente dans les deux sources, la fusion est
-    refusée pour éviter de confondre une estimation iSDAsoil et une
-    observation complémentaire de provenance différente.
-    """
+
+def _normalized_metadata_unit(value: Any) -> str | None:
+    metadata = _observation_metadata(value)
+    unit = metadata.get("unit")
+    if unit is None:
+        return None
+    if not isinstance(unit, str):
+        return "__invalid_unit_type__"
+
+    normalized = " ".join(unit.strip().casefold().split())
+    aliases = {
+        "°": "degrees",
+        "degree": "degrees",
+        "degrees": "degrees",
+        "c": "celsius",
+        "°c": "celsius",
+        "degc": "celsius",
+        "degree celsius": "celsius",
+        "degrees celsius": "celsius",
+        "celsius": "celsius",
+    }
+    return aliases.get(normalized, normalized)
+
+
+def _sources_compatible(external: Any, farmer: Any) -> tuple[bool, str | None]:
+    """Vérifie les métadonnées communes sans convertir les valeurs."""
+
+    external_metadata = _observation_metadata(external)
+    farmer_metadata = _observation_metadata(farmer)
+
+    external_unit = _normalized_metadata_unit(external)
+    farmer_unit = _normalized_metadata_unit(farmer)
+    if external_unit is not None and farmer_unit is not None:
+        if external_unit != farmer_unit:
+            return False, "unité"
+
+    external_depth = external_metadata.get("depth")
+    farmer_depth = farmer_metadata.get("depth")
+    if external_depth is not None and farmer_depth is not None:
+        if external_depth != farmer_depth:
+            return False, "profondeur"
+
+    external_basis = external_metadata.get("temporal_basis")
+    farmer_basis = farmer_metadata.get("temporal_basis")
+    if external_basis is not None and farmer_basis is not None:
+        if external_basis != farmer_basis:
+            return False, "base temporelle"
+
+    return True, None
+
+
+def _merge_observations(
+    external_observations: dict[str, dict[str, Any]],
+    farmer_observations: dict[str, dict[str, Any]],
+) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """Fusionne les sources avec priorité aux données externes disponibles."""
 
     merged = {
         category: dict(values)
-        for category, values in soil_observations.items()
+        for category, values in external_observations.items()
     }
+    source_warnings: list[str] = []
 
     for category, values in farmer_observations.items():
         destination = merged.setdefault(category, {})
 
-        conflicts = set(destination).intersection(values)
+        for variable, farmer_value in values.items():
+            external_value = destination.get(variable)
 
-        if conflicts:
-            names = ", ".join(sorted(conflicts))
-            raise ValueError(
-                f"Conflit d'observations dans '{category}' : {names}. "
-                "Une variable ne peut pas être fusionnée automatiquement "
-                "depuis plusieurs sources."
+            if external_value is None:
+                destination[variable] = farmer_value
+                continue
+
+            compatible, incompatibility = _sources_compatible(
+                external_value,
+                farmer_value,
+            )
+            external_source = _observation_metadata(external_value).get(
+                "source",
+                "source externe",
             )
 
-        destination.update(values)
+            if compatible:
+                source_warnings.append(
+                    f"La variable '{variable}' est disponible dans deux "
+                    f"sources compatibles; la donnée '{external_source}' "
+                    "est conservée en priorité."
+                )
+            else:
+                source_warnings.append(
+                    f"La variable '{variable}' présente un conflit de "
+                    f"{incompatibility}; la donnée agriculteur est ignorée "
+                    f"et la donnée '{external_source}' est conservée."
+                )
 
-    return merged
+    return merged, source_warnings
 
 
 def _build_ranked_recommendations(
@@ -276,6 +344,7 @@ def generate_crop_recommendations(
     climate_service: Any | None = None,
     crop_id: str | None = None,
     production_system_id: str | None = None,
+    collected_data: dict | None = None,
 ) -> dict[str, Any]:
     """
     Réalise une analyse générale de la parcelle et classe les cultures.
@@ -321,55 +390,59 @@ def generate_crop_recommendations(
         except CropCatalogError as exc:
             raise ValueError(str(exc)) from exc
 
-    owns_soil_service = soil_service is None
-    service = soil_service or IsdaSoilService()
+    if collected_data is not None:
+        soil_profile = collected_data["soil"]["soil_profile"]
+        surface_warning = None
+    else:
+        owns_soil_service = soil_service is None
+        service = soil_service or IsdaSoilService()
 
-    surface_warning: str | None = None
+        surface_warning: str | None = None
 
-    try:
-        shallow_layer = service.get_soil_properties(
-            latitude=latitude,
-            longitude=longitude,
-            depth="0-20",
-        )
-
-        surface_layer = None
         try:
-            surface_layer = service.get_soil_properties(
+            shallow_layer = service.get_soil_properties(
                 latitude=latitude,
                 longitude=longitude,
-                depth="0",
+                depth="0-20",
             )
-        except IsdaSoilError:
-            surface_warning = (
-                "Les données iSDAsoil de surface 0 cm ne sont pas "
-                "disponibles. Les critères dépendant de cette couche "
-                "restent inconnus."
-            )
-    finally:
-        if owns_soil_service:
-            service.close()
 
-    soil_profile = {
-        "source": "iSDAsoil",
-        "latitude": latitude,
-        "longitude": longitude,
-        "layers": {
-            "0-20": shallow_layer.get("properties", {}),
-            "0": (
-                surface_layer.get("properties", {})
-                if surface_layer is not None
-                else {}
-            ),
-        },
-    }
+            surface_layer = None
+            try:
+                surface_layer = service.get_soil_properties(
+                    latitude=latitude,
+                    longitude=longitude,
+                    depth="0",
+                )
+            except IsdaSoilError:
+                surface_warning = (
+                    "Les données iSDAsoil de surface 0 cm ne sont pas "
+                    "disponibles. Les critères dépendant de cette couche "
+                    "restent inconnus."
+                )
+        finally:
+            if owns_soil_service:
+                service.close()
+
+        soil_profile = {
+            "source": "iSDAsoil",
+            "latitude": latitude,
+            "longitude": longitude,
+            "layers": {
+                "0-20": shallow_layer.get("properties", {}),
+                "0": (
+                    surface_layer.get("properties", {})
+                    if surface_layer is not None
+                    else {}
+                ),
+            },
+        }
 
     soil_observations = map_isdasoil_to_observations(
         soil_profile,
         soil_depth="0-20",
     )
 
-    observations = _merge_observations(
+    observations, source_warnings = _merge_observations(
         soil_observations,
         additional_observations,
     )
@@ -377,7 +450,25 @@ def generate_crop_recommendations(
     climate_sources: list[str] = []
     climate_warnings: list[str] = []
 
-    if climate_service is not None:
+    if collected_data is not None:
+        climate_data = (
+            collected_data["climate"].get("observations", {})
+            .get("climate", {})
+        )
+        if climate_data:
+            merged_climate, climate_source_warnings = _merge_observations(
+                {"climate": climate_data},
+                {"climate": observations.get("climate", {})},
+            )
+            observations["climate"] = merged_climate["climate"]
+            source_warnings.extend(climate_source_warnings)
+            climate_sources.append("NASA POWER")
+        else:
+            climate_warnings.append(
+                "Aucune donnée climatique externe disponible dans la collecte."
+            )
+        source_warnings.extend(collected_data.get("warnings", []))
+    elif climate_service is not None:
         try:
             climate_data = climate_service.get_climate_observations(
                 latitude=latitude,
@@ -385,10 +476,14 @@ def generate_crop_recommendations(
             )
 
             if climate_data:
-                observations = _merge_observations(
-                    observations,
-                    {"climate": climate_data},
+                climate_observations, climate_source_warnings = (
+                    _merge_observations(
+                        {"climate": climate_data},
+                        {"climate": observations.get("climate", {})},
+                    )
                 )
+                observations["climate"] = climate_observations["climate"]
+                source_warnings.extend(climate_source_warnings)
                 climate_sources.append("NASA POWER")
             else:
                 climate_warnings.append(
@@ -473,6 +568,8 @@ def generate_crop_recommendations(
 
     if surface_warning is not None:
         warnings.append(surface_warning)
+
+    warnings.extend(source_warnings)
 
     if not additional_observations:
         warnings.append(
