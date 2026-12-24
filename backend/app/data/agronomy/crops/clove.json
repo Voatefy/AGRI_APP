@@ -97,7 +97,7 @@
               "source_ids": [
                 "ECOCROP_CLOVE_2462"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : profondeur optimale 'grande' (> 150 cm) ; absolue 'moyenne' (50-150 cm). Classes : préféré > 150 cm ; marginal 50 à 150 cm ; inapte < 50 cm. La borne de 150 cm appartient à la classe 'moyenne' (interprétation) et le seuil < 50 cm est déduit de l'absence de classe 'faible'. Aucune information complémentaire retenue sur la profondeur. bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -257,7 +257,10 @@
               ],
               "acceptable_values": [],
               "marginal_values": [],
-              "unsuitable_values": [],
+              "unsuitable_values": [
+                "poorly_drained",
+                "excessively_drained"
+              ],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -265,7 +268,7 @@
                 "ECOCROP_CLOVE_2462"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type well. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. iSDAsoil ne fournit pas directement cette classe. À valider localement."
+              "evidence_notes": "EcoCrop : drainage optimal well ; absolu well (well = bon, poorly = saturé plus de la moitié de l'année, excessive = excessif). Correspondance : optimal = préféré ; toléré seulement en absolu = marginal ; classe non listée (poorly_drained / excessively_drained) = inapte, par déduction de son absence (interprétation). Classes intermédiaires non classées.  iSDAsoil ne fournit pas cette classe. À valider localement."
             }
           ]
         },
@@ -359,7 +362,7 @@
               "source_ids": [
                 "ECOCROP_CLOVE_2462"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : optimal 24-34 °C ; limites absolues 20-38 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop : températures létales de 5 °C au repos et 0 °C en début de croissance. Une page secondaire (PlantVillage, qui cite CABI et KAU) donne un optimum de 16-27 °C, très différent d'EcoCrop (24-34 °C) ; elle n'a pas été retenue faute de lecture de ses sources primaires. Ce désaccord rend les seuils de température à valider en priorité. À valider localement.",
               "temporal_basis": "annual_climatology"
             },
@@ -449,7 +452,7 @@
               "source_ids": [
                 "ECOCROP_CLOVE_2462"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (900 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 900 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Les plantations malgaches sont surtout côtières (Analanjirofo, Sainte-Marie) sans seuil d'altitude basse documenté. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

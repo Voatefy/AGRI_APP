@@ -97,7 +97,7 @@
               "source_ids": [
                 "ECOCROP_ROBUSTA_750"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : profondeur optimale 'moyenne' (50-150 cm) ; absolue 'faible' (20-50 cm). Classes : préféré >= 50 cm (borne haute ouverte, interprétation) ; marginal 20 à < 50 cm ; inapte < 20 cm (déduit de l'absence de classe). EcoCrop (notes) : l'espèce peut être cultivée sur sols peu profonds dans les zones de forte pluviométrie. bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -259,7 +259,9 @@
               "marginal_values": [
                 "poorly_drained"
               ],
-              "unsuitable_values": [],
+              "unsuitable_values": [
+                "excessively_drained"
+              ],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -267,7 +269,7 @@
                 "ECOCROP_ROBUSTA_750"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop indique un drainage optimal well et une tolérance absolue well ou poorly. Well_drained est préférée et poorly_drained reste marginale. Excessively_drained n'est pas classée : son absence des catégories EcoCrop ne démontre pas une inaptitude. La tolérance à une submersion temporaire appuie le classement marginal de poorly_drained. Les autres classes restent inconnues. À valider localement."
+              "evidence_notes": "EcoCrop : drainage optimal well ; absolu well, poorly (well = bon, poorly = saturé plus de la moitié de l'année, excessive = excessif). Correspondance : optimal = préféré ; toléré seulement en absolu = marginal ; classe non listée (poorly_drained / excessively_drained) = inapte, par déduction de son absence (interprétation). Classes intermédiaires non classées. EcoCrop (notes) : l'espèce supporte une submersion temporaire du sol, ce qui appuie le classement de poorly_drained en marginal. iSDAsoil ne fournit pas cette classe. À valider localement."
             }
           ]
         },
@@ -451,7 +453,7 @@
               "source_ids": [
                 "ECOCROP_ROBUSTA_750"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (1300 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 1300 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. EcoCrop (notes) : environ 1100-1300 m près de l'équateur, jusqu'au niveau de la mer vers 11°N et 13°S. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

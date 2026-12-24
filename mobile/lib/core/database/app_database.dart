@@ -1,9 +1,6 @@
 
-import 'dart:convert';
-
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:uuid/uuid.dart';
 
 import '../../features/parcels/models/parcelle.dart';
 
@@ -29,7 +26,7 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      version: 4,
+      version: 3,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE parcelles (
@@ -46,17 +43,6 @@ class AppDatabase {
             updated_at TEXT NOT NULL
           )
         ''');
-        await db.execute('''
-          CREATE TABLE analyses (
-            id TEXT PRIMARY KEY,
-            parcelle_id TEXT,
-            requested_at TEXT NOT NULL,
-            request_json TEXT NOT NULL,
-            result_json TEXT NOT NULL,
-            status TEXT NOT NULL,
-            created_at TEXT NOT NULL
-          )
-        ''');
       },
 
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -71,20 +57,6 @@ class AppDatabase {
           await db.execute('''
             ALTER TABLE parcelles
             ADD COLUMN polygon_geojson TEXT
-          ''');
-        }
-
-        if (oldVersion < 4) {
-          await db.execute('''
-            CREATE TABLE IF NOT EXISTS analyses (
-              id TEXT PRIMARY KEY,
-              parcelle_id TEXT,
-              requested_at TEXT NOT NULL,
-              request_json TEXT NOT NULL,
-              result_json TEXT NOT NULL,
-              status TEXT NOT NULL,
-              created_at TEXT NOT NULL
-            )
           ''');
         }
       },
@@ -160,38 +132,6 @@ class AppDatabase {
       },
       where: 'id = ? AND is_archived = ?',
       whereArgs: [id, 0],
-    );
-  }
-
-  Future<void> insertAnalysis({
-    required String? parcelleId,
-    required Map<String, dynamic> request,
-    required Map<String, dynamic> result,
-    required String status,
-  }) async {
-    final db = await database;
-    final now = DateTime.now().toIso8601String();
-
-    await db.insert(
-      'analyses',
-      {
-        'id': const Uuid().v4(),
-        'parcelle_id': parcelleId,
-        'requested_at': now,
-        'request_json': jsonEncode(request),
-        'result_json': jsonEncode(result),
-        'status': status,
-        'created_at': now,
-      },
-      conflictAlgorithm: ConflictAlgorithm.abort,
-    );
-  }
-
-  Future<List<Map<String, dynamic>>> getAnalyses() async {
-    final db = await database;
-    return db.query(
-      'analyses',
-      orderBy: 'created_at DESC',
     );
   }
 }

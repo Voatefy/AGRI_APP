@@ -111,7 +111,7 @@
               "source_ids": [
                 "ECOCROP_SWEET_POTATO_1265"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm (EcoCrop : profondeur optimale 'moyenne', 50-150 cm) ; marginal 20 à < 50 cm (EcoCrop : profondeur absolue 'faible', 20-50 cm) ; inapte < 20 cm (non listé par EcoCrop). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. La source FAO (Paneque Ramirez) indique une profondeur supérieure à 25 cm comme idéale, valeur plus basse que l'optimum EcoCrop : la règle la plus restrictive (50 cm) est conservée en préféré ; à valider. La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -417,7 +417,7 @@
                 "ECOCROP_SWEET_POTATO_1265",
                 "FAO_SWEET_POTATO_CUBA_001"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "Deux sources. EcoCrop : optimal 18-28 °C ; limites absolues 10-38 °C. FAO (Paneque Ramirez, Cuba) : 15-33 °C requis pendant le cycle végétatif, optimum 20-25 °C ; formation des tubercules entre 20 et 30 °C, arrêt généralisé sous 10 °C. Règle R2 : préféré = intersection des optima (20-25) ; acceptable = 18 à < 20 et > 25 à 28 ; marginal = 15 à < 18 et > 28 à 33 (limites FAO plus restrictives que EcoCrop) ; inapte < 15 et > 33. Construction de l'auteur à partir d'une source cubaine ; à valider localement. EcoCrop signale des dégâts possibles sous 10 °C et une forte sensibilité sous 1 °C.",
               "temporal_basis": "campaign"
             },
@@ -465,7 +465,7 @@
               "source_ids": [
                 "ECOCROP_SWEET_POTATO_1265"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : optimal 750-2000 mm ; limites absolues 350-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite absolue haute de 5000 mm est très permissive. La source FAO (Cuba) insiste sur l'humidité du sol plutôt que sur le cumul annuel. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
               "temporal_basis": "annual_climatology"
             },
@@ -507,7 +507,7 @@
               "source_ids": [
                 "ECOCROP_SWEET_POTATO_1265"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (2800 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 2800 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. La source FAO (Cuba) cite une culture du niveau de la mer à 2500 m en région tropicale (observation). Limite sans effet pratique à Madagascar. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

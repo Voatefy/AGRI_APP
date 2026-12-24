@@ -3,26 +3,17 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.services.agronomy.isdasoil_service import (
-    IsdaSoilError,
-    IsdaSoilService,
-)
+from app.services.agronomy.isdasoil_service import IsdaSoilService
 from app.services.agronomy.soil_observation_mapper import (
     map_isdasoil_to_observations,
 )
 from app.services.agronomy.suitability_engine import (
-    evaluate_crop,
     evaluate_all_crops,
     rank_production_systems,
 )
 
 from app.services.agronomy.nasa_power_service import (
     NasaPowerError,
-)
-from app.services.agronomy.crop_catalog import (
-    CropCatalogError,
-    get_crop_profile,
-    get_production_system,
 )
 
 OBSERVATION_CATEGORIES = ("soil", "water", "climate", "terrain")
@@ -274,8 +265,6 @@ def generate_crop_recommendations(
     farmer_observations: dict[str, Any] | None = None,
     soil_service: Any | None = None,
     climate_service: Any | None = None,
-    crop_id: str | None = None,
-    production_system_id: str | None = None,
 ) -> dict[str, Any]:
     """
     Réalise une analyse générale de la parcelle et classe les cultures.
@@ -305,26 +294,8 @@ def generate_crop_recommendations(
         farmer_observations
     )
 
-    # Valider la sélection avant tout appel aux services externes.
-    if production_system_id is not None and crop_id is None:
-        raise ValueError(
-            "Le choix d'un système de production nécessite crop_id."
-        )
-
-    if crop_id is not None:
-        try:
-            get_crop_profile(crop_id)
-
-            if production_system_id is not None:
-                get_production_system(crop_id, production_system_id)
-
-        except CropCatalogError as exc:
-            raise ValueError(str(exc)) from exc
-
     owns_soil_service = soil_service is None
     service = soil_service or IsdaSoilService()
-
-    surface_warning: str | None = None
 
     try:
         shallow_layer = service.get_soil_properties(
@@ -333,19 +304,11 @@ def generate_crop_recommendations(
             depth="0-20",
         )
 
-        surface_layer = None
-        try:
-            surface_layer = service.get_soil_properties(
-                latitude=latitude,
-                longitude=longitude,
-                depth="0",
-            )
-        except IsdaSoilError:
-            surface_warning = (
-                "Les données iSDAsoil de surface 0 cm ne sont pas "
-                "disponibles. Les critères dépendant de cette couche "
-                "restent inconnus."
-            )
+        surface_layer = service.get_soil_properties(
+            latitude=latitude,
+            longitude=longitude,
+            depth="0",
+        )
     finally:
         if owns_soil_service:
             service.close()
@@ -356,11 +319,7 @@ def generate_crop_recommendations(
         "longitude": longitude,
         "layers": {
             "0-20": shallow_layer.get("properties", {}),
-            "0": (
-                surface_layer.get("properties", {})
-                if surface_layer is not None
-                else {}
-            ),
+            "0": surface_layer.get("properties", {}),
         },
     }
 
@@ -403,39 +362,7 @@ def generate_crop_recommendations(
                 "L'analyse continue sans ses données climatiques."
             )
 
-    if production_system_id is not None and crop_id is None:
-        raise ValueError(
-            "Le choix d'un système de production nécessite crop_id."
-        )
-
-    if crop_id is not None:
-        try:
-            crop_evaluation = evaluate_crop(
-                crop_id=crop_id,
-                observations=observations,
-            )
-        except CropCatalogError as exc:
-            raise ValueError(str(exc)) from exc
-
-        if production_system_id is not None:
-            systems = [
-                system
-                for system in crop_evaluation["systems"]
-                if system["production_system_id"] == production_system_id
-            ]
-            if not systems:
-                raise ValueError(
-                    f"Le système '{production_system_id}' n'existe pas "
-                    f"pour la culture '{crop_id}'."
-                )
-            crop_evaluation = {
-                **crop_evaluation,
-                "systems": systems,
-            }
-
-        crop_evaluations = [crop_evaluation]
-    else:
-        crop_evaluations = evaluate_all_crops(observations)
+    crop_evaluations = evaluate_all_crops(observations)
 
     recommendations = _build_ranked_recommendations(
         crop_evaluations
@@ -470,9 +397,6 @@ def generate_crop_recommendations(
     ]
 
     warnings.extend(climate_warnings)
-
-    if surface_warning is not None:
-        warnings.append(surface_warning)
 
     if not additional_observations:
         warnings.append(

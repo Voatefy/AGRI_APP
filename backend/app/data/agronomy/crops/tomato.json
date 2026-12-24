@@ -250,7 +250,10 @@
               ],
               "acceptable_values": [],
               "marginal_values": [],
-              "unsuitable_values": [],
+              "unsuitable_values": [
+                "poorly_drained",
+                "excessively_drained"
+              ],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -258,7 +261,7 @@
                 "ECOCROP_TOMATO_1379"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les informations sur les risques associés à l'engorgement ne suffisent pas à établir une classe N pour ces catégories de drainage. Les autres classes restent inconnues. À valider localement."
+              "evidence_notes": "EcoCrop : drainage optimal et absolu 'bon'. La FAO indique que l'engorgement augmente l'incidence de maladies telles que le flétrissement bactérien. Correspondance retenue : well_drained = préféré ; poorly_drained et excessively_drained = inaptes, déduits de leur absence dans EcoCrop (interprétation ; le cas poorly_drained est appuyé par la FAO). Classes intermédiaires non classées. iSDAsoil ne fournit pas cette classe. À valider localement."
             }
           ]
         },
@@ -387,7 +390,7 @@
                 "ECOCROP_TOMATO_1379",
                 "FAO_CROP_TOMATO_001"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "Deux sources. EcoCrop : optimal 20-27 °C ; limites absolues 7-35 °C. FAO : température moyenne journalière optimale 18-25 °C (nuits 10-20 °C) ; au-delà de 25 °C avec humidité élevée et vent fort, le rendement baisse ; très sensible au gel. Règle R2 : préféré = intersection des optima (20-25) ; acceptable = 18 à < 20 et > 25 à 27 ; marginal = 7 à < 18 et > 27 à 35 (limites EcoCrop, la FAO n'en donne pas) ; inapte < 7 et > 35. Construction de l'auteur ; la limite basse absolue de 7 °C est très permissive. EcoCrop signale un écart jour-nuit d'au moins 5-6 °C comme nécessaire, alors que la FAO indique qu'un écart plus grand nuit au rendement. À valider localement.",
               "temporal_basis": "campaign"
             },
@@ -447,7 +450,7 @@
               "source_ids": [
                 "ECOCROP_TOMATO_1379"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (2400 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 2400 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. EcoCrop (notes) : culture possible du niveau de la mer à 2000 m en tropiques, avec des rendements généralement plus élevés au-dessus de 1000 m. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

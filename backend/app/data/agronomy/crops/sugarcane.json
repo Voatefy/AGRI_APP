@@ -98,7 +98,7 @@
               "source_ids": [
                 "ECOCROP_SUGARCANE_1884"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : profondeur optimale 'grande' (> 150 cm) ; absolue 'moyenne' (50-150 cm). Classes retenues : préféré > 150 cm ; marginal 50 à 150 cm ; inapte < 50 cm. Interprétations de l'auteur : la borne de 150 cm appartient à la classe 'moyenne' (marginal) et le seuil < 50 cm est déduit de l'absence de classe 'faible' (20-50 cm) dans EcoCrop. Les notes EcoCrop indiquent que les racines épaisses peuvent atteindre 4 m. bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -375,7 +375,7 @@
               "source_ids": [
                 "ECOCROP_SUGARCANE_1884"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : optimal 24-37 °C ; limites absolues 15-41 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. EcoCrop indique des températures létales de -2 °C au repos et 0 °C en début de croissance. Les notes EcoCrop précisent que la maturation est favorisée par 10-20 °C et un temps sec : le cycle de 210 à 365 jours rend l'agrégation sur une seule période délicate. La plage optimale de 24-37 °C est très large. À valider localement.",
               "temporal_basis": "campaign"
             },
@@ -424,7 +424,7 @@
                 "ECOCROP_SUGARCANE_1884",
                 "FAO_CROP_SUGARCANE_001"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : optimal 1500-2000 mm ; limites absolues 1000-5000 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La fiche FAO indique des besoins en eau de 1500 à 2500 mm bien répartis, cohérents avec l'optimum EcoCrop (1500-2000 mm) ; un cumul annuel inférieur à l'optimum n'est pas limitant en culture irriguée. La limite absolue haute de 5000 mm est très permissive. À valider localement.",
               "temporal_basis": "annual_climatology"
             },
@@ -466,7 +466,7 @@
               "source_ids": [
                 "ECOCROP_SUGARCANE_1884"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (1600 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 1600 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite pertinente pour une partie des Hautes Terres. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

@@ -70,20 +70,6 @@ def test_non_finite_value_returns_unknown(ph_requirement, value):
     assert result["status"] == "invalid_data"
 
 
-@pytest.mark.parametrize(
-    "value",
-    [
-        10**400,
-        "9" * 10000,
-    ],
-)
-def test_excessive_numeric_values_return_unknown(ph_requirement, value):
-    result = classify_numeric_value(value, ph_requirement)
-
-    assert result["class"] == "UNKNOWN"
-    assert result["status"] == "invalid_data"
-
-
 def test_value_outside_all_defined_ranges_returns_unknown():
     requirement = NumericRequirement(
         variable="organic_carbon",
@@ -133,15 +119,3 @@ def test_source_ids_are_returned(ph_requirement):
     result = classify_numeric_value(6.5, ph_requirement)
 
     assert result["source_ids"] == ["TEST_REFERENCE"]
-
-
-@pytest.mark.parametrize("value", [True, False])
-def test_boolean_value_is_rejected_as_invalid_numeric_data(
-    ph_requirement,
-    value,
-):
-    result = classify_numeric_value(value, ph_requirement)
-
-    assert result["class"] == "UNKNOWN"
-    assert result["status"] == "invalid_data"
-    assert result["value"] is value

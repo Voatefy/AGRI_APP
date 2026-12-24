@@ -7,11 +7,11 @@ et exigences de profils. Il n'utilise aucun modèle ML entraîné. Les classes
 S1, S2, S3 et N suivent le principe du facteur limitant ; une valeur absente,
 invalide ou incompatible reste inconnue et ne devient pas favorable.
 
-Le catalogue actif contient actuellement 17 cultures et 20 systèmes de production.
-Les 17 profils sont en statut `draft`. Dix-neuf systèmes sont éligibles aux
-recommandations et un système est exclu par son profil. Les identifiants de
-référence des critères sont résolus dans `app/data/agronomy/references.json`,
-mais cette cohérence de liens ne constitue pas une validation scientifique des
+Le catalogue actuel contient six cultures et neuf systèmes de production.
+Les six profils sont en statut `draft`. Ils regroupent 135 critères, dont 36
+marqués `documented` et 99 `to_validate`. Les identifiants de référence des
+critères présents sont résolus dans `app/data/agronomy/references.json`, mais
+cette cohérence de liens ne constitue pas une validation scientifique des
 seuils ni de leur applicabilité à toutes les régions de Madagascar.
 
 Un système complet issu d'un profil non validé peut apparaître comme

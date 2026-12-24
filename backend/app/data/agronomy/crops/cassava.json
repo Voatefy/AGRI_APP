@@ -106,7 +106,7 @@
               "source_ids": [
                 "ECOCROP_CASSAVA_1420"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm ; inapte < 50 cm (EcoCrop : profondeurs optimale et absolue toutes deux 'moyenne', 50-150 cm, donc les sols plus minces sont hors plage). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. FAO (évaluation environnementale du manioc) : le manioc s'adapte mieux aux sols profonds ; l'étude COSCA cite la faible profondeur ou la texture comme contrainte sur environ 10 % des surfaces africaines (donnée non transposable en seuil). La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -319,7 +319,9 @@
               "marginal_values": [
                 "excessively_drained"
               ],
-              "unsuitable_values": [],
+              "unsuitable_values": [
+                "poorly_drained"
+              ],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -327,7 +329,7 @@
                 "ECOCROP_CASSAVA_1420"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop indique un drainage optimal good et une tolérance absolue good ou excessive. Well_drained est préférée et excessively_drained reste marginale. Poorly_drained n'est pas classée : l'indication générale de croissance défavorable sur sol mal drainé ne suffit pas à établir une classe N. Les autres classes restent inconnues. Observation de terrain nécessaire. À valider localement."
+              "evidence_notes": "EcoCrop : drainage optimal 'bon' ; absolu 'bon' ou 'excessif'. FAO : le manioc pousse mal sur sols mal drainés. Correspondance retenue : well_drained = préféré ; excessively_drained = marginal ; poorly_drained = inapte (absence dans EcoCrop, convergente avec la FAO). Classes intermédiaires non classées. iSDAsoil ne fournit pas cette classe : observation de terrain nécessaire. À valider localement."
             }
           ]
         },
@@ -525,7 +527,7 @@
               "source_ids": [
                 "ECOCROP_CASSAVA_1420"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (2000 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 2000 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. La FAO cite des cultures jusqu'à environ 1800 m près de l'équateur (cas observés, non un seuil) et du manioc dans les hautes terres subtropicales de Madagascar. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

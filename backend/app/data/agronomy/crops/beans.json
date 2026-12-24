@@ -103,7 +103,7 @@
               "source_ids": [
                 "ECOCROP_COMMON_BEAN_1668"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm (EcoCrop : profondeur optimale 'moyenne', 50-150 cm) ; marginal 20 à < 50 cm (EcoCrop : profondeur absolue 'faible', 20-50 cm) ; inapte < 20 cm (non listé par EcoCrop). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. FAO : sols friables et profonds préférés. La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -288,7 +288,10 @@
               ],
               "acceptable_values": [],
               "marginal_values": [],
-              "unsuitable_values": [],
+              "unsuitable_values": [
+                "poorly_drained",
+                "excessively_drained"
+              ],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -296,7 +299,7 @@
                 "ECOCROP_COMMON_BEAN_1668"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type good. La classe well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : leur absence des catégories EcoCrop ne démontre pas une inaptitude. Les autres classes restent inconnues. Observation de terrain nécessaire. À valider localement."
+              "evidence_notes": "EcoCrop : drainage optimal 'bon' ; absolu 'bon' uniquement. Correspondance retenue : well_drained = préféré ; poorly_drained et excessively_drained = inaptes, déduits de leur absence dans les deux colonnes EcoCrop (interprétation). Classes intermédiaires non classées. iSDAsoil ne fournit pas cette classe : observation de terrain nécessaire. À valider localement."
             }
           ]
         },
@@ -408,7 +411,7 @@
                 "ECOCROP_COMMON_BEAN_1668",
                 "FAO_CROP_BEAN_001"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "Deux sources. EcoCrop : optimal 16-25 °C ; limites absolues 7-32 °C. FAO : optimum de température moyenne journalière 15-20 °C ; minimum de croissance 10 °C ; maximum 27 °C. Règle R2 (prudente) : préféré = intersection des optima (16-20) ; acceptable = 15 à < 16 et > 20 à 25 ; marginal = 10 à < 15 et > 25 à 27 (limites les plus restrictives) ; inapte < 10 et > 27. Construction de l'auteur : la limite FAO (27 °C) est plus restrictive que EcoCrop (32 °C). Le gel détruit la plante et les fleurs sont endommagées à 5 °C ou moins (EcoCrop). À valider localement.",
               "temporal_basis": "campaign"
             },
@@ -456,7 +459,7 @@
               "source_ids": [
                 "ECOCROP_COMMON_BEAN_1668"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : optimal 500-2000 mm ; limites absolues 300-4300 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. La limite absolue haute de 4300 mm est très permissive et contredit l'indication FAO d'une inadaptation aux tropiques humides (excès de pluie, chute des fleurs et gousses) : classe marginale haute à interpréter avec prudence. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
               "temporal_basis": "annual_climatology"
             },
@@ -498,7 +501,7 @@
               "source_ids": [
                 "ECOCROP_COMMON_BEAN_1668"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (3000 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 3000 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite supérieure sans effet pratique à Madagascar. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

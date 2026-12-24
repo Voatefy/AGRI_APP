@@ -93,7 +93,7 @@
               "source_ids": [
                 "ECOCROP_GROUNDNUT_2199"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm ; inapte < 50 cm (EcoCrop : profondeurs optimale et absolue toutes deux 'moyenne', 50-150 cm, donc les sols plus minces sont hors plage). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. FAO : le système racinaire se concentre dans les 50-60 premiers cm. La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -299,7 +299,10 @@
               ],
               "acceptable_values": [],
               "marginal_values": [],
-              "unsuitable_values": [],
+              "unsuitable_values": [
+                "poorly_drained",
+                "excessively_drained"
+              ],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
@@ -307,7 +310,7 @@
                 "ECOCROP_GROUNDNUT_2199"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop indique un drainage optimal et absolu de type good. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained ne sont pas classées : les données consultées ne permettent pas de leur attribuer une classe N. La sensibilité à l'excès d'eau ne suffit pas à établir une inaptitude pour la classe de drainage excessive. Les autres classes restent inconnues. À valider localement."
+              "evidence_notes": "EcoCrop : drainage optimal 'bon' ; absolu 'bon' uniquement. La FAO signale que l'excès d'eau du sol est nuisible. Correspondance retenue : well_drained = préféré ; poorly_drained et excessively_drained = inaptes, déduits de leur absence dans EcoCrop (interprétation ; le classement de l'excessively_drained est discutable pour des sols sableux couramment cultivés en arachide). Classes intermédiaires non classées. À valider localement."
             }
           ]
         },
@@ -407,7 +410,7 @@
               "source_ids": [
                 "ECOCROP_GROUNDNUT_2199"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : optimal 22-32 °C ; limites absolues 10-45 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les limites absolues (jusqu'à 45 °C) sont très permissives. Aucune donnée de température de la fiche FAO n'a été lue : pas de croisement possible. À valider localement.",
               "temporal_basis": "campaign"
             },
@@ -498,7 +501,7 @@
               "source_ids": [
                 "ECOCROP_GROUNDNUT_2199"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (1650 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 1650 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite pertinente pour certaines Hautes Terres cultivées au-dessus de 1650 m. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {

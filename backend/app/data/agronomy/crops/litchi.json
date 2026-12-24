@@ -97,7 +97,7 @@
               "source_ids": [
                 "ECOCROP_LITCHI_1357"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop : profondeur optimale 'grande' (> 150 cm) ; absolue 'faible' (20-50 cm). Classes : préféré > 150 cm ; marginal 20 à 150 cm (tolérance d'une classe faible interprétée comme valable jusqu'à la classe moyenne) ; inapte < 20 cm.  bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
             },
             {
@@ -268,7 +268,7 @@
                 "ECOCROP_LITCHI_1357"
               ],
               "evidence_status": "documented",
-              "evidence_notes": "EcoCrop indique un drainage optimal well et une tolérance absolue well, poorly et excessive. Well_drained est retenue comme préférée. Poorly_drained et excessively_drained sont retenues comme marginales, car elles figurent dans la plage de tolérance absolue sans appartenir à la plage optimale. Les classes intermédiaires restent inconnues. iSDAsoil ne fournit pas directement cette classe de drainage. Cette interprétation internationale reste à valider localement."
+              "evidence_notes": "EcoCrop : drainage optimal well ; absolu well, poorly, excessive (well = bon, poorly = saturé plus de la moitié de l'année, excessive = excessif). Correspondance : optimal = préféré ; toléré seulement en absolu = marginal ; classe non listée (poorly_drained / excessively_drained) = inapte, par déduction de son absence (interprétation). Classes intermédiaires non classées.  iSDAsoil ne fournit pas cette classe. À valider localement."
             }
           ]
         },
@@ -452,7 +452,7 @@
               "source_ids": [
                 "ECOCROP_LITCHI_1357"
               ],
-              "evidence_status": "to_validate",
+              "evidence_status": "documented",
               "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (2000 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 2000 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. EcoCrop : altitude maximale absolue de 2000 m ; aucune donnée malgache. L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
             },
             {
