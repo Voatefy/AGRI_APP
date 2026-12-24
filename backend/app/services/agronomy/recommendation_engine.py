@@ -9,6 +9,7 @@ from app.services.agronomy.soil_observation_mapper import (
 )
 from app.services.agronomy.suitability_engine import (
     evaluate_all_crops,
+    evaluate_crop,
     rank_production_systems,
 )
 
@@ -265,6 +266,7 @@ def generate_crop_recommendations(
     farmer_observations: dict[str, Any] | None = None,
     soil_service: Any | None = None,
     climate_service: Any | None = None,
+    crop_id: str | None = None,
 ) -> dict[str, Any]:
     """
     Réalise une analyse générale de la parcelle et classe les cultures.
@@ -289,6 +291,12 @@ def generate_crop_recommendations(
 
     if not -180 <= longitude <= 180:
         raise ValueError("Longitude invalide.")
+
+    if crop_id is not None:
+        from app.services.agronomy.crop_catalog import list_crop_profiles
+
+        if not any(crop.id == crop_id for crop in list_crop_profiles()):
+            raise ValueError(f"Culture inconnue : {crop_id}.")
 
     additional_observations = _validate_farmer_observations(
         farmer_observations
@@ -362,7 +370,10 @@ def generate_crop_recommendations(
                 "L'analyse continue sans ses données climatiques."
             )
 
-    crop_evaluations = evaluate_all_crops(observations)
+    if crop_id is None:
+        crop_evaluations = evaluate_all_crops(observations)
+    else:
+        crop_evaluations = [evaluate_crop(crop_id, observations)]
 
     recommendations = _build_ranked_recommendations(
         crop_evaluations

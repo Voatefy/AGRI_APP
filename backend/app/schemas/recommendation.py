@@ -60,6 +60,12 @@ class CropRecommendationRequest(BaseModel):
         examples=[47.085149],
     )
 
+    crop_id: str | None = Field(
+        default=None,
+        min_length=1,
+        description="Identifiant de la culture à analyser, ou null pour toutes.",
+    )
+
     farmer_observations: dict[str, dict[str, Any]] | None = Field(
         default=None,
         description=(

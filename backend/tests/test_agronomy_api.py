@@ -117,6 +117,7 @@ def test_recommendations_endpoint_returns_typed_response(monkeypatch):
         longitude,
         farmer_observations=None,
         climate_service=None,
+        crop_id=None,
     ):
         captured["latitude"] = latitude
         captured["longitude"] = longitude
@@ -175,6 +176,7 @@ def test_recommendations_endpoint_passes_farmer_observations(monkeypatch):
         longitude,
         farmer_observations=None,
         climate_service=None,
+        crop_id=None,
     ):
         captured["farmer_observations"] = farmer_observations
         captured["climate_service"] = climate_service

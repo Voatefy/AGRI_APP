@@ -52,6 +52,7 @@ def get_crop_recommendations(
                 latitude=request.latitude,
                 longitude=request.longitude,
                 farmer_observations=request.farmer_observations,
+                crop_id=request.crop_id,
                 climate_service=climate_service,
             )
 
