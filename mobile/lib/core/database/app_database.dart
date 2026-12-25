@@ -1,4 +1,3 @@
-
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -26,7 +25,7 @@ class AppDatabase {
 
     return openDatabase(
       path,
-      version: 3,
+      version: 4,
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE parcelles (
@@ -43,6 +42,7 @@ class AppDatabase {
             updated_at TEXT NOT NULL
           )
         ''');
+        await _createAgronomicAnalysesTable(db);
       },
 
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -52,15 +52,36 @@ class AppDatabase {
             ADD COLUMN source_localisation TEXT NOT NULL DEFAULT 'GPS'
           ''');
         }
-        
+
         if (oldVersion < 3) {
           await db.execute('''
             ALTER TABLE parcelles
             ADD COLUMN polygon_geojson TEXT
           ''');
         }
+        if (oldVersion < 4) {
+          await _createAgronomicAnalysesTable(db);
+        }
       },
     );
+  }
+
+  static Future<void> _createAgronomicAnalysesTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE agronomic_analyses (
+        id TEXT PRIMARY KEY,
+        parcelle_id TEXT NOT NULL,
+        analysis_type TEXT NOT NULL,
+        crop_id TEXT,
+        request_json TEXT NOT NULL,
+        response_json TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      )
+    ''');
+    await db.execute('''
+      CREATE INDEX idx_agronomic_analyses_parcelle
+      ON agronomic_analyses(parcelle_id, created_at)
+    ''');
   }
 
   // Enregistrer une parcelle
@@ -126,10 +147,7 @@ class AppDatabase {
 
     return db.update(
       'parcelles',
-      {
-        'is_archived': 1,
-        'updated_at': DateTime.now().toIso8601String(),
-      },
+      {'is_archived': 1, 'updated_at': DateTime.now().toIso8601String()},
       where: 'id = ? AND is_archived = ?',
       whereArgs: [id, 0],
     );

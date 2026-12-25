@@ -48,6 +48,15 @@ def _normalize_unit(unit: str | None) -> str | None:
         "°": "degrees",
         "degree": "degrees",
         "degrees": "degrees",
+
+        # Alias équivalents pour les températures Celsius.
+        "c": "celsius",
+        "°c": "celsius",
+        "degc": "celsius",
+        "deg c": "celsius",
+        "celsius": "celsius",
+        "degree celsius": "celsius",
+        "degrees celsius": "celsius",
     }
 
     return aliases.get(normalized, normalized)
@@ -592,6 +601,7 @@ def _evaluate_requirement_category(
             observation,
         )
 
+        result["elimination_validated"] = requirement.elimination_validated
         result["requirement_type"] = "numeric"
         result["category"] = category_name
         factors.append(result)
@@ -608,6 +618,7 @@ def _evaluate_requirement_category(
             observation,
         )
 
+        result["elimination_validated"] = requirement.elimination_validated
         result["requirement_type"] = "categorical"
         result["category"] = category_name
         factors.append(result)
@@ -637,7 +648,16 @@ def _evaluate_requirement_category(
         for factor in classified
     ]
 
-    has_unsuitable_factor = "N" in classes
+    has_unsuitable_factor = any(
+        factor["class"] == "N"
+        and factor.get("elimination_validated") is True
+        for factor in classified
+    )
+    has_unvalidated_n = any(
+        factor["class"] == "N"
+        and factor.get("elimination_validated") is not True
+        for factor in classified
+    )
 
     if not factors:
         category_class = "UNKNOWN"
@@ -655,6 +675,11 @@ def _evaluate_requirement_category(
             "partial" if unknown else "complete"
         )
         classification_basis = "known_unsuitable_factor"
+
+    elif has_unvalidated_n:
+        category_class = "UNKNOWN"
+        evaluation_status = "partial"
+        classification_basis = "unvalidated_unsuitable_factor"
 
     elif unknown:
         category_class = "UNKNOWN"
@@ -745,12 +770,23 @@ def _aggregate_system_result(
 
     has_unsuitable_factor = any(
         factor["class"] == "N"
+        and factor.get("elimination_validated") is True
         for factor in classified
     )
+
+    unvalidated_n_factors = [
+        factor for factor in classified
+        if factor["class"] == "N"
+        and factor.get("elimination_validated") is not True
+    ]
 
     if has_unsuitable_factor:
         global_class = "N"
         classification_basis = "known_unsuitable_factor"
+
+    elif unvalidated_n_factors:
+        global_class = "UNKNOWN"
+        classification_basis = "unvalidated_unsuitable_factor"
 
     elif not classified:
         global_class = "UNKNOWN"
@@ -766,7 +802,7 @@ def _aggregate_system_result(
 
     if not classified:
         evaluation_status = "not_evaluable"
-    elif unknown:
+    elif unknown or unvalidated_n_factors:
         evaluation_status = "partial"
     else:
         evaluation_status = "complete"
@@ -782,6 +818,7 @@ def _aggregate_system_result(
             factor
             for factor in classified
             if factor["class"] == "N"
+            and factor.get("elimination_validated") is True
         ]
     elif evaluation_status == "complete" and global_class != "S1":
         limiting_factors = [
@@ -798,6 +835,13 @@ def _aggregate_system_result(
         warnings.append(
             "Profil agronomique non encore validé : "
             "résultat provisoire."
+        )
+
+    if unvalidated_n_factors:
+        warnings.append(
+            "Au moins un facteur est défavorable selon les seuils "
+            "documentés, mais son caractère éliminatoire reste "
+            "à valider. Une vérification agronomique est nécessaire."
         )
 
     if classification_basis == "insufficient_data":
@@ -844,6 +888,7 @@ def _aggregate_system_result(
             "coverage_ratio": coverage_ratio,
         },
         "limiting_factors": limiting_factors,
+        "unvalidated_n_factors": unvalidated_n_factors,
         "categories": category_results,
         "warnings": warnings,
     }

@@ -220,6 +220,12 @@ def build_category_explanation(
             f"Les critères de la catégorie « {name} » sont déclarés "
             "non applicables."
         )
+    elif basis == "unvalidated_unsuitable_factor":
+        message = (
+            f"La catégorie « {name} » présente un facteur défavorable "
+            "selon les seuils du profil, mais son caractère éliminatoire "
+            "reste à valider. La classe globale de la catégorie est indéterminée."
+        )
     elif basis == "known_unsuitable_factor":
         message = (
             f"La catégorie « {name} » présente au moins un facteur "
@@ -290,7 +296,13 @@ def build_system_explanation(
         "Système de production",
     )
 
-    if basis == "known_unsuitable_factor":
+    if basis == "unvalidated_unsuitable_factor":
+        message = (
+            f"L'aptitude du système « {system_name} » reste indéterminée : "
+            "au moins un facteur est défavorable selon les seuils du profil, "
+            "mais son caractère éliminatoire doit être validé."
+        )
+    elif basis == "known_unsuitable_factor":
         message = (
             f"Le système « {system_name} » présente au moins un facteur "
             "connu classé N. Cette contrainte suffit à déterminer "

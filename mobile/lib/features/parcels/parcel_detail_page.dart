@@ -6,6 +6,7 @@ import 'package:latlong2/latlong.dart';
 
 import '../../core/theme/app_theme.dart';
 import 'models/parcelle.dart';
+import '../agronomy/pages/agronomy_diagnostic_page.dart';
 
 enum ParcelDetailMapMode { plan, satellite, hybride }
 
@@ -184,11 +185,24 @@ class _ParcelDetailPageState extends State<ParcelDetailPage> {
             _buildSectionTitle('Analyses agricoles'),
             const SizedBox(height: 12),
 
-            _buildComingSoonCard(
-              Icons.layers_rounded,
-              'Analyse du sol',
-              'Les caractéristiques du sol seront affichées ici '
-                  'lorsque l’analyse sera disponible.',
+            Card(
+              child: ListTile(
+                leading: const Icon(
+                  Icons.eco_outlined,
+                  color: AppTheme.primary,
+                ),
+                title: const Text('Diagnostic agronomique'),
+                subtitle: const Text(
+                  'Cultures adaptées et analyses enregistrées',
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        AgronomyDiagnosticPage(parcelle: widget.parcelle),
+                  ),
+                ),
+              ),
             ),
 
             const SizedBox(height: 12),

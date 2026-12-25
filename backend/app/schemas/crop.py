@@ -26,6 +26,9 @@ TemporalBasis = Literal[
 
 
 class NumericRequirement(BaseModel):
+    # Validation explicite du caractère éliminatoire de N.
+    elimination_validated: bool = False
+
     variable: str
     unit: str
 
@@ -76,6 +79,9 @@ class NumericRequirement(BaseModel):
 
 
 class CategoricalRequirement(BaseModel):
+    # Validation explicite du caractère éliminatoire de N.
+    elimination_validated: bool = False
+
     variable: str
 
     preferred_values: List[str] = Field(default_factory=list)

@@ -417,7 +417,11 @@ def generate_crop_recommendations(
         )
 
     return {
-        "analysis_type": "general_crop_recommendation",
+        "analysis_type": (
+            "targeted_crop_recommendation"
+            if crop_id is not None
+            else "general_crop_recommendation"
+        ),
         "location": {
             "latitude": latitude,
             "longitude": longitude,
