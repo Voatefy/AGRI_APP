@@ -325,16 +325,18 @@ class _AgronomyDiagnosticPageState extends State<AgronomyDiagnosticPage> {
   }
 }
 
+
 class _ResultPage extends StatelessWidget {
   final SavedAgronomicAnalysis saved;
+
   const _ResultPage({required this.saved});
 
   String _status(dynamic value) {
-    switch (value) {
+    switch (value?.toString()) {
       case 'recommended':
         return 'Recommandée';
       case 'provisional':
-        return 'Provisoire';
+        return 'Proposition provisoire';
       case 'unsuitable':
         return 'Inadaptée';
       case 'provisional_unsuitable':
@@ -344,121 +346,559 @@ class _ResultPage extends StatelessWidget {
       case 'not_recommendable':
         return 'Non recommandable';
       default:
+        return 'Statut non renseigné';
+    }
+  }
+
+  String _categoryLabel(dynamic value) {
+    switch (value?.toString().toLowerCase()) {
+      case 'soil':
+        return 'Sol';
+      case 'water':
+        return 'Eau';
+      case 'climate':
+        return 'Climat';
+      case 'terrain':
+        return 'Terrain';
+      default:
+        return value?.toString() ?? 'Catégorie non renseignée';
+    }
+  }
+
+  String _classLabel(dynamic value) {
+    switch (value?.toString()) {
+      case 'S1':
+        return 'Très favorable (S1)';
+      case 'S2':
+        return 'Modérément favorable (S2)';
+      case 'S3':
+        return 'Peu favorable (S3)';
+      case 'N':
+        return 'Inadaptée (N)';
+      case 'UNKNOWN':
+        return 'Indéterminée';
+      default:
+        return 'Non renseignée';
+    }
+  }
+
+  String _evaluationLabel(dynamic value) {
+    switch (value?.toString()) {
+      case 'complete':
+        return 'Évaluation complète';
+      case 'partial':
+        return 'Évaluation partielle';
+      case 'not_evaluable':
+        return 'Non évaluable';
+      default:
+        return 'État non renseigné';
+    }
+  }
+
+  String _factorStatus(dynamic value) {
+    switch (value?.toString()) {
+      case 'pending_validation':
+        return 'En attente de validation';
+      case 'missing_observation':
+        return 'Observation manquante';
+      case 'unknown':
+        return 'Résultat inconnu';
+      case 'not_applicable':
+        return 'Non applicable';
+      case 'classified':
+        return 'Évalué';
+      default:
         return value?.toString() ?? 'Non renseigné';
     }
   }
 
-  Widget _summaryRow(String label, int count) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(
-        children: [
-          Expanded(child: Text(label)),
-          Text(
-            count.toString(),
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
-        ],
-      ),
-    );
+  String _roleLabel(dynamic value) {
+    return value == 'informative'
+        ? 'Critère informatif'
+        : 'Critère décisionnel';
   }
 
-  int _summaryCount(Map<String, dynamic> summary, String key) {
-    final value = summary[key];
-    if (value is num) return value.toInt();
-    return int.tryParse(value?.toString() ?? '') ?? 0;
+  Map<String, dynamic> _map(dynamic value) {
+    if (value is Map) {
+      return Map<String, dynamic>.from(value);
+    }
+    return {};
   }
 
   List<Map<String, dynamic>> _maps(dynamic value) {
     if (value is! List) return [];
+
     return value
         .whereType<Map>()
         .map((e) => Map<String, dynamic>.from(e))
         .toList();
   }
 
+  String _value(dynamic value, dynamic unit) {
+    if (value == null) return 'Non renseignée';
+
+    final formatted = value.toString();
+    if (unit == null || unit.toString().isEmpty) {
+      return formatted;
+    }
+    return '$formatted ${unit.toString()}';
+  }
+
+  Widget _sectionTitle(BuildContext context, String title) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 18, bottom: 8),
+      child: Text(
+        title,
+        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+          fontWeight: FontWeight.bold,
+        ),
+      ),
+    );
+  }
+
+  Widget _infoRow(String label, String value) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(child: Text(label)),
+          const SizedBox(width: 12),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _factorCard(
+    BuildContext context,
+    Map<String, dynamic> factor,
+  ) {
+    final theme = Theme.of(context);
+    final informative = factor['role'] == 'informative';
+
+    final classification = factor['classification'] ??
+        factor['class'];
+
+    final evidence = factor['evidence_status'];
+
+    final explanation = _map(factor['explanation']);
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              '${factor['variable'] ?? 'Critère non renseigné'}',
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 6),
+            _infoRow(
+              'Type',
+              _roleLabel(factor['role']),
+            ),
+            _infoRow(
+              'Observation',
+              _value(factor['value'], factor['unit']),
+            ),
+            _infoRow(
+              'État',
+              _factorStatus(factor['status']),
+            ),
+            if (classification != null)
+              _infoRow(
+                'Classification',
+                _classLabel(classification),
+              ),
+            if (evidence != null)
+              _infoRow(
+                'Validation scientifique',
+                evidence == 'to_validate'
+                    ? 'À valider'
+                    : evidence.toString(),
+              ),
+            if (factor['message'] != null &&
+                factor['message'].toString().isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Text(
+                factor['message'].toString(),
+                style: theme.textTheme.bodyMedium,
+              ),
+            ],
+            if (explanation['message'] != null) ...[
+              const SizedBox(height: 6),
+              Text(
+                '${explanation['message']}',
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+            if (informative)
+              const Padding(
+                padding: EdgeInsets.only(top: 8),
+                child: Text(
+                  'Ce critère informe le diagnostic, mais ne détermine '
+                  'pas directement la classification.',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _categoryCard(
+    BuildContext context,
+    Map<String, dynamic> category,
+  ) {
+    final factors = _maps(category['factors']);
+
+    final ratio = category['coverage_ratio'];
+    final percentage = ratio is num
+        ? (ratio * 100).clamp(0, 100).toStringAsFixed(0)
+        : '0';
+
+    return Card(
+      child: ExpansionTile(
+        title: Text(
+          _categoryLabel(category['category']),
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Text(
+          '${_classLabel(category['classification'] ?? category['class'])}'
+          ' · $percentage % de couverture',
+        ),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _infoRow(
+                  'État',
+                  _evaluationLabel(category['evaluation_status']),
+                ),
+                _infoRow(
+                  'Critères décisionnels',
+                  '${category['decision_criteria'] ?? 0}',
+                ),
+                _infoRow(
+                  'Critères informatifs',
+                  '${category['informative_criteria'] ?? 0}',
+                ),
+                _infoRow(
+                  'Critères classés',
+                  '${category['classified_criteria'] ?? 0}',
+                ),
+                _infoRow(
+                  'Critères inconnus',
+                  '${category['unknown_criteria'] ?? 0}',
+                ),
+                _infoRow(
+                  'Non applicables',
+                  '${category['not_applicable_criteria'] ?? 0}',
+                ),
+                if (category['explanation'] is Map) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    '${_map(category['explanation'])['message'] ?? ''}',
+                  ),
+                ],
+                if (factors.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Détail des critères',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  for (final factor in factors)
+                    _factorCard(context, factor),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _systemCard(
+    BuildContext context,
+    Map<String, dynamic> system,
+  ) {
+    final coverage = _map(system['coverage']);
+    final categories = _maps(system['categories']);
+    final limitingFactors = _maps(system['limiting_factors']);
+
+    final explanation = system['recommendation_explanation'] is Map
+        ? _map(system['recommendation_explanation'])
+        : _map(system['explanation']);
+
+    final ratio = coverage['coverage_ratio'];
+    final percentage = ratio is num
+        ? (ratio * 100).clamp(0, 100).toStringAsFixed(0)
+        : '0';
+
+    final status = system['recommendation_status'];
+    final suitability = system['suitability_class'];
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: ExpansionTile(
+        initiallyExpanded: false,
+        title: Text(
+          '${system['production_system_name'] ?? system['production_system_id'] ?? 'Système de production'}',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(
+            '${_status(status)} · ${_classLabel(suitability)}',
+          ),
+        ),
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                _infoRow(
+                  'État de l’évaluation',
+                  _evaluationLabel(system['evaluation_status']),
+                ),
+                _infoRow(
+                  'Classe observée',
+                  _classLabel(system['observed_class']),
+                ),
+                _infoRow(
+                  'Couverture décisionnelle',
+                  '$percentage %',
+                ),
+                _infoRow(
+                  'Critères décisionnels',
+                  '${coverage['total_criteria'] ?? 0}',
+                ),
+                _infoRow(
+                  'Critères classés',
+                  '${coverage['classified_criteria'] ?? 0}',
+                ),
+                _infoRow(
+                  'Critères inconnus',
+                  '${coverage['unknown_criteria'] ?? 0}',
+                ),
+                _infoRow(
+                  'Critères informatifs',
+                  '${coverage['informative_criteria'] ?? 0}',
+                ),
+                if (system['is_provisional'] == true)
+                  const Padding(
+                    padding: EdgeInsets.only(top: 10),
+                    child: Text(
+                      'Cette évaluation est provisoire. '
+                      'Elle ne constitue pas une recommandation définitive.',
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                if (explanation['message'] != null &&
+                    explanation['message'].toString().isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Explication du résultat',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 6),
+                  Text('${explanation['message']}'),
+                ],
+                if (limitingFactors.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  const Text(
+                    'Facteurs limitants ou à examiner',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  for (final factor in limitingFactors)
+                    _factorCard(context, factor),
+                ],
+                if (categories.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Évaluation par catégorie',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  for (final category in categories)
+                    _categoryCard(context, category),
+                ],
+                if (system['warnings'] is List &&
+                    (system['warnings'] as List).isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Avertissements',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  for (final warning in system['warnings'] as List)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 6),
+                      child: Text('• $warning'),
+                    ),
+                ],
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  
+List<Map<String, dynamic>> _allSystems(
+  Map<String, dynamic> response,
+) {
+  // La liste recommendations contient les statuts calculés
+  // et les explications associés à chaque système.
+  final recommendations = _maps(response['recommendations']);
+
+  if (recommendations.isNotEmpty) {
+    return recommendations;
+  }
+
+  // Solution de repli si aucune recommandation n'est disponible.
+  final cropEvaluations = _maps(response['crop_evaluations']);
+  final systems = <Map<String, dynamic>>[];
+
+  for (final crop in cropEvaluations) {
+    for (final system in _maps(crop['systems'])) {
+      systems.add({
+        ...system,
+        'crop_name': system['crop_name'] ?? crop['crop_name'],
+      });
+    }
+  }
+
+  return systems;
+}
+
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final response = saved.response;
-    final rawSummary = response['summary'];
-    final summary = rawSummary is Map
-        ? Map<String, dynamic>.from(rawSummary)
-        : <String, dynamic>{};
-    final systems = _maps(response['recommendations']);
+
+    final summary = _map(response['summary']);
+    final systems = _allSystems(response);
+    final warnings = response['warnings'] is List
+        ? response['warnings'] as List
+        : [];
+
     final grouped = <String, List<Map<String, dynamic>>>{};
-    for (final s in systems) {
-      final name = '${s['crop_name'] ?? s['crop_id'] ?? 'Culture'}';
-      grouped.putIfAbsent(name, () => []).add(s);
+
+    for (final system in systems) {
+      final name = '${system['crop_name'] ?? system['crop_id'] ?? 'Culture'}';
+      grouped.putIfAbsent(name, () => []).add(system);
     }
-    final warnings = response['warnings'];
+
+    final summaryExplanation = _map(summary['explanation']);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Résultats du diagnostic')),
+      appBar: AppBar(
+        title: const Text('Résultats du diagnostic'),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'Cultures évaluées',
-            style: Theme.of(context).textTheme.headlineSmall,
+            saved.analysisType == 'targeted'
+                ? 'Analyse ciblée'
+                : 'Analyse générale',
+            style: theme.textTheme.headlineSmall,
           ),
           const SizedBox(height: 8),
           const Text(
-            'Les résultats dépendent des données disponibles et des profils agronomiques en cours de validation.',
+            'Les résultats sont établis à partir des observations '
+            'disponibles et des profils agronomiques du catalogue. '
+            'Certains critères restent en attente de validation.',
           ),
-          if (summary.isNotEmpty)
+          if (summary.isNotEmpty) ...[
+            _sectionTitle(context, 'Synthèse de l’analyse'),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      'Synthèse de l’analyse',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: 12),
-                    _summaryRow(
+                    _infoRow(
                       'Systèmes évalués',
-                      _summaryCount(summary, 'total_systems_evaluated'),
+                      '${summary['total_systems_evaluated'] ?? 0}',
                     ),
-                    _summaryRow(
+                    _infoRow(
                       'Recommandations classées',
-                      _summaryCount(summary, 'total_ranked_recommendations'),
+                      '${summary['total_ranked_recommendations'] ?? 0}',
                     ),
-                    _summaryRow(
-                      'Propositions positives provisoires',
-                      _summaryCount(summary, 'total_provisional_proposals'),
+                    _infoRow(
+                      'Propositions provisoires',
+                      '${summary['total_provisional_proposals'] ?? 0}',
                     ),
-                    _summaryRow(
-                      'Défavorables définitifs',
-                      _summaryCount(summary, 'unsuitable_systems'),
+                    _infoRow(
+                      'Systèmes défavorables',
+                      '${summary['unsuitable_systems'] ?? 0}',
                     ),
-                    _summaryRow(
+                    _infoRow(
                       'Défavorables provisoires',
-                      _summaryCount(summary, 'provisional_unsuitable_systems'),
+                      '${summary['provisional_unsuitable_systems'] ?? 0}',
                     ),
-                    _summaryRow(
+                    _infoRow(
                       'Données insuffisantes',
-                      _summaryCount(summary, 'insufficient_data_systems'),
+                      '${summary['insufficient_data_systems'] ?? 0}',
                     ),
-                    _summaryRow(
+                    _infoRow(
                       'Systèmes exclus',
-                      _summaryCount(summary, 'excluded_from_recommendations'),
+                      '${summary['excluded_from_recommendations'] ?? 0}',
                     ),
+                    if (summaryExplanation['message'] != null) ...[
+                      const Divider(height: 24),
+                      Text('${summaryExplanation['message']}'),
+                    ],
                   ],
                 ),
               ),
             ),
-          if (warnings is List && warnings.isNotEmpty)
-            ExpansionTile(
-              title: const Text('Avertissements du diagnostic'),
-              children: [
-                for (final w in warnings)
-                  Padding(padding: const EdgeInsets.all(8), child: Text('$w')),
-              ],
+          ],
+          if (warnings.isNotEmpty) ...[
+            _sectionTitle(context, 'Avertissements du diagnostic'),
+            Card(
+              child: ExpansionTile(
+                title: Text('${warnings.length} avertissement(s)'),
+                children: [
+                  for (final warning in warnings)
+                    ListTile(
+                      leading: const Icon(Icons.info_outline),
+                      title: Text('$warning'),
+                    ),
+                ],
+              ),
             ),
-          const SizedBox(height: 12),
+          ],
+          _sectionTitle(context, 'Résultats par culture'),
           if (grouped.isEmpty)
-            const Text('Aucun résultat de culture disponible.'),
+            const Card(
+              child: Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Aucun système de production disponible dans la réponse. '
+                  'Cela ne signifie pas nécessairement que la culture '
+                  'est inadaptée.',
+                ),
+              ),
+            ),
           for (final entry in grouped.entries)
             Card(
               child: ExpansionTile(
@@ -467,42 +907,34 @@ class _ResultPage extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.bold),
                 ),
                 subtitle: Text(
-                  entry.value
-                      .map((s) => _status(s['recommendation_status']))
-                      .toSet()
-                      .join(' · '),
+                  '${entry.value.length} système(s) de production évalué(s)',
                 ),
                 children: [
-                  for (final s in entry.value)
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${s['production_system_name'] ?? s['production_system_id'] ?? ''}',
-                            style: const TextStyle(fontWeight: FontWeight.w600),
-                          ),
-                          Text(
-                            '${_status(s['recommendation_status'])} — Classe : ${s['suitability_class'] ?? 'UNKNOWN'}',
-                          ),
-                          if (s['recommendation_explanation'] is Map)
-                            Text(
-                              '${(s['recommendation_explanation'] as Map)['message'] ?? ''}',
-                            ),
-                          if (s['explanation'] is Map)
-                            Text(
-                              '${(s['explanation'] as Map)['message'] ?? ''}',
-                            ),
-                          if (s['limiting_factors'] is List)
-                            for (final factor in s['limiting_factors'] as List)
-                              Text('• $factor'),
-                        ],
-                      ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+                    child: Column(
+                      children: [
+                        for (final system in entry.value)
+                          _systemCard(context, system),
+                      ],
                     ),
+                  ),
                 ],
               ),
             ),
+          const SizedBox(height: 20),
+          Text(
+            'Informations importantes',
+            style: theme.textTheme.titleMedium,
+          ),
+          const SizedBox(height: 8),
+          const Text(
+            'Une évaluation indéterminée ou provisoire ne signifie pas '
+            'que la culture est inadaptée. Elle indique que les '
+            'informations disponibles ne permettent pas encore '
+            'de conclure de manière suffisamment fiable.',
+          ),
+          const SizedBox(height: 24),
         ],
       ),
     );
