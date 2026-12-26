@@ -325,7 +325,6 @@ class _AgronomyDiagnosticPageState extends State<AgronomyDiagnosticPage> {
   }
 }
 
-
 class _ResultPage extends StatelessWidget {
   final SavedAgronomicAnalysis saved;
 
@@ -365,6 +364,48 @@ class _ResultPage extends StatelessWidget {
     }
   }
 
+  String _variableLabel(dynamic value) {
+    final variable = value?.toString() ?? '';
+
+    const labels = {
+      'soil_ph': 'pH du sol',
+      'effective_soil_depth': 'Profondeur utile du sol',
+      'electrical_conductivity_saturation_extract':
+          'Conductivité électrique du sol',
+      'texture_class': 'Texture du sol',
+      'soil_drainage_class': 'Classe de drainage du sol',
+      'seasonal_water_availability': 'Disponibilité saisonnière en eau',
+      'dry_spell_exposure': 'Exposition aux périodes sèches',
+      'flooding_risk': 'Risque d’inondation',
+      'mean_temperature': 'Température moyenne',
+      'annual_rainfall': 'Précipitations annuelles',
+      'organic_carbon': 'Carbone organique',
+      'total_nitrogen': 'Azote total',
+      'extractable_phosphorus': 'Phosphore assimilable',
+      'extractable_potassium': 'Potassium assimilable',
+      'extractable_aluminium': 'Aluminium extractible',
+      'effective_cation_exchange_capacity':
+          'Capacité d’échange cationique effective',
+      'bulk_density': 'Densité apparente du sol',
+      'stone_content': 'Teneur en éléments grossiers',
+      'growing_season_rainfall': 'Précipitations en période de culture',
+      'altitude': 'Altitude',
+      'slope_angle': 'Pente du terrain',
+      'irrigation_water_availability': 'Disponibilité de l’eau d’irrigation',
+    };
+
+    if (labels.containsKey(variable)) {
+      return labels[variable]!;
+    }
+
+    if (variable.isEmpty) {
+      return 'Critère non renseigné';
+    }
+
+    final formatted = variable.replaceAll('_', ' ');
+    return '${formatted[0].toUpperCase()}${formatted.substring(1)}';
+  }
+
   String _classLabel(dynamic value) {
     switch (value?.toString()) {
       case 'S1':
@@ -398,17 +439,26 @@ class _ResultPage extends StatelessWidget {
   String _factorStatus(dynamic value) {
     switch (value?.toString()) {
       case 'pending_validation':
-        return 'En attente de validation';
+        return 'En attente de validation scientifique';
       case 'missing_observation':
+      case 'missing_data':
         return 'Observation manquante';
       case 'unknown':
-        return 'Résultat inconnu';
+        return 'Résultat indéterminé';
       case 'not_applicable':
         return 'Non applicable';
       case 'classified':
-        return 'Évalué';
+        return 'Critère évalué';
+      case 'insufficient_profile':
+        return 'Profil agronomique incomplet';
+      case 'depth_mismatch':
+        return 'Profondeur de mesure incompatible';
+      case 'unit_mismatch':
+        return 'Unité de mesure incompatible';
+      case 'unrecognized_value':
+        return 'Valeur non reconnue';
       default:
-        return value?.toString() ?? 'Non renseigné';
+        return value?.toString() ?? 'État non renseigné';
     }
   }
 
@@ -449,9 +499,8 @@ class _ResultPage extends StatelessWidget {
       padding: const EdgeInsets.only(top: 18, bottom: 8),
       child: Text(
         title,
-        style: Theme.of(context).textTheme.titleMedium?.copyWith(
-          fontWeight: FontWeight.bold,
-        ),
+        style: Theme.of(context).textTheme.titleMedium
+            ?.copyWith(fontWeight: FontWeight.bold),
       ),
     );
   }
@@ -476,15 +525,11 @@ class _ResultPage extends StatelessWidget {
     );
   }
 
-  Widget _factorCard(
-    BuildContext context,
-    Map<String, dynamic> factor,
-  ) {
+  Widget _factorCard(BuildContext context, Map<String, dynamic> factor) {
     final theme = Theme.of(context);
     final informative = factor['role'] == 'informative';
 
-    final classification = factor['classification'] ??
-        factor['class'];
+    final classification = factor['classification'] ?? factor['class'];
 
     final evidence = factor['evidence_status'];
 
@@ -498,32 +543,24 @@ class _ResultPage extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '${factor['variable'] ?? 'Critère non renseigné'}',
+              _variableLabel(factor['variable']),
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
-            _infoRow(
-              'Type',
-              _roleLabel(factor['role']),
-            ),
-            _infoRow(
-              'Observation',
-              _value(factor['value'], factor['unit']),
-            ),
-            _infoRow(
-              'État',
-              _factorStatus(factor['status']),
-            ),
+            _infoRow('Type', _roleLabel(factor['role'])),
+            _infoRow('Observation', _value(factor['value'], factor['unit'])),
+            _infoRow('État', _factorStatus(factor['status'])),
             if (classification != null)
-              _infoRow(
-                'Classification',
-                _classLabel(classification),
-              ),
+              _infoRow('Classification', _classLabel(classification)),
             if (evidence != null)
               _infoRow(
                 'Validation scientifique',
                 evidence == 'to_validate'
-                    ? 'À valider'
+                    ? 'En attente de validation'
+                    : evidence == 'documented'
+                    ? 'Documenté (source référencée)'
+                    : evidence == 'not_applicable'
+                    ? 'Non applicable'
                     : evidence.toString(),
               ),
             if (factor['message'] != null &&
@@ -556,10 +593,7 @@ class _ResultPage extends StatelessWidget {
     );
   }
 
-  Widget _categoryCard(
-    BuildContext context,
-    Map<String, dynamic> category,
-  ) {
+  Widget _categoryCard(BuildContext context, Map<String, dynamic> category) {
     final factors = _maps(category['factors']);
 
     final ratio = category['coverage_ratio'];
@@ -609,9 +643,7 @@ class _ResultPage extends StatelessWidget {
                 ),
                 if (category['explanation'] is Map) ...[
                   const SizedBox(height: 8),
-                  Text(
-                    '${_map(category['explanation'])['message'] ?? ''}',
-                  ),
+                  Text('${_map(category['explanation'])['message'] ?? ''}'),
                 ],
                 if (factors.isNotEmpty) ...[
                   const SizedBox(height: 12),
@@ -620,8 +652,7 @@ class _ResultPage extends StatelessWidget {
                     style: TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 8),
-                  for (final factor in factors)
-                    _factorCard(context, factor),
+                  for (final factor in factors) _factorCard(context, factor),
                 ],
               ],
             ),
@@ -631,10 +662,7 @@ class _ResultPage extends StatelessWidget {
     );
   }
 
-  Widget _systemCard(
-    BuildContext context,
-    Map<String, dynamic> system,
-  ) {
+  Widget _systemCard(BuildContext context, Map<String, dynamic> system) {
     final coverage = _map(system['coverage']);
     final categories = _maps(system['categories']);
     final limitingFactors = _maps(system['limiting_factors']);
@@ -661,9 +689,7 @@ class _ResultPage extends StatelessWidget {
         ),
         subtitle: Padding(
           padding: const EdgeInsets.only(top: 6),
-          child: Text(
-            '${_status(status)} · ${_classLabel(suitability)}',
-          ),
+          child: Text('${_status(status)} · ${_classLabel(suitability)}'),
         ),
         children: [
           Padding(
@@ -679,10 +705,7 @@ class _ResultPage extends StatelessWidget {
                   'Classe observée',
                   _classLabel(system['observed_class']),
                 ),
-                _infoRow(
-                  'Couverture décisionnelle',
-                  '$percentage %',
-                ),
+                _infoRow('Couverture décisionnelle', '$percentage %'),
                 _infoRow(
                   'Critères décisionnels',
                   '${coverage['total_criteria'] ?? 0}',
@@ -759,34 +782,30 @@ class _ResultPage extends StatelessWidget {
     );
   }
 
-  
-List<Map<String, dynamic>> _allSystems(
-  Map<String, dynamic> response,
-) {
-  // La liste recommendations contient les statuts calculés
-  // et les explications associés à chaque système.
-  final recommendations = _maps(response['recommendations']);
+  List<Map<String, dynamic>> _allSystems(Map<String, dynamic> response) {
+    // La liste recommendations contient les statuts calculés
+    // et les explications associés à chaque système.
+    final recommendations = _maps(response['recommendations']);
 
-  if (recommendations.isNotEmpty) {
-    return recommendations;
-  }
-
-  // Solution de repli si aucune recommandation n'est disponible.
-  final cropEvaluations = _maps(response['crop_evaluations']);
-  final systems = <Map<String, dynamic>>[];
-
-  for (final crop in cropEvaluations) {
-    for (final system in _maps(crop['systems'])) {
-      systems.add({
-        ...system,
-        'crop_name': system['crop_name'] ?? crop['crop_name'],
-      });
+    if (recommendations.isNotEmpty) {
+      return recommendations;
     }
+
+    // Solution de repli si aucune recommandation n'est disponible.
+    final cropEvaluations = _maps(response['crop_evaluations']);
+    final systems = <Map<String, dynamic>>[];
+
+    for (final crop in cropEvaluations) {
+      for (final system in _maps(crop['systems'])) {
+        systems.add({
+          ...system,
+          'crop_name': system['crop_name'] ?? crop['crop_name'],
+        });
+      }
+    }
+
+    return systems;
   }
-
-  return systems;
-}
-
 
   @override
   Widget build(BuildContext context) {
@@ -809,9 +828,7 @@ List<Map<String, dynamic>> _allSystems(
     final summaryExplanation = _map(summary['explanation']);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Résultats du diagnostic'),
-      ),
+      appBar: AppBar(title: const Text('Résultats du diagnostic')),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
@@ -923,10 +940,7 @@ List<Map<String, dynamic>> _allSystems(
               ),
             ),
           const SizedBox(height: 20),
-          Text(
-            'Informations importantes',
-            style: theme.textTheme.titleMedium,
-          ),
+          Text('Informations importantes', style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
           const Text(
             'Une évaluation indéterminée ou provisoire ne signifie pas '
