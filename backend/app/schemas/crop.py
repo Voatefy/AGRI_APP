@@ -26,6 +26,9 @@ TemporalBasis = Literal[
 
 
 class NumericRequirement(BaseModel):
+    # Participation à la décision agronomique.
+    role: Literal["decision", "informative"] = "decision"
+
     # Validation explicite du caractère éliminatoire de N.
     elimination_validated: bool = False
 
@@ -79,6 +82,9 @@ class NumericRequirement(BaseModel):
 
 
 class CategoricalRequirement(BaseModel):
+    # Participation à la décision agronomique.
+    role: Literal["decision", "informative"] = "decision"
+
     # Validation explicite du caractère éliminatoire de N.
     elimination_validated: bool = False
 

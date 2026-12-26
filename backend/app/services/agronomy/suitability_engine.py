@@ -66,6 +66,7 @@ def _get_observation(
     observations: dict[str, Any],
     category: str,
     variable: str,
+    required_basis: str | None = None,
 ) -> Any:
     """
     Récupère une observation dans une structure organisée par catégorie.
@@ -83,7 +84,13 @@ def _get_observation(
     if not isinstance(category_data, dict):
         return None
 
-    return category_data.get(variable)
+    observation = category_data.get(variable)
+    if isinstance(observation, dict) and "observations_by_period" in observation:
+        periods = observation["observations_by_period"]
+        if not isinstance(periods, dict) or required_basis is None:
+            return None
+        return periods.get(required_basis)
+    return observation
 
 
 def _extract_value(observation: Any) -> tuple[Any, dict[str, Any]]:
@@ -594,6 +601,7 @@ def _evaluate_requirement_category(
             observations,
             category_name,
             requirement.variable,
+            getattr(requirement, "temporal_basis", None),
         )
 
         result = _evaluate_numeric_requirement(
@@ -601,6 +609,7 @@ def _evaluate_requirement_category(
             observation,
         )
 
+        result["role"] = getattr(requirement, "role", "decision")
         result["elimination_validated"] = requirement.elimination_validated
         result["requirement_type"] = "numeric"
         result["category"] = category_name
@@ -611,6 +620,7 @@ def _evaluate_requirement_category(
             observations,
             category_name,
             requirement.variable,
+            getattr(requirement, "temporal_basis", None),
         )
 
         result = _evaluate_categorical_requirement(
@@ -618,18 +628,29 @@ def _evaluate_requirement_category(
             observation,
         )
 
+        result["role"] = getattr(requirement, "role", "decision")
         result["elimination_validated"] = requirement.elimination_validated
         result["requirement_type"] = "categorical"
         result["category"] = category_name
         factors.append(result)
 
-    classified = [
+    decision_factors = [
         factor for factor in factors
+        if factor.get("role", "decision") == "decision"
+    ]
+
+    informative_factors = [
+        factor for factor in factors
+        if factor.get("role") == "informative"
+    ]
+
+    classified = [
+        factor for factor in decision_factors
         if factor["status"] == "classified"
     ]
 
     applicable = [
-        factor for factor in factors
+        factor for factor in decision_factors
         if factor["status"] != "not_applicable"
     ]
 
@@ -639,7 +660,7 @@ def _evaluate_requirement_category(
     ]
 
     not_applicable = [
-        factor for factor in factors
+        factor for factor in decision_factors
         if factor["status"] == "not_applicable"
     ]
 
@@ -663,6 +684,11 @@ def _evaluate_requirement_category(
         category_class = "UNKNOWN"
         evaluation_status = "not_configured"
         classification_basis = "no_requirements"
+
+    elif not decision_factors:
+        category_class = "UNKNOWN"
+        evaluation_status = "not_configured"
+        classification_basis = "no_decision_requirements"
 
     elif not applicable:
         category_class = "UNKNOWN"
@@ -706,6 +732,8 @@ def _evaluate_requirement_category(
         "evaluation_status": evaluation_status,
         "classification_basis": classification_basis,
         "total_criteria": len(factors),
+        "decision_criteria": len(decision_factors),
+        "informative_criteria": len(informative_factors),
         "applicable_criteria": len(applicable),
         "classified_criteria": len(classified),
         "unknown_criteria": len(unknown),
@@ -736,22 +764,32 @@ def _aggregate_system_result(
         for factor in category["factors"]
     ]
 
+    decision_factors = [
+        factor for factor in all_factors
+        if factor.get("role", "decision") == "decision"
+    ]
+
+    informative_factors = [
+        factor for factor in all_factors
+        if factor.get("role") == "informative"
+    ]
+
     classified = [
         factor
-        for factor in all_factors
+        for factor in decision_factors
         if factor["status"] == "classified"
     ]
 
     unknown = [
         factor
-        for factor in all_factors
+        for factor in decision_factors
         if factor["class"] == "UNKNOWN"
         and factor["status"] != "not_applicable"
     ]
 
     applicable = [
         factor
-        for factor in all_factors
+        for factor in decision_factors
         if factor["status"] != "not_applicable"
     ]
 
@@ -883,6 +921,7 @@ def _aggregate_system_result(
         ),
         "coverage": {
             "total_criteria": len(applicable),
+            "informative_criteria": len(informative_factors),
             "classified_criteria": len(classified),
             "unknown_criteria": len(unknown),
             "coverage_ratio": coverage_ratio,

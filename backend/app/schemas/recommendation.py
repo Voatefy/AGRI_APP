@@ -33,6 +33,7 @@ RecommendationStatus = Literal[
     "recommended",
     "provisional",
     "unsuitable",
+    "provisional_unsuitable",
     "insufficient_data",
     "not_recommendable",
 ]
@@ -123,6 +124,7 @@ class FactorResult(BaseModel):
     model_config = ConfigDict(extra="allow")
 
     variable: str
+    role: Literal["decision", "informative"] = "decision"
     value: Any = None
     unit: str | None = None
     classification: SuitabilityClass | None = Field(
@@ -148,6 +150,8 @@ class CategoryResult(BaseModel):
     classification_basis: str
 
     total_criteria: int = Field(ge=0)
+    decision_criteria: int = Field(default=0, ge=0)
+    informative_criteria: int = Field(default=0, ge=0)
     applicable_criteria: int = Field(ge=0)
     classified_criteria: int = Field(ge=0)
     unknown_criteria: int = Field(ge=0)
@@ -163,6 +167,7 @@ class EvaluationCoverage(BaseModel):
 
     model_config = ConfigDict(extra="allow")
 
+    informative_criteria: int = Field(default=0, ge=0)
     total_criteria: int = Field(ge=0)
     classified_criteria: int = Field(ge=0)
     unknown_criteria: int = Field(ge=0)
@@ -227,6 +232,7 @@ class RecommendationSummary(BaseModel):
     total_ranked_recommendations: int = Field(ge=0)
     total_provisional_proposals: int = Field(ge=0)
     unsuitable_systems: int = Field(ge=0)
+    provisional_unsuitable_systems: int = Field(default=0, ge=0)
     insufficient_data_systems: int = Field(ge=0)
     excluded_from_recommendations: int = Field(ge=0)
 

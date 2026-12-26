@@ -56,14 +56,7 @@ def _merge_observations(
     soil_observations: dict[str, dict[str, Any]],
     farmer_observations: dict[str, dict[str, Any]],
 ) -> dict[str, dict[str, Any]]:
-    """
-    Fusionne les observations sans écraser silencieusement une donnée.
-
-    Si une variable est présente dans les deux sources, la fusion est
-    refusée pour éviter de confondre une estimation iSDAsoil et une
-    observation complémentaire de provenance différente.
-    """
-
+    """Préserve les observations climatiques de périodes distinctes."""
     merged = {
         category: dict(values)
         for category, values in soil_observations.items()
@@ -71,18 +64,37 @@ def _merge_observations(
 
     for category, values in farmer_observations.items():
         destination = merged.setdefault(category, {})
+        for variable, incoming in values.items():
+            if variable not in destination:
+                destination[variable] = incoming
+                continue
 
-        conflicts = set(destination).intersection(values)
+            existing = destination[variable]
+            if (
+                category == "climate"
+                and variable == "mean_temperature"
+                and isinstance(existing, dict)
+                and isinstance(incoming, dict)
+                and "value" in existing
+                and "value" in incoming
+                and isinstance(existing.get("temporal_basis"), str)
+                and isinstance(incoming.get("temporal_basis"), str)
+                and existing["temporal_basis"]
+                and incoming["temporal_basis"]
+                and existing["temporal_basis"] != incoming["temporal_basis"]
+            ):
+                destination[variable] = {
+                    "observations_by_period": {
+                        existing["temporal_basis"]: existing,
+                        incoming["temporal_basis"]: incoming,
+                    }
+                }
+                continue
 
-        if conflicts:
-            names = ", ".join(sorted(conflicts))
             raise ValueError(
-                f"Conflit d'observations dans '{category}' : {names}. "
-                "Une variable ne peut pas être fusionnée automatiquement "
-                "depuis plusieurs sources."
+                f"Conflit d'observations dans '{category}' : {variable}. "
+                "Aucune fusion automatique pour ces observations."
             )
-
-        destination.update(values)
 
     return merged
 
@@ -97,7 +109,9 @@ def _build_ranked_recommendations(
     - Les systèmes complets issus de profils validés sont recommandés.
     - Les systèmes complets issus de profils provisoires sont présentés
       comme propositions provisoires.
-    - Les systèmes N restent identifiés comme non adaptés.
+    - Les systèmes N issus de profils validés sont identifiés
+      comme définitivement défavorables.
+    - Les systèmes N issus de profils non validés restent provisoires.
     - Les systèmes incomplets restent sans rang.
     """
 
@@ -166,7 +180,10 @@ def _build_ranked_recommendations(
 
     for system in ordered_remaining:
         if system["suitability_class"] == "N":
-            recommendation_status = "unsuitable"
+            if system.get("crop_profile_status") == "validated":
+                recommendation_status = "unsuitable"
+            else:
+                recommendation_status = "provisional_unsuitable"
         else:
             recommendation_status = "insufficient_data"
 
@@ -209,6 +226,7 @@ def _build_summary(
         "recommended": 0,
         "provisional": 0,
         "unsuitable": 0,
+        "provisional_unsuitable": 0,
         "insufficient_data": 0,
         "not_recommendable": 0,
     }
@@ -233,6 +251,9 @@ def _build_summary(
     ranked_count = recommendation_statuses["recommended"]
     provisional_count = recommendation_statuses["provisional"]
     unsuitable_count = recommendation_statuses["unsuitable"]
+    provisional_unsuitable_count = recommendation_statuses[
+        "provisional_unsuitable"
+    ]
     insufficient_count = recommendation_statuses["insufficient_data"]
     excluded_count = recommendation_statuses["not_recommendable"]
 
@@ -244,6 +265,7 @@ def _build_summary(
         "total_ranked_recommendations": ranked_count,
         "total_provisional_proposals": provisional_count,
         "unsuitable_systems": unsuitable_count,
+        "provisional_unsuitable_systems": provisional_unsuitable_count,
         "insufficient_data_systems": insufficient_count,
         "excluded_from_recommendations": excluded_count,
         "has_recommendations": ranked_count > 0,
@@ -252,6 +274,7 @@ def _build_summary(
             ranked_count > 0
             or provisional_count > 0
             or unsuitable_count > 0
+            or provisional_unsuitable_count > 0
         ),
         "has_evaluable_system": (
             statuses["complete"] > 0

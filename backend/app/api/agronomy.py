@@ -1,5 +1,10 @@
 from fastapi import APIRouter, HTTPException, status
 
+from app.services.agronomy.crop_catalog import (
+    CropCatalogError,
+    list_crop_profiles,
+)
+
 from app.schemas.recommendation import (
     CropRecommendationRequest,
     CropRecommendationResponse,
@@ -21,6 +26,32 @@ router = APIRouter(
     prefix="/agronomy",
     tags=["Agronomie"],
 )
+
+
+@router.get(
+    "/crops",
+    summary="Lister les cultures du catalogue",
+)
+def list_catalog_crops() -> dict:
+    """Expose les informations nécessaires au sélecteur Flutter."""
+    try:
+        profiles = list_crop_profiles()
+    except CropCatalogError:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Le catalogue des cultures est indisponible.",
+        ) from None
+
+    return {
+        "crops": [
+            {
+                "id": profile.id,
+                "name": profile.name,
+                "status": profile.status,
+            }
+            for profile in profiles
+        ]
+    }
 
 
 @router.post(

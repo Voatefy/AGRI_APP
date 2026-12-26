@@ -227,6 +227,7 @@ def test_only_complete_s1_s2_s3_systems_receive_ranks():
                 "production_system_id": "system_n",
                 "suitability_class": "N",
                 "evaluation_status": "partial",
+                "crop_profile_status": "validated",
                 "coverage": {"coverage_ratio": 0.5},
             },
             {
@@ -608,3 +609,186 @@ def test_empty_nasa_power_result_is_reported_without_stopping_analysis():
         "aucune donnée climatique exploitable" in warning
         for warning in result["warnings"]
     )
+
+
+def _maize_temperature_factors(result):
+    factors = []
+    for crop in result["crop_evaluations"]:
+        for system in crop["systems"]:
+            if system["production_system_id"] != "maize_rainfed":
+                continue
+            for category in system["categories"]:
+                for factor in category["factors"]:
+                    if factor.get("variable") == "mean_temperature":
+                        factors.append(factor)
+    assert factors, "Critère de température du maïs introuvable"
+    return factors
+
+
+def test_maize_uses_campaign_temperature_with_nasa_present():
+    result = generate_crop_recommendations(
+        latitude=-21.456444,
+        longitude=47.085149,
+        crop_id="maize",
+        soil_service=FakeSoilService(),
+        climate_service=FakeClimateService(),
+        farmer_observations={
+            "climate": {
+                "mean_temperature": {
+                    "value": 24,
+                    "unit": "celsius",
+                    "temporal_basis": "campaign",
+                    "source": "farmer",
+                }
+            }
+        },
+    )
+
+    periods = result["observations"]["climate"][
+        "mean_temperature"
+    ]["observations_by_period"]
+    assert periods["campaign"]["value"] == 24
+    assert periods["annual_climatology"]["value"] == 18.13
+
+    for factor in _maize_temperature_factors(result):
+        assert factor["value"] == 24
+
+
+def test_maize_annual_temperature_cannot_replace_campaign():
+    result = generate_crop_recommendations(
+        latitude=-21.456444,
+        longitude=47.085149,
+        crop_id="maize",
+        soil_service=FakeSoilService(),
+        climate_service=FakeClimateService(),
+    )
+
+    assert (
+        result["observations"]["climate"]["mean_temperature"]["value"]
+        == 18.13
+    )
+    for factor in _maize_temperature_factors(result):
+        assert factor["class"] == "UNKNOWN"
+
+
+def _maize_season_rainfall_factors(result):
+    factors = [
+        factor
+        for crop in result["crop_evaluations"]
+        for system in crop["systems"]
+        if system["production_system_id"] == "maize_rainfed"
+        for category in system["categories"]
+        for factor in category["factors"]
+        if factor.get("variable") == "growing_season_rainfall"
+    ]
+    assert factors, "Critère de pluie de saison du maïs introuvable"
+    return factors
+
+
+def test_maize_annual_rainfall_cannot_replace_season():
+    result = generate_crop_recommendations(
+        latitude=-21.456444,
+        longitude=47.085149,
+        crop_id="maize",
+        soil_service=FakeSoilService(),
+        climate_service=FakeClimateService(),
+    )
+
+    climate = result["observations"]["climate"]
+    assert climate["annual_rainfall"]["value"] == 1771.92
+    assert "growing_season_rainfall" not in climate
+
+    for factor in _maize_season_rainfall_factors(result):
+        assert factor["class"] == "UNKNOWN"
+        assert factor["status"] != "classified"
+
+
+def test_maize_season_rainfall_coexists_without_validated_thresholds():
+    result = generate_crop_recommendations(
+        latitude=-21.456444,
+        longitude=47.085149,
+        crop_id="maize",
+        soil_service=FakeSoilService(),
+        climate_service=FakeClimateService(),
+        farmer_observations={
+            "climate": {
+                "growing_season_rainfall": {
+                    "value": 650,
+                    "unit": "mm",
+                    "temporal_basis": "growing_season",
+                    "source": "farmer",
+                }
+            }
+        },
+    )
+
+    climate = result["observations"]["climate"]
+    assert climate["annual_rainfall"]["value"] == 1771.92
+    assert climate["growing_season_rainfall"]["value"] == 650
+    assert (
+        climate["growing_season_rainfall"]["temporal_basis"]
+        == "growing_season"
+    )
+
+    for factor in _maize_season_rainfall_factors(result):
+        assert factor["evidence_status"] == "to_validate"
+        assert factor["status"] != "classified"
+        assert factor["class"] == "UNKNOWN"
+
+
+def test_temporal_compatibility_rejects_missing_period():
+    from types import SimpleNamespace
+    from app.services.agronomy.suitability_engine import (
+        _check_temporal_compatibility,
+    )
+
+    requirement = SimpleNamespace(temporal_basis="campaign")
+
+    result = _check_temporal_compatibility(
+        requirement,
+        {"value": 24, "unit": "celsius"},
+    )
+
+    assert result is not None
+    assert result[0] == "temporal_basis_missing"
+
+
+def test_temporal_compatibility_rejects_mismatched_period():
+    from types import SimpleNamespace
+    from app.services.agronomy.suitability_engine import (
+        _check_temporal_compatibility,
+    )
+
+    requirement = SimpleNamespace(temporal_basis="growing_season")
+
+    result = _check_temporal_compatibility(
+        requirement,
+        {
+            "value": 1771.92,
+            "unit": "mm/year",
+            "temporal_basis": "annual_climatology",
+        },
+    )
+
+    assert result is not None
+    assert result[0] == "temporal_mismatch"
+
+
+def test_temporal_compatibility_accepts_matching_period():
+    from types import SimpleNamespace
+    from app.services.agronomy.suitability_engine import (
+        _check_temporal_compatibility,
+    )
+
+    requirement = SimpleNamespace(temporal_basis="campaign")
+
+    result = _check_temporal_compatibility(
+        requirement,
+        {
+            "value": 24,
+            "unit": "celsius",
+            "temporal_basis": "campaign",
+        },
+    )
+
+    assert result is None

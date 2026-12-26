@@ -162,6 +162,7 @@ def test_system_known_unsuitable_factor_is_explained():
         ("recommended", "figure parmi les systèmes recommandés"),
         ("provisional", "proposition provisoire"),
         ("unsuitable", "défavorable"),
+        ("provisional_unsuitable", "reste donc provisoire"),
         ("insufficient_data", "données actuellement disponibles"),
         ("not_recommendable", "exclu des recommandations"),
     ],
@@ -190,6 +191,7 @@ def test_summary_explanation_reports_all_status_counts():
         "total_ranked_recommendations": 3,
         "total_provisional_proposals": 4,
         "unsuitable_systems": 5,
+        "provisional_unsuitable_systems": 2,
         "insufficient_data_systems": 6,
         "excluded_from_recommendations": 2,
     }
@@ -199,6 +201,8 @@ def test_summary_explanation_reports_all_status_counts():
     assert "20 système(s)" in result["message"]
     assert "3 recommandation(s)" in result["message"]
     assert "4 proposition(s) provisoire(s)" in result["message"]
+    assert "5 système(s) définitivement défavorable(s)" in result["message"]
+    assert "2 résultat(s) défavorable(s) provisoire(s)" in result["message"]
 
 
 def test_validator_rejects_changed_classification():

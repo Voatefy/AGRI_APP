@@ -136,7 +136,7 @@ def test_categorical_requirement_unknown_value_is_not_automatically_N():
     assert result["status"] == "unrecognized_value"
 
 
-def test_maize_system_uses_limiting_factor():
+def test_maize_unvalidated_ph_is_not_classified():
     result = evaluate_production_system(
         crop_id="maize",
         system_id="maize_rainfed",
@@ -158,16 +158,14 @@ def test_maize_system_uses_limiting_factor():
     )
 
     assert result["suitability_class"] == "UNKNOWN"
-    assert result["observed_class"] == "N"
-    assert result["classification_basis"] == "unvalidated_unsuitable_factor"
-    assert result["evaluation_status"] == "partial"
+    assert result["observed_class"] == "UNKNOWN"
+    assert result["classification_basis"] == "no_classified_criteria"
+    assert result["evaluation_status"] == "not_evaluable"
     assert result["is_provisional"] is True
 
+    assert result["coverage"]["classified_criteria"] == 0
     assert result["limiting_factors"] == []
-    assert any(
-        factor["variable"] == "soil_ph" and factor["class"] == "N"
-        for factor in result["unvalidated_n_factors"]
-    )
+    assert result["unvalidated_n_factors"] == []
 
 
 def test_rice_systems_are_evaluated_separately():
@@ -218,7 +216,34 @@ def test_partial_favorable_observation_does_not_produce_global_s1():
     assert result["limiting_factors"] == []
 
 
-def test_unvalidated_unsuitable_factor_does_not_exclude():
+def test_unvalidated_unsuitable_factor_does_not_exclude(monkeypatch):
+    from app.services.agronomy import suitability_engine
+    from app.services.agronomy.crop_catalog import get_crop_profile
+
+    # Copie isolée du profil : aucun fichier agronomique n'est modifié.
+    test_crop = get_crop_profile("maize").model_copy(deep=True)
+    system = next(
+        item for item in test_crop.production_systems
+        if item.id == "maize_rainfed"
+    )
+
+    soil_ph = next(
+        requirement
+        for requirement in system.requirements.soil.numeric
+        if requirement.variable == "soil_ph"
+    )
+
+    # Le seuil est documenté, mais son caractère éliminatoire
+    # n'a pas été validé.
+    soil_ph.evidence_status = "documented"
+    soil_ph.elimination_validated = False
+
+    monkeypatch.setattr(
+        suitability_engine,
+        "get_crop_profile",
+        lambda crop_id: test_crop,
+    )
+
     result = evaluate_production_system(
         crop_id="maize",
         system_id="maize_rainfed",
@@ -238,9 +263,11 @@ def test_unvalidated_unsuitable_factor_does_not_exclude():
     assert result["classification_basis"] == "unvalidated_unsuitable_factor"
     assert result["evaluation_status"] == "partial"
     assert result["is_provisional"] is True
+
     assert result["limiting_factors"] == []
     assert any(
-        factor["class"] == "N"
+        factor["variable"] == "soil_ph"
+        and factor["class"] == "N"
         for factor in result["unvalidated_n_factors"]
     )
 

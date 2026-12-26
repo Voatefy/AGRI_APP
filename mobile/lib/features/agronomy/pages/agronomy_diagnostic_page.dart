@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../core/theme/app_theme.dart';
 import '../../parcels/models/parcelle.dart';
 import '../services/agronomy_api_service.dart';
 import '../services/agronomy_analysis_store.dart';
@@ -338,6 +337,8 @@ class _ResultPage extends StatelessWidget {
         return 'Provisoire';
       case 'unsuitable':
         return 'Inadaptée';
+      case 'provisional_unsuitable':
+        return 'Défavorable (provisoire)';
       case 'insufficient_data':
         return 'Données insuffisantes';
       case 'not_recommendable':
@@ -345,6 +346,27 @@ class _ResultPage extends StatelessWidget {
       default:
         return value?.toString() ?? 'Non renseigné';
     }
+  }
+
+  Widget _summaryRow(String label, int count) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(label)),
+          Text(
+            count.toString(),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ],
+      ),
+    );
+  }
+
+  int _summaryCount(Map<String, dynamic> summary, String key) {
+    final value = summary[key];
+    if (value is num) return value.toInt();
+    return int.tryParse(value?.toString() ?? '') ?? 0;
   }
 
   List<Map<String, dynamic>> _maps(dynamic value) {
@@ -358,6 +380,10 @@ class _ResultPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final response = saved.response;
+    final rawSummary = response['summary'];
+    final summary = rawSummary is Map
+        ? Map<String, dynamic>.from(rawSummary)
+        : <String, dynamic>{};
     final systems = _maps(response['recommendations']);
     final grouped = <String, List<Map<String, dynamic>>>{};
     for (final s in systems) {
@@ -378,6 +404,50 @@ class _ResultPage extends StatelessWidget {
           const Text(
             'Les résultats dépendent des données disponibles et des profils agronomiques en cours de validation.',
           ),
+          if (summary.isNotEmpty)
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Synthèse de l’analyse',
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
+                    const SizedBox(height: 12),
+                    _summaryRow(
+                      'Systèmes évalués',
+                      _summaryCount(summary, 'total_systems_evaluated'),
+                    ),
+                    _summaryRow(
+                      'Recommandations classées',
+                      _summaryCount(summary, 'total_ranked_recommendations'),
+                    ),
+                    _summaryRow(
+                      'Propositions positives provisoires',
+                      _summaryCount(summary, 'total_provisional_proposals'),
+                    ),
+                    _summaryRow(
+                      'Défavorables définitifs',
+                      _summaryCount(summary, 'unsuitable_systems'),
+                    ),
+                    _summaryRow(
+                      'Défavorables provisoires',
+                      _summaryCount(summary, 'provisional_unsuitable_systems'),
+                    ),
+                    _summaryRow(
+                      'Données insuffisantes',
+                      _summaryCount(summary, 'insufficient_data_systems'),
+                    ),
+                    _summaryRow(
+                      'Systèmes exclus',
+                      _summaryCount(summary, 'excluded_from_recommendations'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           if (warnings is List && warnings.isNotEmpty)
             ExpansionTile(
               title: const Text('Avertissements du diagnostic'),

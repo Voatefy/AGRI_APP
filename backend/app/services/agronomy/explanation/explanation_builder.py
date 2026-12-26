@@ -206,11 +206,20 @@ def build_category_explanation(
     status = category.get("evaluation_status")
     basis = category.get("classification_basis")
 
-    total = category.get("total_criteria", 0)
+    total = category.get(
+        "applicable_criteria",
+        category.get("total_criteria", 0),
+    )
     classified = category.get("classified_criteria", 0)
     unknown = category.get("unknown_criteria", 0)
 
-    if basis == "no_requirements":
+    if basis == "no_decision_requirements":
+        message = (
+            f"La catégorie « {name} » contient uniquement des critères "
+            "informatifs. Ils sont présentés à titre indicatif et "
+            "ne participent pas à la classification de l'aptitude."
+        )
+    elif basis == "no_requirements":
         message = (
             f"Aucun critère n'est actuellement configuré pour "
             f"la catégorie « {name} ». Elle ne peut pas être évaluée."
@@ -395,7 +404,14 @@ def build_recommendation_explanation(
     elif recommendation_status == "unsuitable":
         message = (
             f"« {name} » est identifié comme défavorable "
-            "en raison d'au moins un facteur classé N."
+            "en raison d'au moins un facteur classé N dans un profil "
+            "agronomique validé."
+        )
+    elif recommendation_status == "provisional_unsuitable":
+        message = (
+            f"« {name} » présente un facteur classé N, mais son profil "
+            "agronomique n'est pas encore validé. Ce résultat défavorable "
+            "reste donc provisoire et ne constitue pas une exclusion définitive."
         )
     elif recommendation_status == "insufficient_data":
         message = (
@@ -444,6 +460,9 @@ def build_summary_explanation(
     recommended = summary.get("total_ranked_recommendations", 0)
     provisional = summary.get("total_provisional_proposals", 0)
     unsuitable = summary.get("unsuitable_systems", 0)
+    provisional_unsuitable = summary.get(
+        "provisional_unsuitable_systems", 0
+    )
     insufficient = summary.get("insufficient_data_systems", 0)
     excluded = summary.get("excluded_from_recommendations", 0)
 
@@ -451,7 +470,8 @@ def build_summary_explanation(
         f"L'analyse a évalué {total} système(s) de production : "
         f"{recommended} recommandation(s), "
         f"{provisional} proposition(s) provisoire(s), "
-        f"{unsuitable} système(s) défavorable(s), "
+        f"{unsuitable} système(s) définitivement défavorable(s), "
+        f"{provisional_unsuitable} résultat(s) défavorable(s) provisoire(s), "
         f"{insufficient} système(s) avec des données insuffisantes "
         f"et {excluded} système(s) exclu(s) des recommandations."
     )

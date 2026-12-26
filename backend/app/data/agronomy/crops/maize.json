@@ -69,8 +69,9 @@
                 "RABOIN_2016_LIMING_BIOCHAR_MG",
                 "PALCHETTI_2019_MAIZE_SOUTH_MG"
               ],
-              "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : pH optimal 5-7 ; limites absolues 4,5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Contexte malgache : Raboin et al. (2016) décrivent l'acidité des sols des Hautes Terres (toxicité aluminique, faible CEC, faible P disponible) comme une contrainte majeure ; l'apport de dolomie a augmenté le pH et amélioré les rendements de maïs. Palchetti et al. (2019) rapportent un rendement moyen de 1,2 t/ha (pH 4,8) contre 3,6 t/ha (pH 5,8) sur deux sites de l'Horombe, sans en tirer de seuil. Ne pas déduire de seuil de ces essais. À valider localement."
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop : pH optimal 5-7 ; limites absolues 4,5-8,5. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Contexte malgache : Raboin et al. (2016) décrivent l'acidité des sols des Hautes Terres (toxicité aluminique, faible CEC, faible P disponible) comme une contrainte majeure ; l'apport de dolomie a augmenté le pH et amélioré les rendements de maïs. Palchetti et al. (2019) rapportent un rendement moyen de 1,2 t/ha (pH 4,8) contre 3,6 t/ha (pH 5,8) sur deux sites de l'Horombe, sans en tirer de seuil. Ne pas déduire de seuil de ces essais. À valider localement. Statut VOLIKO : seuils conservés à titre documentaire, mais non utilisables comme critères décisionnels avant validation agronomique locale à Madagascar.",
+              "role": "decision"
             },
             {
               "variable": "effective_soil_depth",
@@ -101,8 +102,10 @@
                 "ECOCROP_MAIZE_238663",
                 "ECOCROP_MAIZE_2175"
               ],
-              "evidence_status": "documented",
-              "evidence_notes": "Classes EcoCrop de profondeur : préféré >= 50 cm (EcoCrop : profondeur optimale 'moyenne', 50-150 cm) ; marginal 20 à < 50 cm (EcoCrop : profondeur absolue 'faible', 20-50 cm) ; inapte < 20 cm (non listé par EcoCrop). Interprétations de l'auteur du profil : la borne supérieure est laissée ouverte (EcoCrop ne cite pas les sols profonds > 150 cm, jugés non limitants) et le seuil < 20 cm est déduit de l'absence de classe. Source : EcoCrop (deux fiches Zea mays, mêmes valeurs). La profondeur bedrock_depth d'iSDAsoil ne mesure pas directement la profondeur effective. Seuils internationaux à valider pour Madagascar."
+              "evidence_status": "to_validate",
+              "evidence_notes": "Les classes de profondeur EcoCrop sont des indications bibliographiques. L'absence de classe sous 20 cm ne démontre pas une inaptitude du maïs. Les intervalles conservés ici sont des hypothèses de travail, non utilisables pour classer ce critère avant validation. La profondeur effective doit être distinguée de la profondeur jusqu'à la roche mère. Validation locale et justification des seuils nécessaires.",
+              "elimination_validated": false,
+              "role": "decision"
             },
             {
               "variable": "electrical_conductivity_saturation_extract",
@@ -119,7 +122,8 @@
                 "ECOCROP_MAIZE_2175"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "EcoCrop classe la salinité en niveaux qualitatifs (optimal : faible, < 4 dS/m ; absolu : moyen, 4-10 dS/m) sans préciser la méthode de mesure (ECe, extrait 1:5 ou autre). Faute de méthode vérifiable, aucun seuil S1-S2-S3-N n'est retenu. iSDAsoil ne fournit pas cette propriété."
+              "evidence_notes": "EcoCrop classe la salinité en niveaux qualitatifs (optimal : faible, < 4 dS/m ; absolu : moyen, 4-10 dS/m) sans préciser la méthode de mesure (ECe, extrait 1:5 ou autre). Faute de méthode vérifiable, aucun seuil S1-S2-S3-N n'est retenu. iSDAsoil ne fournit pas cette propriété.",
+              "role": "decision"
             },
             {
               "variable": "organic_carbon",
@@ -142,7 +146,8 @@
                 "PALCHETTI_2019_MAIZE_SOUTH_MG"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Palchetti et al. (2019) attribuent en partie le meilleur rendement d'un site à une matière organique plus élevée (1,33 % contre 0,89 %), mais l'essai ne compte que deux sites et n'établit aucun seuil. Aucun seuil S1-S2-S3-N n'est retenu. Le carbone organique n'est pas la matière organique mesurée par Palchetti et al."
+              "evidence_notes": "Palchetti et al. (2019) attribuent en partie le meilleur rendement d'un site à une matière organique plus élevée (1,33 % contre 0,89 %), mais l'essai ne compte que deux sites et n'établit aucun seuil. Aucun seuil S1-S2-S3-N n'est retenu. Le carbone organique n'est pas la matière organique mesurée par Palchetti et al.",
+              "role": "informative"
             },
             {
               "variable": "total_nitrogen",
@@ -164,7 +169,8 @@
                 "ISDA_FAQ_001"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Le maïs répond à l'azote, mais seul l'azote total est fourni par iSDAsoil, qui ne représente pas l'azote assimilable. Aucun seuil documenté dans les sources consultées ; aucun seuil S1-S2-S3-N n'est retenu."
+              "evidence_notes": "Le maïs répond à l'azote, mais seul l'azote total est fourni par iSDAsoil, qui ne représente pas l'azote assimilable. Aucun seuil documenté dans les sources consultées ; aucun seuil S1-S2-S3-N n'est retenu.",
+              "role": "informative"
             },
             {
               "variable": "extractable_phosphorus",
@@ -188,7 +194,8 @@
                 "PALCHETTI_2019_MAIZE_SOUTH_MG"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Raboin et al. (2016) et Palchetti et al. (2019) signalent une faible disponibilité en phosphore dans des sols acides malgaches. Palchetti et al. utilisent la méthode Olsen, non transposable au Mehlich-3 d'iSDAsoil. Aucun seuil S1-S2-S3-N n'est retenu."
+              "evidence_notes": "Raboin et al. (2016) et Palchetti et al. (2019) signalent une faible disponibilité en phosphore dans des sols acides malgaches. Palchetti et al. utilisent la méthode Olsen, non transposable au Mehlich-3 d'iSDAsoil. Aucun seuil S1-S2-S3-N n'est retenu.",
+              "role": "informative"
             },
             {
               "variable": "extractable_potassium",
@@ -210,7 +217,8 @@
                 "ISDA_FAQ_001"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Aucune source consultée ne fournit de seuil de potassium pour le maïs applicable aux valeurs Mehlich-3. Aucun seuil S1-S2-S3-N n'est retenu."
+              "evidence_notes": "Aucune source consultée ne fournit de seuil de potassium pour le maïs applicable aux valeurs Mehlich-3. Aucun seuil S1-S2-S3-N n'est retenu.",
+              "role": "informative"
             },
             {
               "variable": "extractable_aluminium",
@@ -233,7 +241,8 @@
                 "RABOIN_2016_LIMING_BIOCHAR_MG"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Raboin et al. (2016) montrent que la dolomie a réduit l'aluminium échangeable et amélioré les rendements de maïs et de haricot en sol acide des Hautes Terres. L'aluminium échangeable n'est pas l'aluminium Mehlich-3 : aucun seuil n'est transposé."
+              "evidence_notes": "Raboin et al. (2016) montrent que la dolomie a réduit l'aluminium échangeable et amélioré les rendements de maïs et de haricot en sol acide des Hautes Terres. L'aluminium échangeable n'est pas l'aluminium Mehlich-3 : aucun seuil n'est transposé.",
+              "role": "informative"
             },
             {
               "variable": "effective_cation_exchange_capacity",
@@ -256,7 +265,8 @@
                 "PALCHETTI_2019_MAIZE_SOUTH_MG"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Palchetti et al. (2019) mesurent des CEC à pH 7 faibles (environ 3,3-3,4 meq/100 g) sur deux sites de l'Horombe, sans définir de seuil. La CEC effective iSDAsoil n'est pas comparable. Aucun seuil retenu."
+              "evidence_notes": "Palchetti et al. (2019) mesurent des CEC à pH 7 faibles (environ 3,3-3,4 meq/100 g) sur deux sites de l'Horombe, sans définir de seuil. La CEC effective iSDAsoil n'est pas comparable. Aucun seuil retenu.",
+              "role": "informative"
             },
             {
               "variable": "bulk_density",
@@ -278,7 +288,8 @@
                 "ISDA_FAQ_001"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Indicateur descriptif de l'état physique du sol. Aucun seuil de classement n'est appliqué dans le MVP."
+              "evidence_notes": "Indicateur descriptif de l'état physique du sol. Aucun seuil de classement n'est appliqué dans le MVP.",
+              "role": "informative"
             },
             {
               "variable": "stone_content",
@@ -300,7 +311,8 @@
                 "ISDA_FAQ_001"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Indicateur descriptif pouvant influencer le volume de terre fine exploitable. Aucun seuil de classement n'est appliqué dans le MVP."
+              "evidence_notes": "Indicateur descriptif pouvant influencer le volume de terre fine exploitable. Aucun seuil de classement n'est appliqué dans le MVP.",
+              "role": "informative"
             }
           ],
           "categorical": [
@@ -323,7 +335,8 @@
                 "ISDA_TEXTURE_CLASS_001"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "EcoCrop (fiche 238663) : texture optimale 'moyenne' ou organique ; texture absolue lourde, moyenne ou légère. La fiche 2175 ne renseigne pas la texture. Ces classes EcoCrop ne sont pas définies en classes USDA et aucune table de correspondance vérifiée n'est disponible : aucune valeur USDA n'est classée. À valider."
+              "evidence_notes": "EcoCrop (fiche 238663) : texture optimale 'moyenne' ou organique ; texture absolue lourde, moyenne ou légère. La fiche 2175 ne renseigne pas la texture. Ces classes EcoCrop ne sont pas définies en classes USDA et aucune table de correspondance vérifiée n'est disponible : aucune valeur USDA n'est classée. À valider.",
+              "role": "decision"
             },
             {
               "variable": "soil_drainage_class",
@@ -334,17 +347,16 @@
               "marginal_values": [
                 "excessively_drained"
               ],
-              "unsuitable_values": [
-                "poorly_drained"
-              ],
+              "unsuitable_values": [],
               "measurement_method": "Observation du profil pédologique et du comportement de l'eau après une pluie ou une irrigation.",
               "measurement_basis": "Vitesse d'évacuation de l'eau, durée de saturation, présence éventuelle d'une nappe proche de la surface et existence de couches peu perméables.",
               "depth_cm": null,
               "source_ids": [
                 "ECOCROP_MAIZE_238663"
               ],
-              "evidence_status": "documented",
-              "evidence_notes": "EcoCrop (fiche 238663) : drainage optimal 'bon' ; absolu 'bon' ou 'excessif'. Correspondance retenue : well_drained = préféré ; excessively_drained = marginal ; poorly_drained = inapte, déduit de son absence dans les deux colonnes EcoCrop (interprétation). Les classes intermédiaires (imperfectly_drained, moderately_well_drained) ne sont pas classées. Fiche 2175 sans donnée de drainage. iSDAsoil ne fournit pas cette classe : observation de terrain nécessaire. À valider localement."
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop (fiche 238663) : drainage optimal 'bon' ; absolu 'bon' ou 'excessif'. Correspondance retenue : well_drained = préféré ; excessively_drained = marginal ; poorly_drained = inapte, déduit de son absence dans les deux colonnes EcoCrop (interprétation). Les classes intermédiaires (imperfectly_drained, moderately_well_drained) ne sont pas classées. Fiche 2175 sans donnée de drainage. iSDAsoil ne fournit pas cette classe : observation de terrain nécessaire. À valider localement.",
+              "role": "decision"
             }
           ]
         },
@@ -364,7 +376,8 @@
                 "PALCHETTI_2019_MAIZE_SOUTH_MG"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Disponibilité de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue. Palchetti et al. (2019) rapportent, sur le plateau de l'Horombe, une saison des pluies de novembre à mars et un cumul de 798,7 mm sur la campagne 2012-2013 (moyenne 856 mm). Aucun seuil de cumul saisonnier n'est établi."
+              "evidence_notes": "Disponibilité de l'eau issue des précipitations : suffisante, variable, insuffisante ou inconnue. Palchetti et al. (2019) rapportent, sur le plateau de l'Horombe, une saison des pluies de novembre à mars et un cumul de 798,7 mm sur la campagne 2012-2013 (moyenne 856 mm). Aucun seuil de cumul saisonnier n'est établi.",
+              "role": "decision"
             },
             {
               "variable": "dry_spell_exposure",
@@ -379,7 +392,8 @@
                 "FAO_CROP_MAIZE_001"
               ],
               "evidence_status": "to_validate",
-              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue. La fiche FAO indique qu'en cas d'eau limitée, il faut éviter les déficits pendant la floraison puis la phase de formation du rendement."
+              "evidence_notes": "Exposition aux périodes sèches pendant le cycle cultural : faible, modérée, élevée ou inconnue. La fiche FAO indique qu'en cas d'eau limitée, il faut éviter les déficits pendant la floraison puis la phase de formation du rendement.",
+              "role": "decision"
             },
             {
               "variable": "flooding_risk",
@@ -392,7 +406,8 @@
               "depth_cm": null,
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Risque d'engorgement ou d'inondation de la parcelle pendant le cycle : faible, modéré, élevé ou inconnu. Aucun seuil de tolérance à l'engorgement n'a été trouvé ; voir soil_drainage_class."
+              "evidence_notes": "Risque d'engorgement ou d'inondation de la parcelle pendant le cycle : faible, modéré, élevé ou inconnu. Aucun seuil de tolérance à l'engorgement n'a été trouvé ; voir soil_drainage_class.",
+              "role": "decision"
             }
           ]
         },
@@ -443,9 +458,10 @@
                 "ECOCROP_MAIZE_238663",
                 "ECOCROP_MAIZE_2175"
               ],
-              "evidence_status": "documented",
+              "evidence_status": "to_validate",
               "evidence_notes": "EcoCrop : optimal 18-33 °C ; limites absolues 10-47 °C. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Les limites absolues (jusqu'à 47 °C) sont très permissives. La fiche FAO du maïs indique que, vers 10-15 °C de température moyenne, le maïs est surtout cultivé comme fourrage (problèmes de fécondation et de maturité) : la classe marginale basse est donc à interpréter avec prudence. À valider localement.",
-              "temporal_basis": "campaign"
+              "temporal_basis": "campaign",
+              "role": "decision"
             },
             {
               "variable": "annual_rainfall",
@@ -492,9 +508,10 @@
                 "ECOCROP_MAIZE_238663",
                 "ECOCROP_MAIZE_2175"
               ],
-              "evidence_status": "documented",
-              "evidence_notes": "EcoCrop : optimal 600-1200 mm ; limites absolues 400-1800 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Cumul annuel EcoCrop ; la répartition saisonnière n'est pas prise en compte. Palchetti et al. (2019) cultivent du maïs pluvial avec environ 800-860 mm de pluie de saison humide (valeur dans l'intervalle préféré) ; les rendements dépendent fortement du sol. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025.",
-              "temporal_basis": "annual_climatology"
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop : optimal 600-1200 mm ; limites absolues 400-1800 mm. Règle R1 (source unique EcoCrop) : intervalle optimal -> préféré (S1) ; entre l'optimal et la limite absolue -> marginal (S3) ; au-delà de la limite absolue -> inapte (N). Aucune classe S2 n'est définie car EcoCrop ne distingue que deux niveaux. EcoCrop est une base mondiale compilée à partir de sources bibliographiques, non validée pour Madagascar. Cumul annuel EcoCrop ; la répartition saisonnière n'est pas prise en compte. Palchetti et al. (2019) cultivent du maïs pluvial avec environ 800-860 mm de pluie de saison humide (valeur dans l'intervalle préféré) ; les rendements dépendent fortement du sol. À valider localement. Interprétation temporelle VOLIKO : les seuils EcoCrop de précipitation annuelle sont comparés à une normale climatologique annuelle, et non au cumul d'une seule année. La normale NASA POWER représente la période 2001-2025. Statut VOLIKO : seuils conservés à titre documentaire, mais non utilisables comme critères décisionnels avant validation agronomique locale à Madagascar.",
+              "temporal_basis": "annual_climatology",
+              "role": "decision"
             },
             {
               "variable": "growing_season_rainfall",
@@ -509,7 +526,8 @@
               "source_ids": [],
               "evidence_status": "to_validate",
               "evidence_notes": "Cumul des précipitations pendant la campagne. Aucun seuil saisonnier vérifié ; les seuils EcoCrop sont annuels.",
-              "temporal_basis": "growing_season"
+              "temporal_basis": "growing_season",
+              "role": "informative"
             }
           ],
           "categorical": []
@@ -535,8 +553,9 @@
                 "ECOCROP_MAIZE_238663",
                 "ECOCROP_MAIZE_2175"
               ],
-              "evidence_status": "documented",
-              "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (4000 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 4000 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite supérieure sans effet pratique à Madagascar (altitude cultivée inférieure). L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar."
+              "evidence_status": "to_validate",
+              "evidence_notes": "EcoCrop ne donne qu'une altitude absolue maximale (4000 m) et aucune valeur optimale (colonne optimale vide). Seule la classe inapte (> 4000 m) est donc définie ; les altitudes inférieures ne sont ni classées préférées ni marginales. Limite supérieure sans effet pratique à Madagascar (altitude cultivée inférieure). L'altitude agit via la température : risque de double comptage avec mean_temperature, à arbitrer dans le moteur. Référence internationale à valider pour Madagascar.",
+              "role": "informative"
             },
             {
               "variable": "slope_angle",
@@ -550,7 +569,8 @@
               "depth_cm": null,
               "source_ids": [],
               "evidence_status": "to_validate",
-              "evidence_notes": "Aucun seuil de pente vérifié pour le maïs dans les sources consultées. Aucun seuil retenu ; risque d'érosion à évaluer séparément."
+              "evidence_notes": "Aucun seuil de pente vérifié pour le maïs dans les sources consultées. Aucun seuil retenu ; risque d'érosion à évaluer séparément.",
+              "role": "informative"
             }
           ],
           "categorical": []
