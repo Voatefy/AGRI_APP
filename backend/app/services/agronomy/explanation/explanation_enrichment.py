@@ -27,6 +27,7 @@ def _enrich_category(category: dict[str, Any]) -> None:
     category["explanation"] = build_category_explanation(category)
 
 
+
 def _enrich_system(system: dict[str, Any]) -> None:
     for factor in system.get("limiting_factors", []):
         _enrich_factor(factor)
@@ -35,9 +36,17 @@ def _enrich_system(system: dict[str, Any]) -> None:
         _enrich_category(category)
 
     system["explanation"] = build_system_explanation(system)
-    system["recommendation_explanation"] = (
-        build_recommendation_explanation(system)
-    )
+
+    recommendation_status = system.get("recommendation_status")
+
+    if recommendation_status is not None:
+        system["recommendation_explanation"] = (
+            build_recommendation_explanation(system)
+        )
+    else:
+        # Une évaluation brute n'est pas nécessairement
+        # une recommandation : ne pas lui attribuer de statut.
+        system.pop("recommendation_explanation", None)
 
 
 def enrich_recommendation_result(
