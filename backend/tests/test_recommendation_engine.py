@@ -299,6 +299,31 @@ def test_provisional_profiles_are_not_presented_as_validated_recommendations():
     assert by_id["draft_system"]["rank"] == 1
 
 
+
+def test_draft_profile_with_class_n_is_provisionally_unsuitable():
+    from app.services.agronomy.recommendation_engine import (
+        _build_ranked_recommendations,
+    )
+
+    crop_evaluations = [{
+        "systems": [
+            {
+                "production_system_id": "draft_n_system",
+                "recommendation_eligible": True,
+                "is_provisional": True,
+                "suitability_class": "N",
+                "evaluation_status": "complete",
+                "coverage": {"coverage_ratio": 1.0},
+            },
+        ],
+    }]
+
+    result = _build_ranked_recommendations(crop_evaluations)
+
+    assert len(result) == 1
+    assert result[0]["recommendation_status"] == "provisional_unsuitable"
+    assert result[0]["rank"] is None
+
 def test_non_eligible_system_is_never_recommended():
     from app.services.agronomy.recommendation_engine import (
         _build_ranked_recommendations,
