@@ -527,95 +527,138 @@ class _ResultPage extends StatelessWidget {
 
   
   Widget _factorCard(BuildContext context, Map<String, dynamic> factor) {
-    final theme = Theme.of(context);
-    final informative = factor['role'] == 'informative';
+  final theme = Theme.of(context);
+  final informative = factor['role'] == 'informative';
 
-    final classification = factor['classification'] ?? factor['class'];
-    final evidence = factor['evidence_status'];
-    final explanation = _map(factor['explanation']);
+  final classification = factor['classification'] ?? factor['class'];
+  final evidence = factor['evidence_status'];
+  final explanation = _map(factor['explanation']);
+  final metadata = _map(factor['observation_metadata']);
+  final depth = _map(factor['depth_cm']);
 
-    final statusLabel = _factorStatus(factor['status']);
+  final statusLabel = _factorStatus(factor['status']);
 
-    final evidenceLabel = evidence == 'to_validate'
-        ? 'En attente de validation'
-        : evidence == 'documented'
-            ? 'Documenté (source référencée)'
-            : evidence == 'not_applicable'
-                ? 'Non applicable'
-                : evidence?.toString();
+  final evidenceLabel = evidence == 'to_validate'
+      ? 'En attente de validation'
+      : evidence == 'documented'
+          ? 'Documenté (source référencée)'
+          : evidence == 'not_applicable'
+              ? 'Non applicable'
+              : evidence?.toString();
 
-    // Évite d'afficher deux fois le même état.
-    final statusText = statusLabel.toLowerCase();
+  final showEvidence = evidenceLabel != null &&
+      !(evidence == 'to_validate' &&
+          statusLabel.toLowerCase().contains('validation'));
 
-    final showEvidence = evidenceLabel != null &&
-        !(evidence == 'to_validate' &&
-          statusText.contains('validation'));
+  final explanationMessage = explanation['message']?.toString().trim();
+  final factorMessage = factor['message']?.toString().trim();
 
-    // Une seule explication est affichée.
-    // L'explication détaillée est prioritaire.
-    final explanationMessage =
-        explanation['message']?.toString().trim();
+  final message = explanationMessage != null &&
+          explanationMessage.isNotEmpty
+      ? explanationMessage
+      : factorMessage;
 
-    final factorMessage = factor['message']?.toString().trim();
+  final method = factor['measurement_method']?.toString().trim();
+  final basis = factor['measurement_basis']?.toString().trim();
 
-    final message = explanationMessage != null &&
-            explanationMessage.isNotEmpty
-        ? explanationMessage
-        : factorMessage;
+  final depthMin = depth['minimum'];
+  final depthMax = depth['maximum'];
 
-    return Card(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              _variableLabel(factor['variable']),
-              style: const TextStyle(fontWeight: FontWeight.bold),
+  final depthLabel = depthMin != null && depthMax != null
+      ? '$depthMin à $depthMax cm'
+      : null;
+
+  final sourceIds = factor['source_ids'] is List
+      ? (factor['source_ids'] as List)
+          .map((item) => item.toString())
+          .where((item) => item.isNotEmpty)
+          .toList()
+      : <String>[];
+
+  final metadataEntries = metadata.entries
+      .where((entry) => entry.value != null)
+      .toList();
+
+  final hasScientificMetadata =
+      (method != null && method.isNotEmpty) ||
+      (basis != null && basis.isNotEmpty) ||
+      depthLabel != null ||
+      sourceIds.isNotEmpty ||
+      metadataEntries.isNotEmpty;
+
+  return Card(
+    margin: const EdgeInsets.only(bottom: 8),
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _variableLabel(factor['variable']),
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 6),
+
+          _infoRow('Type', _roleLabel(factor['role'])),
+          _infoRow(
+            'Observation',
+            _value(factor['value'], factor['unit']),
+          ),
+          _infoRow('État', statusLabel),
+
+          if (showEvidence)
+            _infoRow('Validation scientifique', evidenceLabel),
+
+          if (!informative && classification != null)
+            _infoRow('Classification', _classLabel(classification)),
+
+          if (message != null && message.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(message, style: theme.textTheme.bodyMedium),
+          ],
+
+          if (informative)
+            const Padding(
+              padding: EdgeInsets.only(top: 8),
+              child: Text(
+                'Ce critère informe le diagnostic, mais ne détermine '
+                'pas directement la classification.',
+                style: TextStyle(fontSize: 12),
+              ),
             ),
-            const SizedBox(height: 6),
 
-            _infoRow('Type', _roleLabel(factor['role'])),
-
-            _infoRow(
-              'Observation',
-              _value(factor['value'], factor['unit']),
+          if (hasScientificMetadata) ...[
+            const Divider(height: 20),
+            const Text(
+              'Métadonnées scientifiques',
+              style: TextStyle(fontWeight: FontWeight.bold),
             ),
 
-            _infoRow('État', statusLabel),
+            if (method != null && method.isNotEmpty)
+              _infoRow('Méthode de mesure', method),
 
-            if (showEvidence)
-              _infoRow('Validation scientifique', evidenceLabel),
+            if (basis != null && basis.isNotEmpty)
+              _infoRow('Base de mesure', basis),
 
-            if (!informative && classification != null)
+            if (depthLabel != null)
+              _infoRow('Profondeur', depthLabel),
+
+            if (sourceIds.isNotEmpty)
+              _infoRow('Références', sourceIds.join(', ')),
+
+            for (final entry in metadataEntries)
               _infoRow(
-                'Classification',
-                _classLabel(classification),
-              ),
-
-            if (message != null && message.isNotEmpty) ...[
-              const SizedBox(height: 8),
-              Text(
-                message,
-                style: theme.textTheme.bodyMedium,
-              ),
-            ],
-
-            if (informative)
-              const Padding(
-                padding: EdgeInsets.only(top: 8),
-                child: Text(
-                  'Ce critère informe le diagnostic, mais ne détermine '
-                  'pas directement la classification.',
-                  style: TextStyle(fontSize: 12),
-                ),
+                entry.key,
+                entry.value is Map || entry.value is List
+                    ? entry.value.toString()
+                    : entry.value.toString(),
               ),
           ],
-        ),
+        ],
       ),
-    );
-  }
+    ),
+  );
+}
 
 
   Widget _categoryCard(BuildContext context, Map<String, dynamic> category) {
