@@ -525,15 +525,43 @@ class _ResultPage extends StatelessWidget {
     );
   }
 
+  
   Widget _factorCard(BuildContext context, Map<String, dynamic> factor) {
     final theme = Theme.of(context);
     final informative = factor['role'] == 'informative';
 
     final classification = factor['classification'] ?? factor['class'];
-
     final evidence = factor['evidence_status'];
-
     final explanation = _map(factor['explanation']);
+
+    final statusLabel = _factorStatus(factor['status']);
+
+    final evidenceLabel = evidence == 'to_validate'
+        ? 'En attente de validation'
+        : evidence == 'documented'
+            ? 'Documenté (source référencée)'
+            : evidence == 'not_applicable'
+                ? 'Non applicable'
+                : evidence?.toString();
+
+    // Évite d'afficher deux fois le même état.
+    final statusText = statusLabel.toLowerCase();
+
+    final showEvidence = evidenceLabel != null &&
+        !(evidence == 'to_validate' &&
+          statusText.contains('validation'));
+
+    // Une seule explication est affichée.
+    // L'explication détaillée est prioritaire.
+    final explanationMessage =
+        explanation['message']?.toString().trim();
+
+    final factorMessage = factor['message']?.toString().trim();
+
+    final message = explanationMessage != null &&
+            explanationMessage.isNotEmpty
+        ? explanationMessage
+        : factorMessage;
 
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
@@ -547,37 +575,33 @@ class _ResultPage extends StatelessWidget {
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
+
             _infoRow('Type', _roleLabel(factor['role'])),
-            _infoRow('Observation', _value(factor['value'], factor['unit'])),
-            _infoRow('État', _factorStatus(factor['status'])),
-            if (classification != null)
-              _infoRow('Classification', _classLabel(classification)),
-            if (evidence != null)
+
+            _infoRow(
+              'Observation',
+              _value(factor['value'], factor['unit']),
+            ),
+
+            _infoRow('État', statusLabel),
+
+            if (showEvidence)
+              _infoRow('Validation scientifique', evidenceLabel),
+
+            if (!informative && classification != null)
               _infoRow(
-                'Validation scientifique',
-                evidence == 'to_validate'
-                    ? 'En attente de validation'
-                    : evidence == 'documented'
-                    ? 'Documenté (source référencée)'
-                    : evidence == 'not_applicable'
-                    ? 'Non applicable'
-                    : evidence.toString(),
+                'Classification',
+                _classLabel(classification),
               ),
-            if (factor['message'] != null &&
-                factor['message'].toString().isNotEmpty) ...[
+
+            if (message != null && message.isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
-                factor['message'].toString(),
+                message,
                 style: theme.textTheme.bodyMedium,
               ),
             ],
-            if (explanation['message'] != null) ...[
-              const SizedBox(height: 6),
-              Text(
-                '${explanation['message']}',
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
+
             if (informative)
               const Padding(
                 padding: EdgeInsets.only(top: 8),
@@ -592,6 +616,7 @@ class _ResultPage extends StatelessWidget {
       ),
     );
   }
+
 
   Widget _categoryCard(BuildContext context, Map<String, dynamic> category) {
     final factors = _maps(category['factors']);
