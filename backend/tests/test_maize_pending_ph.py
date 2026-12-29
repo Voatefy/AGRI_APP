@@ -28,8 +28,15 @@ def find_soil_ph(obj):
     return None
 
 
-@pytest.mark.parametrize("ph", [None, 6.0, 4.0])
-def test_maize_rainfed_ph_pending_validation(ph):
+@pytest.mark.parametrize(
+    ("ph", "expected_status"),
+    [
+        (None, "missing_data"),
+        (6.0, "pending_validation"),
+        (4.0, "pending_validation"),
+    ],
+)
+def test_maize_rainfed_ph_pending_validation(ph, expected_status):
     maize = next(
         crop for crop in list_crop_profiles()
         if crop.id == "maize"
@@ -51,7 +58,7 @@ def test_maize_rainfed_ph_pending_validation(ph):
     result = _evaluate_numeric_requirement(requirement, observation)
 
     assert result["class"] == "UNKNOWN"
-    assert result["status"] == "pending_validation"
+    assert result["status"] == expected_status
     assert result["value"] == ph
     if ph is None:
         assert "absente" in result["message"]

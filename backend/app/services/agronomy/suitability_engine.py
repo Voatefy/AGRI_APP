@@ -305,6 +305,16 @@ def _evaluate_numeric_requirement(
         else (None, {})
     )
 
+    if observation is None or value is None:
+        return _unknown_numeric_result(
+            requirement=requirement,
+            value=None,
+            unit=requirement.unit,
+            status="missing_data",
+            message="La donnée nécessaire à cette évaluation est absente.",
+            observation_metadata=metadata,
+        )
+
     if requirement.evidence_status != "documented":
         return _unknown_numeric_result(
             requirement=requirement,
@@ -425,6 +435,7 @@ def _evaluate_numeric_requirement(
     return result
 
 
+
 def _evaluate_categorical_requirement(
     requirement: CategoricalRequirement,
     observation: Any,
@@ -448,6 +459,18 @@ def _evaluate_categorical_requirement(
         else (None, {})
     )
 
+    if observation is None or value is None:
+        return _unknown_result(
+            variable=requirement.variable,
+            value=None,
+            unit=None,
+            status="missing_data",
+            message="La donnée catégorielle est absente.",
+            source_ids=requirement.source_ids,
+            evidence_status=requirement.evidence_status,
+            observation_metadata=metadata,
+        )
+
     if requirement.evidence_status != "documented":
         return _unknown_result(
             variable=requirement.variable,
@@ -457,12 +480,8 @@ def _evaluate_categorical_requirement(
             message=(
                 "Les classes agronomiques de ce critère "
                 "doivent encore être validées. "
-                + (
-                    "La mesure est disponible, mais elle ne peut pas "
-                    "encore être classée."
-                    if value is not None
-                    else "La mesure nécessaire est également absente."
-                )
+                "La mesure est disponible, mais elle ne peut pas "
+                "encore être classée."
             ),
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
@@ -491,30 +510,6 @@ def _evaluate_categorical_requirement(
                 "Le critère est documenté, mais aucune valeur "
                 "de classement n'est définie."
             ),
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
-        )
-
-    if observation is None:
-        return _unknown_result(
-            variable=requirement.variable,
-            value=None,
-            unit=None,
-            status="missing_data",
-            message="La donnée catégorielle est absente.",
-            source_ids=requirement.source_ids,
-            evidence_status=requirement.evidence_status,
-        )
-
-    value, metadata = _extract_value(observation)
-
-    if value is None:
-        return _unknown_result(
-            variable=requirement.variable,
-            value=None,
-            unit=None,
-            status="missing_data",
-            message="L'observation ne contient aucune valeur.",
             source_ids=requirement.source_ids,
             evidence_status=requirement.evidence_status,
         )

@@ -777,3 +777,31 @@ def test_category_with_unvalidated_unsuitable_factor_is_unknown(
     assert result["classification_basis"] == "unvalidated_unsuitable_factor"
     assert result["unknown_criteria"] == 1
 
+
+def test_numeric_requirement_to_validate_without_observation_is_missing_data():
+    requirement = NumericRequirement(
+        variable="organic_carbon",
+        unit="g/kg",
+        preferred=NumericRange(minimum=10, maximum=20),
+        evidence_status="to_validate",
+    )
+
+    result = _evaluate_numeric_requirement(requirement, None)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "missing_data"
+    assert result["observation_available"] is False
+
+
+def test_categorical_requirement_to_validate_without_observation_is_missing_data():
+    requirement = CategoricalRequirement(
+        variable="irrigation_water_availability",
+        preferred_values=["available_all_season"],
+        evidence_status="to_validate",
+    )
+
+    result = _evaluate_categorical_requirement(requirement, None)
+
+    assert result["class"] == "UNKNOWN"
+    assert result["status"] == "missing_data"
+    assert result["observation_available"] is False
